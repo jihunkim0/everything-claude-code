@@ -1,6 +1,6 @@
-# Everything Claude Codeに貢献する
+# Everything JKに貢献する
 
-貢献いただきありがとうございます！このリポジトリはClaude Codeユーザーのためのコミュニティリソースです。
+貢献いただきありがとうございます！このリポジトリはJKユーザーのためのコミュニティリソースです。
 
 ## 目次
 
@@ -53,8 +53,8 @@
 
 ```bash
 # 1. Fork とクローン
-gh repo fork affaan-m/everything-claude-code --clone
-cd everything-claude-code
+gh repo fork affaan-m/everything-jk --clone
+cd everything-jk
 
 # 2. ブランチを作成
 git checkout -b feat/my-contribution
@@ -62,8 +62,8 @@ git checkout -b feat/my-contribution
 # 3. 貢献を追加（以下のセクション参照）
 
 # 4. ローカルでテスト
-cp -r skills/my-skill ~/.claude/skills/  # スキルの場合
-# その後、Claude Codeでテスト
+cp -r skills/my-skill ~/.jk/skills/  # スキルの場合
+# その後、JKでテスト
 
 # 5. PR を送信
 git add . && git commit -m "feat: add my-skill" && git push
@@ -73,7 +73,7 @@ git add . && git commit -m "feat: add my-skill" && git push
 
 ## スキルの貢献
 
-スキルは、コンテキストに基づいてClaude Codeが読み込む知識モジュールです。
+スキルは、コンテキストに基づいてJKが読み込む知識モジュールです。
 
 ### ディレクトリ構造
 
@@ -125,7 +125,7 @@ function example() {
 - [ ] 実践的なコード例を含む
 - [ ] 500行以下
 - [ ] 明確なセクションヘッダーを使用
-- [ ] Claude Codeでテスト済み
+- [ ] JKでテスト済み
 
 ### サンプルスキル
 
@@ -211,7 +211,7 @@ Output: [返すもの]
 
 ## フックの貢献
 
-フックはClaude Codeイベントによってトリガーされる自動的な動作です。
+フックはJKイベントによってトリガーされる自動的な動作です。
 
 ### ファイルの場所
 
@@ -380,7 +380,7 @@ docs: improve contributing guide
 
 ## Checklist
 - [ ] フォーマットガイドに従う
-- [ ] Claude Codeでテスト済み
+- [ ] JKでテスト済み
 - [ ] 機密情報なし（APIキー、パス）
 - [ ] 明確な説明
 ```
@@ -422,7 +422,7 @@ docs: improve contributing guide
 
 ## 質問がありますか？
 
-- **Issues:** [github.com/affaan-m/everything-claude-code/issues](https://github.com/affaan-m/everything-claude-code/issues)
+- **Issues:** [github.com/affaan-m/everything-jk/issues](https://github.com/affaan-m/everything-jk/issues)
 - **X/Twitter:** [@affaanmustafa](https://x.com/affaanmustafa)
 
 ---

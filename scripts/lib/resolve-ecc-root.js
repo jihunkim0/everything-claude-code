@@ -5,7 +5,7 @@ const path = require('path');
 const os = require('os');
 
 const CURRENT_PLUGIN_SLUG = 'ecc';
-const LEGACY_PLUGIN_SLUG = 'everything-claude-code';
+const LEGACY_PLUGIN_SLUG = 'everything-jk';
 const CURRENT_PLUGIN_HANDLE = `${CURRENT_PLUGIN_SLUG}@${CURRENT_PLUGIN_SLUG}`;
 const LEGACY_PLUGIN_HANDLE = `${LEGACY_PLUGIN_SLUG}@${LEGACY_PLUGIN_SLUG}`;
 const PLUGIN_CACHE_SLUGS = [CURRENT_PLUGIN_SLUG, LEGACY_PLUGIN_SLUG];
@@ -22,15 +22,15 @@ const PLUGIN_ROOT_SEGMENTS = [
  * Resolve the ECC source root directory.
  *
  * Tries, in order:
- *   1. CLAUDE_PLUGIN_ROOT env var (set by Claude Code for hooks, or by user)
- *   2. Standard install location (~/.claude/) — when scripts exist there
- *   3. Known plugin roots under ~/.claude/plugins/ (current + legacy slugs)
- *   4. Plugin cache auto-detection — scans ~/.claude/plugins/cache/{ecc,everything-claude-code}/
- *   5. Fallback to ~/.claude/ (original behaviour)
+ *   1. JK_PLUGIN_ROOT env var (set by JK for hooks, or by user)
+ *   2. Standard install location (~/.jk/) — when scripts exist there
+ *   3. Known plugin roots under ~/.jk/plugins/ (current + legacy slugs)
+ *   4. Plugin cache auto-detection — scans ~/.jk/plugins/cache/{ecc,everything-jk}/
+ *   5. Fallback to ~/.jk/ (original behaviour)
  *
  * @param {object} [options]
  * @param {string} [options.homeDir]  Override home directory (for testing)
- * @param {string} [options.envRoot]  Override CLAUDE_PLUGIN_ROOT (for testing)
+ * @param {string} [options.envRoot]  Override JK_PLUGIN_ROOT (for testing)
  * @param {string} [options.probe]    Relative path used to verify a candidate root
  *                                    contains ECC scripts. Default: 'scripts/lib/utils.js'
  * @returns {string} Resolved ECC root path
@@ -38,25 +38,25 @@ const PLUGIN_ROOT_SEGMENTS = [
 function resolveEccRoot(options = {}) {
   const envRoot = options.envRoot !== undefined
     ? options.envRoot
-    : (process.env.CLAUDE_PLUGIN_ROOT || '');
+    : (process.env.JK_PLUGIN_ROOT || '');
 
   if (envRoot && envRoot.trim()) {
     return envRoot.trim();
   }
 
   const homeDir = options.homeDir || os.homedir();
-  const claudeDir = path.join(homeDir, '.claude');
+  const jkDir = path.join(homeDir, '.jk');
   const probe = options.probe || path.join('scripts', 'lib', 'utils.js');
 
-  // Standard install — files are copied directly into ~/.claude/
-  if (fs.existsSync(path.join(claudeDir, probe))) {
-    return claudeDir;
+  // Standard install — files are copied directly into ~/.jk/
+  if (fs.existsSync(path.join(jkDir, probe))) {
+    return jkDir;
   }
 
   // Exact legacy plugin install locations. These preserve backwards
   // compatibility without scanning arbitrary plugin trees.
   const legacyPluginRoots = PLUGIN_ROOT_SEGMENTS.map((segments) =>
-    path.join(claudeDir, 'plugins', ...segments)
+    path.join(jkDir, 'plugins', ...segments)
   );
 
   for (const candidate of legacyPluginRoots) {
@@ -65,11 +65,11 @@ function resolveEccRoot(options = {}) {
     }
   }
 
-  // Plugin cache — Claude Code stores marketplace plugins under
-  // ~/.claude/plugins/cache/<plugin-name>/<org>/<version>/
+  // Plugin cache — JK stores marketplace plugins under
+  // ~/.jk/plugins/cache/<plugin-name>/<org>/<version>/
   try {
     for (const slug of PLUGIN_CACHE_SLUGS) {
-      const cacheBase = path.join(claudeDir, 'plugins', 'cache', slug);
+      const cacheBase = path.join(jkDir, 'plugins', 'cache', slug);
       const orgDirs = fs.readdirSync(cacheBase, { withFileTypes: true });
 
       for (const orgEntry of orgDirs) {
@@ -96,7 +96,7 @@ function resolveEccRoot(options = {}) {
     // Plugin cache doesn't exist or isn't readable — continue to fallback
   }
 
-  return claudeDir;
+  return jkDir;
 }
 
 /**
@@ -110,7 +110,7 @@ function resolveEccRoot(options = {}) {
  *   const _r = <paste INLINE_RESOLVE>;
  *   const sm = require(_r + '/scripts/lib/session-manager');
  */
-const INLINE_RESOLVE = `(()=>{var e=process.env.CLAUDE_PLUGIN_ROOT;if(e&&e.trim())return e.trim();var p=require('path'),f=require('fs'),h=require('os').homedir(),d=p.join(h,'.claude'),q=p.join('scripts','lib','utils.js');if(f.existsSync(p.join(d,q)))return d;for(var s of ${JSON.stringify(PLUGIN_ROOT_SEGMENTS)}){var l=p.join(d,'plugins',...s);if(f.existsSync(p.join(l,q)))return l}try{for(var g of ${JSON.stringify(PLUGIN_CACHE_SLUGS)}){var b=p.join(d,'plugins','cache',g);for(var o of f.readdirSync(b,{withFileTypes:true})){if(!o.isDirectory())continue;for(var v of f.readdirSync(p.join(b,o.name),{withFileTypes:true})){if(!v.isDirectory())continue;var c=p.join(b,o.name,v.name);if(f.existsSync(p.join(c,q)))return c}}}}catch(x){}return d})()`;
+const INLINE_RESOLVE = `(()=>{var e=process.env.JK_PLUGIN_ROOT;if(e&&e.trim())return e.trim();var p=require('path'),f=require('fs'),h=require('os').homedir(),d=p.join(h,'.jk'),q=p.join('scripts','lib','utils.js');if(f.existsSync(p.join(d,q)))return d;for(var s of ${JSON.stringify(PLUGIN_ROOT_SEGMENTS)}){var l=p.join(d,'plugins',...s);if(f.existsSync(p.join(l,q)))return l}try{for(var g of ${JSON.stringify(PLUGIN_CACHE_SLUGS)}){var b=p.join(d,'plugins','cache',g);for(var o of f.readdirSync(b,{withFileTypes:true})){if(!o.isDirectory())continue;for(var v of f.readdirSync(p.join(b,o.name),{withFileTypes:true})){if(!v.isDirectory())continue;var c=p.join(b,o.name,v.name);if(f.existsSync(p.join(c,q)))return c}}}}catch(x){}return d})()`;
 
 module.exports = {
   resolveEccRoot,

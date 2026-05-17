@@ -1,6 +1,6 @@
 /**
- * Session Aliases Library for Claude Code
- * Manages session aliases stored in ~/.claude/session-aliases.json
+ * Session Aliases Library for JK
+ * Manages session aliases stored in ~/.jk/session-aliases.json
  */
 
 const fs = require('fs');

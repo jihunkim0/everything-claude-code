@@ -1,7 +1,7 @@
 ---
 name: strategic-compact
 description: 임의의 자동 컴팩션 대신 논리적 간격에서 수동 컨텍스트 압축을 제안하여 작업 단계를 통해 컨텍스트를 보존합니다.
-origin: ECC
+origin: JK
 ---
 
 # 전략적 컴팩트 스킬
@@ -38,7 +38,7 @@ origin: ECC
 
 ## Hook 설정
 
-`~/.claude/settings.json`에 추가합니다:
+`~/.jk/settings.json`에 추가합니다:
 
 ```json
 {
@@ -49,7 +49,7 @@ origin: ECC
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/hooks/run-with-flags.js\" \"pre:edit-write:suggest-compact\" \"scripts/hooks/suggest-compact.js\" \"standard,strict\""
+            "command": "node \"${JK_PLUGIN_ROOT}/scripts/hooks/run-with-flags.js\" \"pre:edit-write:suggest-compact\" \"scripts/hooks/suggest-compact.js\" \"standard,strict\""
           }
         ],
         "description": "Suggest manual compaction at logical intervals"
@@ -85,7 +85,7 @@ origin: ECC
 |----------|------|
 | CLAUDE.md 지침 | 중간 추론 및 분석 |
 | TodoWrite 작업 목록 | 이전에 읽은 파일 내용 |
-| 메모리 파일 (`~/.claude/memory/`) | 다단계 대화 컨텍스트 |
+| 메모리 파일 (`~/.jk/memory/`) | 다단계 대화 컨텍스트 |
 | Git 상태 (커밋, 브랜치) | 도구 호출 기록 및 횟수 |
 | 디스크의 파일 | 구두로 언급된 세밀한 사용자 선호도 |
 

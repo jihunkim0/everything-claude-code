@@ -21,7 +21,7 @@ allowed_tools: ["Bash", "Read", "Write", "Grep", "Glob"]
 
 1. **Git履歴の解析** - コミット、ファイル変更、パターンを分析
 2. **パターンの検出** - 繰り返されるワークフローと慣習を特定
-3. **SKILL.mdの生成** - 有効なClaude Codeスキルファイルを作成
+3. **SKILL.mdの生成** - 有効なJKスキルファイルを作成
 4. **オプションでInstinctsを作成** - continuous-learning-v2システム用
 
 ## 分析ステップ
@@ -171,4 +171,4 @@ src/
 
 ---
 
-*[Everything Claude Code](https://github.com/affaan-m/everything-claude-code)の一部*
+*[Everything JK](https://github.com/affaan-m/everything-jk)の一部*

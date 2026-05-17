@@ -164,7 +164,7 @@ TDD指南：[总结]
 
 对于使用独立 git worktree 的外部 tmux-pane 工作器，请使用 `node scripts/orchestrate-worktrees.js plan.json --execute`。内置的编排模式保持进程内运行；此辅助工具适用于长时间运行或跨测试框架的会话。
 
-当工作器需要查看主检出目录中的脏文件或未跟踪的本地文件时，请在计划文件中添加 `seedPaths`。ECC 仅在 `git worktree add` 之后，将那些选定的路径覆盖到每个工作器的工作树中，这既能保持分支隔离，又能暴露正在处理的本地脚本、计划或文档。
+当工作器需要查看主检出目录中的脏文件或未跟踪的本地文件时，请在计划文件中添加 `seedPaths`。JK 仅在 `git worktree add` 之后，将那些选定的路径覆盖到每个工作器的工作树中，这既能保持分支隔离，又能暴露正在处理的本地脚本、计划或文档。
 
 ```json
 {
@@ -172,7 +172,7 @@ TDD指南：[总结]
   "seedPaths": [
     "scripts/orchestrate-worktrees.js",
     "scripts/lib/tmux-worktree-orchestrator.js",
-    ".claude/plan/workflow-e2e-test.json"
+    ".jk/plan/workflow-e2e-test.json"
   ],
   "workers": [
     { "name": "docs", "task": "Update orchestration docs." }
@@ -183,7 +183,7 @@ TDD指南：[总结]
 要导出实时 tmux/worktree 会话的控制平面快照，请运行：
 
 ```bash
-node scripts/orchestration-status.js .claude/plan/workflow-visual-proof.json
+node scripts/orchestration-status.js .jk/plan/workflow-visual-proof.json
 ```
 
 快照包含会话活动、tmux 窗格元数据、工作器状态、目标、已播种的覆盖层以及最近的交接摘要，均以 JSON 格式保存。

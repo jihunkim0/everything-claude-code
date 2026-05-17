@@ -12,7 +12,7 @@ $ARGUMENTS
 - **必須並列**: Codex/Gemini呼び出しは`run_in_background: true`を使用する必要があります(単一モデル呼び出しも含む、メインスレッドのブロッキングを避けるため)
 - **コード主権**: 外部モデルは**ファイルシステムへの書き込みアクセスがゼロ**、すべての変更はClaudeが実行
 - **損失制限メカニズム**: 現在のフェーズの出力が検証されるまで次のフェーズに進まない
-- **計画のみ**: このコマンドはコンテキストの読み取りと`.claude/plan/*`計画ファイルへの書き込みを許可しますが、**本番コードを変更しない**
+- **計画のみ**: このコマンドはコンテキストの読み取りと`.jk/plan/*`計画ファイルへの書き込みを許可しますが、**本番コードを変更しない**
 
 ---
 
@@ -22,7 +22,7 @@ $ARGUMENTS
 
 ```
 Bash({
-  command: "~/.claude/bin/codeagent-wrapper {{LITE_MODE_FLAG}}--backend <codex|gemini> {{GEMINI_MODEL_FLAG}}- \"$PWD\" <<'EOF'
+  command: "~/.jk/bin/codeagent-wrapper {{LITE_MODE_FLAG}}--backend <codex|gemini> {{GEMINI_MODEL_FLAG}}- \"$PWD\" <<'EOF'
 ROLE_FILE: <ロールプロンプトパス>
 <TASK>
 Requirement: <強化された要件>
@@ -43,8 +43,8 @@ EOF",
 
 | フェーズ | Codex | Gemini |
 |-------|-------|--------|
-| 分析 | `~/.claude/.ccg/prompts/codex/analyzer.md` | `~/.claude/.ccg/prompts/gemini/analyzer.md` |
-| 計画 | `~/.claude/.ccg/prompts/codex/architect.md` | `~/.claude/.ccg/prompts/gemini/architect.md` |
+| 分析 | `~/.jk/.ccg/prompts/codex/analyzer.md` | `~/.jk/.ccg/prompts/gemini/analyzer.md` |
+| 計画 | `~/.jk/.ccg/prompts/codex/architect.md` | `~/.jk/.ccg/prompts/gemini/architect.md` |
 
 **セッション再利用**: 各呼び出しは`SESSION_ID: xxx`を返します(通常ラッパーによって出力される)、**保存する必要があります**後続の`/ccg:execute`使用のため。
 
@@ -99,7 +99,7 @@ mcp__ace-tool__search_context({
 - 自然言語を使用してセマンティッククエリを構築(Where/What/How)
 - **仮定に基づいて回答しない**
 
-**ace-tool MCPが利用できない場合**、Claude Code組み込みツールでフォールバック:
+**ace-tool MCPが利用できない場合**、JK組み込みツールでフォールバック:
 1. **Glob**: パターンで関連ファイルを検索 (例: `Glob("**/*.ts")`, `Glob("src/**/*.py")`)
 2. **Grep**: キーシンボル、関数名、クラス定義を検索 (例: `Grep("className|functionName")`)
 3. **Read**: 発見したファイルを読み取り、完全なコンテキストを収集
@@ -127,12 +127,12 @@ mcp__ace-tool__search_context({
 **元の要件**(事前設定された意見なし)を両方のモデルに配分:
 
 1. **Codexバックエンド分析**:
-   - ROLE_FILE: `~/.claude/.ccg/prompts/codex/analyzer.md`
+   - ROLE_FILE: `~/.jk/.ccg/prompts/codex/analyzer.md`
    - フォーカス: 技術的な実現可能性、アーキテクチャへの影響、パフォーマンスの考慮事項、潜在的なリスク
    - OUTPUT: 多角的なソリューション + 長所/短所の分析
 
 2. **Geminiフロントエンド分析**:
-   - ROLE_FILE: `~/.claude/.ccg/prompts/gemini/analyzer.md`
+   - ROLE_FILE: `~/.jk/.ccg/prompts/gemini/analyzer.md`
    - フォーカス: UI/UXへの影響、ユーザーエクスペリエンス、ビジュアルデザイン
    - OUTPUT: 多角的なソリューション + 長所/短所の分析
 
@@ -152,11 +152,11 @@ mcp__ace-tool__search_context({
 Claudeの統合計画での欠落リスクを減らすために、両方のモデルに並列で「計画ドラフト」を出力させることができます(ただし、ファイルを変更することは**許可されていません**):
 
 1. **Codex計画ドラフト**(バックエンド権威):
-   - ROLE_FILE: `~/.claude/.ccg/prompts/codex/architect.md`
+   - ROLE_FILE: `~/.jk/.ccg/prompts/codex/architect.md`
    - OUTPUT: ステップバイステップの計画 + 疑似コード(フォーカス: データフロー/エッジケース/エラーハンドリング/テスト戦略)
 
 2. **Gemini計画ドラフト**(フロントエンド権威):
-   - ROLE_FILE: `~/.claude/.ccg/prompts/gemini/architect.md`
+   - ROLE_FILE: `~/.jk/.ccg/prompts/gemini/architect.md`
    - OUTPUT: ステップバイステップの計画 + 疑似コード(フォーカス: 情報アーキテクチャ/インタラクション/アクセシビリティ/ビジュアル一貫性)
 
 `TaskOutput`で両方のモデルの完全な結果を待ち、提案の主要な相違点を記録します。
@@ -200,18 +200,18 @@ Claudeの統合計画での欠落リスクを減らすために、両方のモ�
 **`/ccg:plan`の責任はここで終了します。以下のアクションを実行する必要があります**:
 
 1. 完全な実装計画をユーザーに提示(疑似コードを含む)
-2. 計画を`.claude/plan/<feature-name>.md`に保存(要件から機能名を抽出、例: `user-auth`、`payment-module`)
+2. 計画を`.jk/plan/<feature-name>.md`に保存(要件から機能名を抽出、例: `user-auth`、`payment-module`)
 3. **太字テキスト**でプロンプトを出力(**保存された実際のファイルパスを使用する必要があります**):
 
    ---
-**計画が生成され、`.claude/plan/actual-feature-name.md`に保存されました**
+**計画が生成され、`.jk/plan/actual-feature-name.md`に保存されました**
 
 **上記の計画をレビューしてください。以下のことができます:**
 - **計画を変更**: 調整が必要なことを教えてください、計画を更新します
 - **計画を実行**: 以下のコマンドを新しいセッションにコピー
 
    ```
-   /ccg:execute .claude/plan/actual-feature-name.md
+   /ccg:execute .jk/plan/actual-feature-name.md
    ```
    ---
 
@@ -231,8 +231,8 @@ Claudeの統合計画での欠落リスクを減らすために、両方のモ�
 
 計画が完了した後、計画を以下に保存:
 
-- **最初の計画**: `.claude/plan/<feature-name>.md`
-- **反復バージョン**: `.claude/plan/<feature-name>-v2.md`、`.claude/plan/<feature-name>-v3.md`...
+- **最初の計画**: `.jk/plan/<feature-name>.md`
+- **反復バージョン**: `.jk/plan/<feature-name>-v2.md`、`.jk/plan/<feature-name>-v3.md`...
 
 計画ファイルの書き込みは、計画をユーザーに提示する前に完了する必要があります。
 
@@ -243,7 +243,7 @@ Claudeの統合計画での欠落リスクを減らすために、両方のモ�
 ユーザーが計画の変更を要求した場合:
 
 1. ユーザーフィードバックに基づいて計画内容を調整
-2. `.claude/plan/<feature-name>.md`ファイルを更新
+2. `.jk/plan/<feature-name>.md`ファイルを更新
 3. 変更された計画を再提示
 4. ユーザーにレビューまたは実行を再度促す
 
@@ -254,7 +254,7 @@ Claudeの統合計画での欠落リスクを減らすために、両方のモ�
 ユーザーが承認した後、**手動で**実行:
 
 ```bash
-/ccg:execute .claude/plan/<feature-name>.md
+/ccg:execute .jk/plan/<feature-name>.md
 ```
 
 ---

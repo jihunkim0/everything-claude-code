@@ -27,7 +27,7 @@ Usage: install.sh [--target <${LEGACY_INSTALL_TARGETS.join('|')}>] [--dry-run] [
        install.sh [--dry-run] [--json] --config <path>
 
 Targets:
-  claude       (default) - Install ECC into ~/.claude/ (hooks, commands, agents, rules, skills)
+  claude       (default) - Install ECC into ~/.jk/ (hooks, commands, agents, rules, skills)
   cursor       - Install rules, hooks, and bundled Cursor configs to ./.cursor/
   antigravity  - Install rules, workflows, skills, and agents to ./.agent/
 
@@ -123,7 +123,7 @@ function main() {
     const plan = createInstallPlanFromRequest(request, {
       projectRoot: process.cwd(),
       homeDir: process.env.HOME || os.homedir(),
-      claudeRulesDir: process.env.CLAUDE_RULES_DIR || null,
+      jkRulesDir: process.env.JK_RULES_DIR || null,
     });
 
     if (options.dryRun) {

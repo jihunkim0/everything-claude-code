@@ -11,13 +11,13 @@ command: true
 プラグインルートパスを使用してinstinct CLIを実行:
 
 ```bash
-python3 "${CLAUDE_PLUGIN_ROOT}/skills/continuous-learning-v2/scripts/instinct-cli.py" evolve [--generate]
+python3 "${JK_PLUGIN_ROOT}/skills/continuous-learning-v2/scripts/instinct-cli.py" evolve [--generate]
 ```
 
-または`CLAUDE_PLUGIN_ROOT`が設定されていない場合(手動インストール):
+または`JK_PLUGIN_ROOT`が設定されていない場合(手動インストール):
 
 ```bash
-python3 ~/.claude/skills/continuous-learning-v2/scripts/instinct-cli.py evolve [--generate]
+python3 ~/.jk/skills/continuous-learning-v2/scripts/instinct-cli.py evolve [--generate]
 ```
 
 instinctsを分析し、関連するものを上位レベルの構造にクラスター化します:
@@ -78,7 +78,7 @@ instinctsが分離の恩恵を受ける複雑な複数ステップのプロセ�
 
 ## 実行内容
 
-1. `~/.claude/homunculus/instincts/`からすべてのinstinctsを読み取る
+1. `~/.jk/homunculus/instincts/`からすべてのinstinctsを読み取る
 2. instinctsを以下でグループ化:
    - ドメインの類似性
    - トリガーパターンの重複
@@ -86,7 +86,7 @@ instinctsが分離の恩恵を受ける複雑な複数ステップのプロセ�
 3. 3以上の関連instinctsの各クラスターに対して:
    - 進化タイプを決定(command/skill/agent)
    - 適切なファイルを生成
-   - `~/.claude/homunculus/evolved/{commands,skills,agents}/`に保存
+   - `~/.jk/homunculus/evolved/{commands,skills,agents}/`に保存
 4. 進化した構造をソースinstinctsにリンク
 
 ## 出力フォーマット
@@ -104,7 +104,7 @@ Instincts: new-table-migration, update-schema, regenerate-types
 
 作成: /new-tableコマンド
 ファイル:
-  - ~/.claude/homunculus/evolved/commands/new-table.md
+  - ~/.jk/homunculus/evolved/commands/new-table.md
 
 ## クラスター2: 関数型コードスタイル
 Instincts: prefer-functional, use-immutable, avoid-classes, pure-functions
@@ -113,7 +113,7 @@ Instincts: prefer-functional, use-immutable, avoid-classes, pure-functions
 
 作成: functional-patternsスキル
 ファイル:
-  - ~/.claude/homunculus/evolved/skills/functional-patterns.md
+  - ~/.jk/homunculus/evolved/skills/functional-patterns.md
 
 ## クラスター3: デバッグプロセス
 Instincts: debug-check-logs, debug-isolate, debug-reproduce, debug-verify
@@ -122,7 +122,7 @@ Instincts: debug-check-logs, debug-isolate, debug-reproduce, debug-verify
 
 作成: debuggerエージェント
 ファイル:
-  - ~/.claude/homunculus/evolved/agents/debugger.md
+  - ~/.jk/homunculus/evolved/agents/debugger.md
 
 ---
 これらのファイルを作成するには`/evolve --execute`を実行してください。

@@ -1,17 +1,19 @@
 const antigravityProject = require('./antigravity-project');
-const claudeHome = require('./claude-home');
+const jkHome = require('./claude-home');
 const codebuddyProject = require('./codebuddy-project');
 const codexHome = require('./codex-home');
 const cursorProject = require('./cursor-project');
 const geminiProject = require('./gemini-project');
+const piProject = require('./pi-project');
 const opencodeHome = require('./opencode-home');
 
 const ADAPTERS = Object.freeze([
-  claudeHome,
+  jkHome,
   cursorProject,
   antigravityProject,
   codexHome,
   geminiProject,
+  piProject,
   opencodeHome,
   codebuddyProject,
 ]);

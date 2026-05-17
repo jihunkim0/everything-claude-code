@@ -1,5 +1,5 @@
 ---
-description: 启动 NanoClaw v2 — ECC 的持久、零依赖 REPL，具备模型路由、技能热加载、分支、压缩、导出和指标功能。
+description: 启动 NanoClaw v2 — JK 的持久、零依赖 REPL，具备模型路由、技能热加载、分支、压缩、导出和指标功能。
 ---
 
 # Claw 命令
@@ -46,6 +46,6 @@ exit                           退出
 ## 说明
 
 * NanoClaw 保持零依赖。
-* 会话存储在 `~/.claude/claw/<session>.md`。
+* 会话存储在 `~/.jk/claw/<session>.md`。
 * 压缩会保留最近的回合并写入压缩头。
 * 导出支持 Markdown、JSON 回合和纯文本。

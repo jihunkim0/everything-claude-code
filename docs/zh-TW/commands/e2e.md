@@ -112,4 +112,4 @@ npx playwright show-report
 ## 相關 Agent
 
 此指令呼叫位於以下位置的 `e2e-runner` Agent：
-`~/.claude/agents/e2e-runner.md`
+`~/.jk/agents/e2e-runner.md`

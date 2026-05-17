@@ -1,6 +1,6 @@
 # Örnek Konfigürasyon Dosyaları
 
-Bu dizin, Claude Code için örnek konfigürasyon dosyalarını içerir.
+Bu dizin, JK için örnek konfigürasyon dosyalarını içerir.
 
 ## Dosyalar
 
@@ -30,10 +30,10 @@ Kullanıcı seviyesi konfigürasyon dosyası örneği. Bu, tüm projelerinizde g
 - Editor entegrasyonu
 - Başarı metrikleri
 
-**Konum:** `~/.claude/CLAUDE.md`
+**Konum:** `~/.jk/CLAUDE.md`
 
 ### statusline.json
-Özel durum satırı konfigürasyonu. Claude Code'un terminal arayüzünde gösterilen durum satırını özelleştirir.
+Özel durum satırı konfigürasyonu. JK'un terminal arayüzünde gösterilen durum satırını özelleştirir.
 
 **Özellikler:**
 - Kullanıcı adı ve çalışma dizini
@@ -43,7 +43,7 @@ Kullanıcı seviyesi konfigürasyon dosyası örneği. Bu, tüm projelerinizde g
 - Saat
 - Todo sayısı
 
-**Konum:** `~/.claude/settings.json` içine ekleyin
+**Konum:** `~/.jk/settings.json` içine ekleyin
 
 ## Kullanım
 
@@ -57,15 +57,15 @@ cp docs/tr/examples/CLAUDE.md ./CLAUDE.md
 ### Kullanıcı Seviyesi Konfigürasyon
 ```bash
 # Ana dizininize kopyalayın
-mkdir -p ~/.claude
-cp docs/tr/examples/user-CLAUDE.md ~/.claude/CLAUDE.md
+mkdir -p ~/.jk
+cp docs/tr/examples/user-CLAUDE.md ~/.jk/CLAUDE.md
 # Kişisel tercihlerinize göre düzenleyin
 ```
 
 ### Status Line Konfigürasyonu
 ```bash
 # settings.json dosyanıza ekleyin
-cat docs/tr/examples/statusline.json >> ~/.claude/settings.json
+cat docs/tr/examples/statusline.json >> ~/.jk/settings.json
 ```
 
 ## Notlar

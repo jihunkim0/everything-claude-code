@@ -257,7 +257,7 @@ function isDirectoryNonEmpty(dirPath) {
 function planClaudeLegacyInstall(context) {
   const adapter = getInstallTargetAdapter('claude');
   const targetRoot = adapter.resolveRoot({ homeDir: context.homeDir });
-  const rulesDir = context.claudeRulesDir || path.join(targetRoot, 'rules');
+  const rulesDir = context.jkRulesDir || path.join(targetRoot, 'rules');
   const installStatePath = adapter.getInstallStatePath({ homeDir: context.homeDir });
   const operations = [];
   const warnings = [];
@@ -488,7 +488,7 @@ function createLegacyInstallPlan(options = {}) {
     projectRoot,
     homeDir,
     languages: Array.isArray(options.languages) ? options.languages : [],
-    claudeRulesDir: options.claudeRulesDir || process.env.CLAUDE_RULES_DIR || null,
+    jkRulesDir: options.jkRulesDir || process.env.JK_RULES_DIR || null,
   };
 
   let plan;

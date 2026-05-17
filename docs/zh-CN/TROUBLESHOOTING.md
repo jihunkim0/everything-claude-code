@@ -1,6 +1,6 @@
 # 故障排除指南
 
-Everything Claude Code (ECC) 插件的常见问题与解决方案。
+Everything JK (JK) 插件的常见问题与解决方案。
 
 ## 目录
 
@@ -30,7 +30,7 @@ Everything Claude Code (ECC) 插件的常见问题与解决方案。
 
 ```bash
 # 1. Clear conversation history and start fresh
-# Use Claude Code: "New Chat" or Cmd/Ctrl+Shift+N
+# Use JK: "New Chat" or Cmd/Ctrl+Shift+N
 
 # 2. Reduce file size before analysis
 head -n 100 large-file.log > sample.log
@@ -57,12 +57,12 @@ head -n 50 large-file.txt
 
 ```bash
 # Check if observations are being recorded
-ls ~/.claude/homunculus/projects/*/observations.jsonl
+ls ~/.jk/homunculus/projects/*/observations.jsonl
 
 # Find the current project's hash id
 python3 - <<'PY'
 import json, os
-registry_path = os.path.expanduser("~/.claude/homunculus/projects.json")
+registry_path = os.path.expanduser("~/.jk/homunculus/projects.json")
 with open(registry_path) as f:
     registry = json.load(f)
 for project_id, meta in registry.items():
@@ -70,18 +70,18 @@ for project_id, meta in registry.items():
         print(project_id)
         break
 else:
-    raise SystemExit("Project hash not found in ~/.claude/homunculus/projects.json")
+    raise SystemExit("Project hash not found in ~/.jk/homunculus/projects.json")
 PY
 
 # View recent observations for that project
-tail -20 ~/.claude/homunculus/projects/<project-hash>/observations.jsonl
+tail -20 ~/.jk/homunculus/projects/<project-hash>/observations.jsonl
 
 # Back up a corrupted observations file before recreating it
-mv ~/.claude/homunculus/projects/<project-hash>/observations.jsonl \
-  ~/.claude/homunculus/projects/<project-hash>/observations.jsonl.bak.$(date +%Y%m%d-%H%M%S)
+mv ~/.jk/homunculus/projects/<project-hash>/observations.jsonl \
+  ~/.jk/homunculus/projects/<project-hash>/observations.jsonl.bak.$(date +%Y%m%d-%H%M%S)
 
 # Verify hooks are enabled
-grep -r "observe" ~/.claude/settings.json
+grep -r "observe" ~/.jk/settings.json
 ```
 
 ***
@@ -102,16 +102,16 @@ grep -r "observe" ~/.claude/settings.json
 
 ```bash
 # Check plugin installation
-ls ~/.claude/plugins/cache/
+ls ~/.jk/plugins/cache/
 
 # Verify agent exists (marketplace install)
-ls ~/.claude/plugins/cache/*/agents/
+ls ~/.jk/plugins/cache/*/agents/
 
 # For manual install, agents should be in:
-ls ~/.claude/agents/  # Custom agents only
+ls ~/.jk/agents/  # Custom agents only
 
 # Reload plugin
-# Claude Code → Settings → Extensions → Reload
+# JK → Settings → Extensions → Reload
 ```
 
 ### 工作流执行挂起
@@ -131,10 +131,10 @@ ls ~/.claude/agents/  # Custom agents only
 ps aux | grep claude
 
 # 2. Enable debug mode
-export CLAUDE_DEBUG=1
+export JK_DEBUG=1
 
 # 3. Set shorter timeouts
-export CLAUDE_TIMEOUT=30
+export JK_TIMEOUT=30
 
 # 4. Check network connectivity
 curl -I https://api.anthropic.com
@@ -157,8 +157,8 @@ curl -I https://api.anthropic.com
 which node python3 npm git
 
 # Fix permissions on hook scripts
-chmod +x ~/.claude/plugins/cache/*/hooks/*.sh
-chmod +x ~/.claude/plugins/cache/*/skills/*/hooks/*.sh
+chmod +x ~/.jk/plugins/cache/*/hooks/*.sh
+chmod +x ~/.jk/plugins/cache/*/skills/*/hooks/*.sh
 
 # Check PATH includes necessary binaries
 echo $PATH
@@ -182,16 +182,16 @@ echo $PATH
 
 ```bash
 # Check hooks are registered
-grep -A 10 '"hooks"' ~/.claude/settings.json
+grep -A 10 '"hooks"' ~/.jk/settings.json
 
 # Verify hook files exist and are executable
-ls -la ~/.claude/plugins/cache/*/hooks/
+ls -la ~/.jk/plugins/cache/*/hooks/
 
 # Test hook manually
-bash ~/.claude/plugins/cache/*/hooks/pre-bash.sh <<< '{"command":"echo test"}'
+bash ~/.jk/plugins/cache/*/hooks/pre-bash.sh <<< '{"command":"echo test"}'
 
 # Re-register hooks (if using plugin)
-# Disable and re-enable plugin in Claude Code settings
+# Disable and re-enable plugin in JK settings
 ```
 
 ### Python/Node 版本不匹配
@@ -246,7 +246,7 @@ tmux new-session -d -s dev "npm run dev"
 tmux attach -t dev
 
 # Disable hook temporarily if needed
-# Edit ~/.claude/settings.json and remove pre-bash hook
+# Edit ~/.jk/settings.json and remove pre-bash hook
 ```
 
 ***
@@ -260,30 +260,30 @@ tmux attach -t dev
 **原因：**
 
 * 市场缓存未更新
-* Claude Code 版本不兼容
+* JK 版本不兼容
 * 插件文件损坏
 
 **解决方案：**
 
 ```bash
 # Inspect the plugin cache before changing it
-ls -la ~/.claude/plugins/cache/
+ls -la ~/.jk/plugins/cache/
 
 # Back up the plugin cache instead of deleting it in place
-mv ~/.claude/plugins/cache ~/.claude/plugins/cache.backup.$(date +%Y%m%d-%H%M%S)
-mkdir -p ~/.claude/plugins/cache
+mv ~/.jk/plugins/cache ~/.jk/plugins/cache.backup.$(date +%Y%m%d-%H%M%S)
+mkdir -p ~/.jk/plugins/cache
 
 # Reinstall from marketplace
-# Claude Code → Extensions → Everything Claude Code → Uninstall
+# JK → Extensions → Everything JK → Uninstall
 # Then reinstall from marketplace
 
-# Check Claude Code version
+# Check JK version
 claude --version
-# Requires Claude Code 2.0+
+# Requires JK 2.0+
 
 # Manual install (if marketplace fails)
-git clone https://github.com/affaan-m/everything-claude-code.git
-cp -r everything-claude-code ~/.claude/plugins/ecc
+git clone https://github.com/affaan-m/everything-jk.git
+cp -r everything-jk ~/.jk/plugins/ecc
 ```
 
 ### 包管理器检测失败
@@ -300,11 +300,11 @@ cp -r everything-claude-code ~/.claude/plugins/ecc
 
 ```bash
 # Set preferred package manager globally
-export CLAUDE_PACKAGE_MANAGER=pnpm
+export JK_PACKAGE_MANAGER=pnpm
 # Add to ~/.bashrc or ~/.zshrc
 
 # Or set per-project
-echo '{"packageManager": "pnpm"}' > .claude/package-manager.json
+echo '{"packageManager": "pnpm"}' > .jk/package-manager.json
 
 # Or use package.json field
 npm pkg set packageManager="pnpm@8.15.0"
@@ -333,9 +333,9 @@ rm package-lock.json  # If using pnpm/yarn/bun
 
 ```bash
 # Archive large observations instead of deleting them
-archive_dir="$HOME/.claude/homunculus/archive/$(date +%Y%m%d)"
+archive_dir="$HOME/.jk/homunculus/archive/$(date +%Y%m%d)"
 mkdir -p "$archive_dir"
-find ~/.claude/homunculus/projects -name "observations.jsonl" -size +10M -exec sh -c '
+find ~/.jk/homunculus/projects -name "observations.jsonl" -size +10M -exec sh -c '
   for file do
     base=$(basename "$(dirname "$file")")
     gzip -c "$file" > "'"$archive_dir"'/${base}-observations.jsonl.gz"
@@ -344,15 +344,15 @@ find ~/.claude/homunculus/projects -name "observations.jsonl" -size +10M -exec s
 ' sh {} +
 
 # Disable unused hooks temporarily
-# Edit ~/.claude/settings.json
+# Edit ~/.jk/settings.json
 
 # Keep active observation files small
-# Large archives should live under ~/.claude/homunculus/archive/
+# Large archives should live under ~/.jk/homunculus/archive/
 ```
 
 ### CPU 使用率高
 
-**症状：** Claude Code 占用 100% CPU
+**症状：** JK 占用 100% CPU
 
 **原因：**
 
@@ -367,13 +367,13 @@ find ~/.claude/homunculus/projects -name "observations.jsonl" -size +10M -exec s
 top -o cpu | grep claude
 
 # Disable continuous learning temporarily
-touch ~/.claude/homunculus/disabled
+touch ~/.jk/homunculus/disabled
 
-# Restart Claude Code
+# Restart JK
 # Cmd/Ctrl+Q then reopen
 
 # Check observation file size
-du -sh ~/.claude/homunculus/*/
+du -sh ~/.jk/homunculus/*/
 ```
 
 ***
@@ -384,21 +384,21 @@ du -sh ~/.claude/homunculus/*/
 
 ```bash
 # Fix hook permissions
-find ~/.claude/plugins -name "*.sh" -exec chmod +x {} \;
+find ~/.jk/plugins -name "*.sh" -exec chmod +x {} \;
 
 # Fix observation directory permissions
-chmod -R u+rwX,go+rX ~/.claude/homunculus
+chmod -R u+rwX,go+rX ~/.jk/homunculus
 ```
 
 ### "MODULE\_NOT\_FOUND"
 
 ```bash
 # Install plugin dependencies
-cd ~/.claude/plugins/cache/ecc
+cd ~/.jk/plugins/cache/ecc
 npm install
 
 # Or for manual install
-cd ~/.claude/plugins/ecc
+cd ~/.jk/plugins/ecc
 npm install
 ```
 
@@ -407,7 +407,7 @@ npm install
 ```bash
 # Windows-specific: Ensure scripts use correct line endings
 # Convert CRLF to LF
-find ~/.claude/plugins -name "*.sh" -exec dos2unix {} \;
+find ~/.jk/plugins -name "*.sh" -exec dos2unix {} \;
 
 # Or install dos2unix
 # macOS: brew install dos2unix
@@ -420,19 +420,19 @@ find ~/.claude/plugins -name "*.sh" -exec dos2unix {} \;
 
 如果您仍然遇到问题：
 
-1. **检查 GitHub Issues**：[github.com/affaan-m/everything-claude-code/issues](https://github.com/affaan-m/everything-claude-code/issues)
+1. **检查 GitHub Issues**：[github.com/affaan-m/everything-jk/issues](https://github.com/affaan-m/everything-jk/issues)
 2. **启用调试日志记录**：
    ```bash
-   export CLAUDE_DEBUG=1
-   export CLAUDE_LOG_LEVEL=debug
+   export JK_DEBUG=1
+   export JK_LOG_LEVEL=debug
    ```
 3. **收集诊断信息**：
    ```bash
    claude --version
    node --version
    python3 --version
-   echo $CLAUDE_PACKAGE_MANAGER
-   ls -la ~/.claude/plugins/cache/
+   echo $JK_PACKAGE_MANAGER
+   ls -la ~/.jk/plugins/cache/
    ```
 4. **提交 Issue**：包括调试日志、错误信息和诊断信息
 

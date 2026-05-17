@@ -1,6 +1,6 @@
 # 钩子
 
-钩子是事件驱动的自动化程序，在 Claude Code 工具执行前后触发。它们用于强制执行代码质量、及早发现错误以及自动化重复性检查。
+钩子是事件驱动的自动化程序，在 JK 工具执行前后触发。它们用于强制执行代码质量、及早发现错误以及自动化重复性检查。
 
 ## 钩子如何工作
 
@@ -53,7 +53,7 @@
 
 ### 禁用钩子
 
-在 `hooks.json` 中移除或注释掉钩子条目。如果作为插件安装，请在您的 `~/.claude/settings.json` 中覆盖：
+在 `hooks.json` 中移除或注释掉钩子条目。如果作为插件安装，请在您的 `~/.jk/settings.json` 中覆盖：
 
 ```json
 {
@@ -75,10 +75,10 @@
 
 ```bash
 # minimal | standard | strict (default: standard)
-export ECC_HOOK_PROFILE=standard
+export JK_HOOK_PROFILE=standard
 
 # Disable specific hook IDs (comma-separated)
-export ECC_DISABLED_HOOKS="pre:bash:tmux-reminder,post:edit:typecheck"
+export JK_DISABLED_HOOKS="pre:bash:tmux-reminder,post:edit:typecheck"
 ```
 
 配置文件：

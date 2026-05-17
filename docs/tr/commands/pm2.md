@@ -36,7 +36,7 @@ Projeyi otomatik analiz et ve PM2 servis komutları oluştur.
 project/
 ├── ecosystem.config.cjs              # PM2 config
 ├── {backend}/start.cjs               # Python wrapper (geçerliyse)
-└── .claude/
+└── .jk/
     ├── commands/
     │   ├── pm2-all.md                # Hepsini başlat + monit
     │   ├── pm2-all-stop.md           # Hepsini durdur
@@ -202,8 +202,8 @@ pm2 monit
 1. Servisleri taramak için projeyi tara
 2. `ecosystem.config.cjs` oluştur
 3. Python servisleri için `{backend}/start.cjs` oluştur (geçerliyse)
-4. `.claude/commands/` dizininde komut dosyaları oluştur
-5. `.claude/scripts/` dizininde script dosyaları oluştur
+4. `.jk/commands/` dizininde komut dosyaları oluştur
+5. `.jk/scripts/` dizininde script dosyaları oluştur
 6. **Proje CLAUDE.md'yi PM2 bilgisiyle güncelle** (aşağıya bakın)
 7. **Terminal komutlarıyla tamamlama özetini göster**
 

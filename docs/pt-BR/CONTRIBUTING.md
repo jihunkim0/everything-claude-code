@@ -1,6 +1,6 @@
-# Contribuindo para o Everything Claude Code
+# Contribuindo para o Everything JK
 
-Obrigado por querer contribuir! Este repositório é um recurso comunitário para usuários do Claude Code.
+Obrigado por querer contribuir! Este repositório é um recurso comunitário para usuários do JK.
 
 ## Índice
 
@@ -51,8 +51,8 @@ Comandos slash que invocam fluxos de trabalho úteis:
 
 ```bash
 # 1. Fork e clone
-gh repo fork affaan-m/everything-claude-code --clone
-cd everything-claude-code
+gh repo fork affaan-m/everything-jk --clone
+cd everything-jk
 
 # 2. Criar uma branch
 git checkout -b feat/minha-contribuicao
@@ -60,8 +60,8 @@ git checkout -b feat/minha-contribuicao
 # 3. Adicionar sua contribuição (veja as seções abaixo)
 
 # 4. Testar localmente
-cp -r skills/minha-skill ~/.claude/skills/  # para skills
-# Em seguida teste com o Claude Code
+cp -r skills/minha-skill ~/.jk/skills/  # para skills
+# Em seguida teste com o JK
 
 # 5. Enviar PR
 git add . && git commit -m "feat: adicionar minha-skill" && git push -u origin feat/minha-contribuicao
@@ -71,7 +71,7 @@ git add . && git commit -m "feat: adicionar minha-skill" && git push -u origin f
 
 ## Contribuindo com Skills
 
-Skills são módulos de conhecimento que o Claude Code carrega baseado no contexto.
+Skills são módulos de conhecimento que o JK carrega baseado no contexto.
 
 ### Estrutura de Diretório
 
@@ -87,7 +87,7 @@ skills/
 ---
 name: nome-da-sua-skill
 description: Breve descrição mostrada na lista de skills
-origin: ECC
+origin: JK
 ---
 
 # Título da Sua Skill
@@ -124,7 +124,7 @@ Descreva cenários onde esta skill se aplica.
 - [ ] Inclui exemplos práticos de código
 - [ ] Abaixo de 500 linhas
 - [ ] Usa cabeçalhos de seção claros
-- [ ] Testada com o Claude Code
+- [ ] Testada com o JK
 
 ### Exemplos de Skills
 
@@ -210,7 +210,7 @@ Saída: [o que você retorna]
 
 ## Contribuindo com Hooks
 
-Hooks são comportamentos automáticos disparados por eventos do Claude Code.
+Hooks são comportamentos automáticos disparados por eventos do JK.
 
 ### Localização do Arquivo
 
@@ -330,7 +330,7 @@ Skills e agentes podem usar ferramentas **MCP (Model Context Protocol)** para ob
 
 ### Subconjuntos de Skills (Codex e Cursor)
 
-O ECC vem com subconjuntos de skills para outros harnesses:
+O JK vem com subconjuntos de skills para outros harnesses:
 
 - **Codex:** `.agents/skills/` — skills listadas em `agents/openai.yaml` são carregadas pelo Codex.
 - **Cursor:** `.cursor/skills/` — um subconjunto de skills é incluído para Cursor.
@@ -378,7 +378,7 @@ Como você testou isso.
 
 ## Checklist
 - [ ] Segue as diretrizes de formato
-- [ ] Testado com o Claude Code
+- [ ] Testado com o JK
 - [ ] Sem informações sensíveis (chaves de API, caminhos)
 - [ ] Descrições claras
 ```
@@ -418,7 +418,7 @@ Como você testou isso.
 
 ## Dúvidas?
 
-- **Issues:** [github.com/affaan-m/everything-claude-code/issues](https://github.com/affaan-m/everything-claude-code/issues)
+- **Issues:** [github.com/affaan-m/everything-jk/issues](https://github.com/affaan-m/everything-jk/issues)
 - **X/Twitter:** [@affaanmustafa](https://x.com/affaanmustafa)
 
 ---

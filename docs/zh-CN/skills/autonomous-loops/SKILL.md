@@ -1,7 +1,7 @@
 ---
 name: autonomous-loops
 description: "自主Claude代码循环的模式与架构——从简单的顺序管道到基于RFC的多智能体有向无环图系统。"
-origin: ECC
+origin: JK
 ---
 
 # 自主循环技能
@@ -9,7 +9,7 @@ origin: ECC
 > 兼容性说明 (v1.8.0): `autonomous-loops` 保留一个发布周期。
 > 规范的技能名称现在是 `continuous-agent-loop`。新的循环指南应在此处编写，而此技能继续可用以避免破坏现有工作流。
 
-在循环中自主运行 Claude Code 的模式、架构和参考实现。涵盖从简单的 `claude -p` 管道到完整的 RFC 驱动的多智能体 DAG 编排的一切。
+在循环中自主运行 JK 的模式、架构和参考实现。涵盖从简单的 `claude -p` 管道到完整的 RFC 驱动的多智能体 DAG 编排的一切。
 
 ## 何时使用
 
@@ -43,7 +43,7 @@ origin: ECC
 
 > 如果你无法想出这样的循环，那意味着你甚至无法在交互模式下驱动 LLM 来修复你的代码。
 
-`claude -p` 标志以非交互方式运行 Claude Code 并附带提示，完成后退出。链式调用来构建管道：
+`claude -p` 标志以非交互方式运行 JK 并附带提示，完成后退出。链式调用来构建管道：
 
 ```bash
 #!/bin/bash
@@ -90,9 +90,9 @@ claude -p --model opus "Review all changes for security issues, race conditions,
 
 ```bash
 # Pass context via files, not prompt length
-echo "Focus areas: auth module, API rate limiting" > .claude-context.md
-claude -p "Read .claude-context.md for priorities. Work through them in order."
-rm .claude-context.md
+echo "Focus areas: auth module, API rate limiting" > .jk-context.md
+claude -p "Read .jk-context.md for priorities. Work through them in order."
+rm .jk-context.md
 ```
 
 **使用 `--allowedTools` 限制：**
@@ -109,7 +109,7 @@ claude -p --allowedTools "Read,Write,Edit,Bash" "Implement the fixes from securi
 
 ## 2. NanoClaw REPL
 
-**ECC 内置的持久循环。** 一个具有会话感知的 REPL，它使用完整的对话历史同步调用 `claude -p`。
+**JK 内置的持久循环。** 一个具有会话感知的 REPL，它使用完整的对话历史同步调用 `claude -p`。
 
 ```bash
 # Start the default session
@@ -121,7 +121,7 @@ CLAW_SESSION=my-project CLAW_SKILLS=tdd-workflow,security-review node scripts/cl
 
 ### 工作原理
 
-1. 从 `~/.claude/claw/{session}.md` 加载对话历史
+1. 从 `~/.jk/claw/{session}.md` 加载对话历史
 2. 每个用户消息都连同完整历史记录作为上下文发送给 `claude -p`
 3. 响应被追加到会话文件中（Markdown 作为数据库）
 4. 会话在重启后持久存在
@@ -168,9 +168,9 @@ PROMPT 1（协调器）              PROMPT 2（子代理）
    * 现有迭代的快照（用于确保唯一性）
 4. **波次管理** — 对于无限模式，部署 3-5 个智能体的波次，直到上下文耗尽
 
-### 通过 Claude Code 命令实现
+### 通过 JK 命令实现
 
-创建 `.claude/commands/infinite.md`：
+创建 `.jk/commands/infinite.md`：
 
 ```markdown
 从 $ARGUMENTS 中解析以下参数：
@@ -212,7 +212,7 @@ PROMPT 1（协调器）              PROMPT 2（子代理）
 
 ## 4. 持续 Claude PR 循环
 
-**一个生产级的 shell 脚本**，在持续循环中运行 Claude Code，创建 PR，等待 CI，并自动合并。由 AnandChowdhary 创建（致谢：@AnandChowdhary）。
+**一个生产级的 shell 脚本**，在持续循环中运行 JK，创建 PR，等待 CI，并自动合并。由 AnandChowdhary 创建（致谢：@AnandChowdhary）。
 
 ### 核心循环
 
@@ -298,7 +298,7 @@ Claude 可以通过输出一个魔法短语来发出“我完成了”的信号�
 ```bash
 continuous-claude \
   --prompt "Fix all bugs in the issue tracker" \
-  --completion-signal "CONTINUOUS_CLAUDE_PROJECT_COMPLETE" \
+  --completion-signal "CONTINUOUS_JK_PROJECT_COMPLETE" \
   --completion-threshold 3  # Stops after 3 consecutive signals
 ```
 
@@ -579,7 +579,7 @@ evictionContext ─────────────────────�
 
 2. **连续 Claude + 去草率化** — 为每次迭代添加带有去草率化指令的 `--review-prompt`。
 
-3. **任何循环 + 验证** — 在提交前，使用 ECC 的 `/verify` 命令或 `verification-loop` 技能作为关卡。
+3. **任何循环 + 验证** — 在提交前，使用 JK 的 `/verify` 命令或 `verification-loop` 技能作为关卡。
 
 4. **Ralphinho 在简单循环中的分层方法** — 即使在顺序流水线中，你也可以将简单任务路由到 Haiku，复杂任务路由到 Opus：
    ```bash
@@ -617,5 +617,5 @@ evictionContext ─────────────────────�
 | Ralphinho | enitrat | credit: @enitrat |
 | Infinite Agentic Loop | disler | credit: @disler |
 | Continuous Claude | AnandChowdhary | credit: @AnandChowdhary |
-| NanoClaw | ECC | 此仓库中的 `/claw` 命令 |
-| Verification Loop | ECC | 此仓库中的 `skills/verification-loop/` |
+| NanoClaw | JK | 此仓库中的 `/claw` 命令 |
+| Verification Loop | JK | 此仓库中的 `skills/verification-loop/` |

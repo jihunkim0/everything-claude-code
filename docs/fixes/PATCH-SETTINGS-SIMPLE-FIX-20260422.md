@@ -3,7 +3,7 @@
 ## Summary
 
 `docs/fixes/patch_settings_cl_v2_simple.ps1` is the minimal PowerShell
-helper that patches `~/.claude/settings.local.json` so the observer hook
+helper that patches `~/.jk/settings.local.json` so the observer hook
 points at `observe-wrapper.sh`. It is the "simple" counterpart of
 `docs/fixes/install_hook_wrapper.ps1` (PR #1540): it never copies the
 wrapper script, it only rewrites the settings file.
@@ -11,7 +11,7 @@ wrapper script, it only rewrites the settings file.
 The previous version of this helper registered the raw `observe.sh` path
 as the hook command, shared a single command string across `PreToolUse`
 and `PostToolUse`, and relied on `ConvertTo-Json` defaults that can emit
-CRLF line endings. Under Claude Code v2.1.116 the first argv token is
+CRLF line endings. Under JK v2.1.116 the first argv token is
 duplicated, so the wrapper needs to be invoked with a specific shape and
 the two hook phases need distinct entries.
 
@@ -35,8 +35,8 @@ the two hook phases need distinct entries.
 ## Resulting command shape
 
 ```
-bash "C:/Users/<you>/.claude/skills/continuous-learning/hooks/observe-wrapper.sh" pre
-bash "C:/Users/<you>/.claude/skills/continuous-learning/hooks/observe-wrapper.sh" post
+bash "C:/Users/<you>/.jk/skills/continuous-learning/hooks/observe-wrapper.sh" pre
+bash "C:/Users/<you>/.jk/skills/continuous-learning/hooks/observe-wrapper.sh" post
 ```
 
 ## Usage

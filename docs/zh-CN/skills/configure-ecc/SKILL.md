@@ -1,41 +1,41 @@
 ---
 name: configure-ecc
-description: Everything Claude Code 的交互式安装程序 — 引导用户选择并安装技能和规则到用户级或项目级目录，验证路径，并可选择优化已安装文件。
-origin: ECC
+description: Everything JK 的交互式安装程序 — 引导用户选择并安装技能和规则到用户级或项目级目录，验证路径，并可选择优化已安装文件。
+origin: JK
 ---
 
-# 配置 Everything Claude Code (ECC)
+# 配置 Everything JK (JK)
 
-一个交互式、分步安装向导，用于 Everything Claude Code 项目。使用 `AskUserQuestion` 引导用户选择性安装技能和规则，然后验证正确性并提供优化。
+一个交互式、分步安装向导，用于 Everything JK 项目。使用 `AskUserQuestion` 引导用户选择性安装技能和规则，然后验证正确性并提供优化。
 
 ## 何时激活
 
-* 用户说 "configure ecc"、"install ecc"、"setup everything claude code" 或类似表述
+* 用户说 "configure ecc"、"install ecc"、"setup Everything JK" 或类似表述
 * 用户想要从此项目中选择性安装技能或规则
-* 用户想要验证或修复现有的 ECC 安装
+* 用户想要验证或修复现有的 JK 安装
 * 用户想要为其项目优化已安装的技能或规则
 
 ## 先决条件
 
-此技能必须在激活前对 Claude Code 可访问。有两种引导方式：
+此技能必须在激活前对 JK 可访问。有两种引导方式：
 
-1. **通过插件**: `/plugin install everything-claude-code@everything-claude-code` — 插件会自动加载此技能
-2. **手动**: 仅将此技能复制到 `~/.claude/skills/configure-ecc/SKILL.md`，然后通过说 "configure ecc" 激活
+1. **通过插件**: `/plugin install everything-jk@everything-jk` — 插件会自动加载此技能
+2. **手动**: 仅将此技能复制到 `~/.jk/skills/configure-ecc/SKILL.md`，然后通过说 "configure ecc" 激活
 
 ***
 
-## 步骤 0：克隆 ECC 仓库
+## 步骤 0：克隆 JK 仓库
 
-在任何安装之前，将最新的 ECC 源代码克隆到 `/tmp`：
+在任何安装之前，将最新的 JK 源代码克隆到 `/tmp`：
 
 ```bash
-rm -rf /tmp/everything-claude-code
-git clone https://github.com/affaan-m/everything-claude-code.git /tmp/everything-claude-code
+rm -rf /tmp/everything-jk
+git clone https://github.com/affaan-m/everything-jk.git /tmp/everything-jk
 ```
 
-将 `ECC_ROOT=/tmp/everything-claude-code` 设置为所有后续复制操作的源。
+将 `JK_ROOT=/tmp/everything-jk` 设置为所有后续复制操作的源。
 
-如果克隆失败（网络问题等），使用 `AskUserQuestion` 要求用户提供现有 ECC 克隆的本地路径。
+如果克隆失败（网络问题等），使用 `AskUserQuestion` 要求用户提供现有 JK 克隆的本地路径。
 
 ***
 
@@ -44,18 +44,18 @@ git clone https://github.com/affaan-m/everything-claude-code.git /tmp/everything
 使用 `AskUserQuestion` 询问用户安装位置：
 
 ```
-问题："ECC组件应安装在哪里？"
+问题："JK组件应安装在哪里？"
 选项：
-  - "用户级别 (~/.claude/)" — "适用于您所有的Claude Code项目"
-  - "项目级别 (.claude/)" — "仅适用于当前项目"
+  - "用户级别 (~/.jk/)" — "适用于您所有的JK项目"
+  - "项目级别 (.jk/)" — "仅适用于当前项目"
   - "两者" — "通用/共享项在用户级别，项目特定项在项目级别"
 ```
 
 将选择存储为 `INSTALL_LEVEL`。设置目标目录：
 
-* 用户级别：`TARGET=~/.claude`
-* 项目级别：`TARGET=.claude`（相对于当前项目根目录）
-* 两者：`TARGET_USER=~/.claude`，`TARGET_PROJECT=.claude`
+* 用户级别：`TARGET=~/.jk`
+* 项目级别：`TARGET=.jk`（相对于当前项目根目录）
+* 两者：`TARGET_USER=~/.jk`，`TARGET_PROJECT=.jk`
 
 如果目标目录不存在，则创建它们：
 
@@ -201,7 +201,7 @@ mkdir -p $TARGET/skills $TARGET/rules
 对于每个选定的技能，复制整个技能目录：
 
 ```bash
-cp -r $ECC_ROOT/skills/<skill-name> $TARGET/skills/
+cp -r $JK_ROOT/skills/<skill-name> $TARGET/skills/
 ```
 
 注意：`continuous-learning` 和 `continuous-learning-v2` 有额外的文件（config.json、钩子、脚本）——确保复制整个目录，而不仅仅是 SKILL.md。
@@ -225,12 +225,12 @@ cp -r $ECC_ROOT/skills/<skill-name> $TARGET/skills/
 
 ```bash
 # Common rules (flat copy into rules/)
-cp -r $ECC_ROOT/rules/common/* $TARGET/rules/
+cp -r $JK_ROOT/rules/common/* $TARGET/rules/
 
 # Language-specific rules (flat copy into rules/)
-cp -r $ECC_ROOT/rules/typescript/* $TARGET/rules/   # if selected
-cp -r $ECC_ROOT/rules/python/* $TARGET/rules/        # if selected
-cp -r $ECC_ROOT/rules/golang/* $TARGET/rules/        # if selected
+cp -r $JK_ROOT/rules/typescript/* $TARGET/rules/   # if selected
+cp -r $JK_ROOT/rules/python/* $TARGET/rules/        # if selected
+cp -r $JK_ROOT/rules/golang/* $TARGET/rules/        # if selected
 ```
 
 **重要**：如果用户选择了任何特定语言的规则但**没有**选择通用规则，警告他们：
@@ -257,15 +257,15 @@ ls -la $TARGET/rules/
 扫描所有已安装的 `.md` 文件中的路径引用：
 
 ```bash
-grep -rn "~/.claude/" $TARGET/skills/ $TARGET/rules/
+grep -rn "~/.jk/" $TARGET/skills/ $TARGET/rules/
 grep -rn "../common/" $TARGET/rules/
 grep -rn "skills/" $TARGET/skills/
 ```
 
-**对于项目级别安装**，标记任何对 `~/.claude/` 路径的引用：
+**对于项目级别安装**，标记任何对 `~/.jk/` 路径的引用：
 
-* 如果技能引用 `~/.claude/settings.json` — 这通常没问题（设置始终是用户级别的）
-* 如果技能引用 `~/.claude/skills/` 或 `~/.claude/rules/` — 如果仅安装在项目级别，这可能损坏
+* 如果技能引用 `~/.jk/settings.json` — 这通常没问题（设置始终是用户级别的）
+* 如果技能引用 `~/.jk/skills/` 或 `~/.jk/rules/` — 如果仅安装在项目级别，这可能损坏
 * 如果技能通过名称引用另一项技能 — 检查被引用的技能是否也已安装
 
 ### 4c：检查技能间的交叉引用
@@ -275,7 +275,7 @@ grep -rn "skills/" $TARGET/skills/
 * `django-tdd` 可能会引用 `django-patterns`
 * `laravel-tdd` 可能会引用 `laravel-patterns`
 * `springboot-tdd` 可能会引用 `springboot-patterns`
-* `continuous-learning-v2` 引用 `~/.claude/homunculus/` 目录
+* `continuous-learning-v2` 引用 `~/.jk/homunculus/` 目录
 * `python-testing` 可能会引用 `python-patterns`
 * `golang-testing` 可能会引用 `golang-patterns`
 * `crosspost` 引用 `content-engine` 和 `x-api`
@@ -290,8 +290,8 @@ grep -rn "skills/" $TARGET/skills/
 
 1. **文件**：包含问题引用的文件
 2. **行号**：行号
-3. **问题**：哪里出错了（例如，"引用了 ~/.claude/skills/python-patterns 但 python-patterns 未安装"）
-4. **建议的修复**：该怎么做（例如，"安装 python-patterns 技能" 或 "将路径更新为 .claude/skills/"）
+3. **问题**：哪里出错了（例如，"引用了 ~/.jk/skills/python-patterns 但 python-patterns 未安装"）
+4. **建议的修复**：该怎么做（例如，"安装 python-patterns 技能" 或 "将路径更新为 .jk/skills/"）
 
 ***
 
@@ -326,7 +326,7 @@ grep -rn "skills/" $TARGET/skills/
    * 安全要求
 3. 在安装目标处就地编辑规则文件
 
-**关键**：只修改安装目标（`$TARGET/`）中的文件，**绝不**修改源 ECC 仓库（`$ECC_ROOT/`）中的文件。
+**关键**：只修改安装目标（`$TARGET/`）中的文件，**绝不**修改源 JK 仓库（`$JK_ROOT/`）中的文件。
 
 ***
 
@@ -335,13 +335,13 @@ grep -rn "skills/" $TARGET/skills/
 从 `/tmp` 清理克隆的仓库：
 
 ```bash
-rm -rf /tmp/everything-claude-code
+rm -rf /tmp/everything-jk
 ```
 
 然后打印摘要报告：
 
 ```
-## ECC 安装完成
+## JK 安装完成
 
 ### 安装目标
 - 级别：[用户级别 / 项目级别 / 两者]
@@ -367,18 +367,18 @@ rm -rf /tmp/everything-claude-code
 
 ## 故障排除
 
-### "Claude Code 未获取技能"
+### "JK 未获取技能"
 
 * 验证技能目录包含一个 `SKILL.md` 文件（不仅仅是松散的 .md 文件）
-* 对于用户级别：检查 `~/.claude/skills/<skill-name>/SKILL.md` 是否存在
-* 对于项目级别：检查 `.claude/skills/<skill-name>/SKILL.md` 是否存在
+* 对于用户级别：检查 `~/.jk/skills/<skill-name>/SKILL.md` 是否存在
+* 对于项目级别：检查 `.jk/skills/<skill-name>/SKILL.md` 是否存在
 
 ### "规则不工作"
 
 * 规则是平面文件，不在子目录中：`$TARGET/rules/coding-style.md`（正确）对比 `$TARGET/rules/common/coding-style.md`（对于平面安装不正确）
-* 安装规则后重启 Claude Code
+* 安装规则后重启 JK
 
 ### "项目级别安装后出现路径引用错误"
 
-* 有些技能假设 `~/.claude/` 路径。运行步骤 4 验证来查找并修复这些问题。
-* 对于 `continuous-learning-v2`，`~/.claude/homunculus/` 目录始终是用户级别的 — 这是预期的，不是错误。
+* 有些技能假设 `~/.jk/` 路径。运行步骤 4 验证来查找并修复这些问题。
+* 对于 `continuous-learning-v2`，`~/.jk/homunculus/` 目录始终是用户级别的 — 这是预期的，不是错误。

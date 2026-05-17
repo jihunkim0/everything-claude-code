@@ -153,7 +153,7 @@ Combinar saídas em um único relatório
 
 Para workers externos em tmux panes com git worktrees separados, use `node scripts/orchestrate-worktrees.js plan.json --execute`. O padrão embutido de orquestração permanece no processo atual; o helper é para sessões longas ou cross-harness.
 
-Quando os workers precisarem enxergar arquivos locais sujos ou não rastreados do checkout principal, adicione `seedPaths` ao arquivo de plano. O ECC faz overlay apenas desses caminhos selecionados em cada worktree do worker após `git worktree add`, mantendo o branch isolado e ainda expondo scripts, planos ou docs em andamento.
+Quando os workers precisarem enxergar arquivos locais sujos ou não rastreados do checkout principal, adicione `seedPaths` ao arquivo de plano. O JK faz overlay apenas desses caminhos selecionados em cada worktree do worker após `git worktree add`, mantendo o branch isolado e ainda expondo scripts, planos ou docs em andamento.
 
 ```json
 {
@@ -161,7 +161,7 @@ Quando os workers precisarem enxergar arquivos locais sujos ou não rastreados d
   "seedPaths": [
     "scripts/orchestrate-worktrees.js",
     "scripts/lib/tmux-worktree-orchestrator.js",
-    ".claude/plan/workflow-e2e-test.json"
+    ".jk/plan/workflow-e2e-test.json"
   ],
   "workers": [
     { "name": "docs", "task": "Update orchestration docs." }
@@ -172,7 +172,7 @@ Quando os workers precisarem enxergar arquivos locais sujos ou não rastreados d
 Para exportar um snapshot do control plane para uma sessão tmux/worktree ao vivo, rode:
 
 ```bash
-node scripts/orchestration-status.js .claude/plan/workflow-visual-proof.json
+node scripts/orchestration-status.js .jk/plan/workflow-visual-proof.json
 ```
 
 O snapshot inclui atividade da sessão, metadados de pane do tmux, estado dos workers, objetivos, overlays semeados e resumos recentes de handoff em formato JSON.

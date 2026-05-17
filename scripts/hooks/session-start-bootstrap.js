@@ -4,26 +4,26 @@
 /**
  * session-start-bootstrap.js
  *
- * Bootstrap loader for the ECC SessionStart hook.
+ * Bootstrap loader for the JK SessionStart hook.
  *
  * Problem this solves: the previous approach embedded this logic as an inline
  * `node -e "..."` string inside hooks.json. Characters like `!` (used in
  * `!org.isDirectory()`) can trigger bash history expansion or other shell
  * interpretation issues depending on the environment, causing
- * "SessionStart:startup hook error" to appear in the Claude Code CLI header.
+ * "SessionStart:startup hook error" to appear in the JK CLI header.
  *
  * By extracting to a standalone file, the shell never sees the JavaScript
  * source and the `!` characters are safe. Behaviour is otherwise identical.
  *
  * How it works:
- *   1. Reads the raw JSON event from stdin (passed by Claude Code).
- *   2. Resolves the ECC plugin root directory (via CLAUDE_PLUGIN_ROOT env var
+ *   1. Reads the raw JSON event from stdin (passed by JK).
+ *   2. Resolves the JK plugin root directory (via JK_PLUGIN_ROOT env var
  *      or a set of well-known fallback paths).
  *   3. Delegates to `scripts/hooks/run-with-flags.js` with the `session:start`
  *      event, which applies hook-profile gating and then runs session-start.js.
  *   4. Passes stdout/stderr through and forwards the child exit code.
  *   5. If the plugin root cannot be found, emits a warning and passes stdin
- *      through unchanged so Claude Code can continue normally.
+ *      through unchanged so JK can continue normally.
  */
 
 const fs = require('fs');
@@ -31,7 +31,7 @@ const path = require('path');
 const { spawnSync } = require('child_process');
 
 const CURRENT_PLUGIN_SLUG = 'ecc';
-const LEGACY_PLUGIN_SLUG = 'everything-claude-code';
+const LEGACY_PLUGIN_SLUG = 'everything-jk';
 const KNOWN_PLUGIN_PATHS = [
   [CURRENT_PLUGIN_SLUG],
   [`${CURRENT_PLUGIN_SLUG}@${CURRENT_PLUGIN_SLUG}`],
@@ -49,7 +49,7 @@ const raw = fs.readFileSync(0, 'utf8');
 const rel = path.join('scripts', 'hooks', 'run-with-flags.js');
 
 /**
- * Returns true when `candidate` looks like a valid ECC plugin root, i.e. the
+ * Returns true when `candidate` looks like a valid JK plugin root, i.e. the
  * run-with-flags.js runner exists inside it.
  *
  * @param {unknown} candidate
@@ -61,30 +61,30 @@ function hasRunnerRoot(candidate) {
 }
 
 /**
- * Resolves the ECC plugin root using the following priority order:
- *   1. CLAUDE_PLUGIN_ROOT environment variable
- *   2. ~/.claude (direct install)
- *   3. Several well-known plugin sub-paths under ~/.claude/plugins/ (current + legacy)
- *   4. Versioned cache directories under ~/.claude/plugins/cache/{ecc,everything-claude-code}/
- *   5. Falls back to ~/.claude if nothing else matches
+ * Resolves the JK plugin root using the following priority order:
+ *   1. JK_PLUGIN_ROOT environment variable
+ *   2. ~/.jk (direct install)
+ *   3. Several well-known plugin sub-paths under ~/.jk/plugins/ (current + legacy)
+ *   4. Versioned cache directories under ~/.jk/plugins/cache/{ecc,everything-jk}/
+ *   5. Falls back to ~/.jk if nothing else matches
  *
  * @returns {string}
  */
 function resolvePluginRoot() {
-  const envRoot = process.env.CLAUDE_PLUGIN_ROOT || '';
+  const envRoot = process.env.JK_PLUGIN_ROOT || '';
   if (hasRunnerRoot(envRoot)) {
     return path.resolve(envRoot.trim());
   }
 
   const home = require('os').homedir();
-  const claudeDir = path.join(home, '.claude');
+  const jkDir = path.join(home, '.jk');
 
-  if (hasRunnerRoot(claudeDir)) {
-    return claudeDir;
+  if (hasRunnerRoot(jkDir)) {
+    return jkDir;
   }
 
   const knownPaths = KNOWN_PLUGIN_PATHS.map((segments) =>
-    path.join(claudeDir, 'plugins', ...segments)
+    path.join(jkDir, 'plugins', ...segments)
   );
 
   for (const candidate of knownPaths) {
@@ -93,10 +93,10 @@ function resolvePluginRoot() {
     }
   }
 
-  // Walk versioned cache: ~/.claude/plugins/cache/{ecc,everything-claude-code}/<org>/<version>/
+  // Walk versioned cache: ~/.jk/plugins/cache/{ecc,everything-jk}/<org>/<version>/
   try {
     for (const slug of CACHE_PLUGIN_SLUGS) {
-      const cacheBase = path.join(claudeDir, 'plugins', 'cache', slug);
+      const cacheBase = path.join(jkDir, 'plugins', 'cache', slug);
       for (const org of fs.readdirSync(cacheBase, { withFileTypes: true })) {
         if (!org.isDirectory()) continue;
         for (const version of fs.readdirSync(path.join(cacheBase, org.name), { withFileTypes: true })) {
@@ -112,7 +112,7 @@ function resolvePluginRoot() {
     // cache directory may not exist; that's fine
   }
 
-  return claudeDir;
+  return jkDir;
 }
 
 const root = resolvePluginRoot();
@@ -156,6 +156,6 @@ if (fs.existsSync(script)) {
 }
 
 process.stderr.write(
-  '[SessionStart] WARNING: could not resolve ECC plugin root; skipping session-start hook\n'
+  '[SessionStart] WARNING: could not resolve JK plugin root; skipping session-start hook\n'
 );
 process.stdout.write(raw);

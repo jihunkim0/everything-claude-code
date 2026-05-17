@@ -12,10 +12,10 @@ Ao criar um checkpoint:
 
 1. Rode `/verify quick` para garantir que o estado atual está limpo
 2. Crie um git stash ou commit com o nome do checkpoint
-3. Registre o checkpoint em `.claude/checkpoints.log`:
+3. Registre o checkpoint em `.jk/checkpoints.log`:
 
 ```bash
-echo "$(date +%Y-%m-%d-%H:%M) | $CHECKPOINT_NAME | $(git rev-parse --short HEAD)" >> .claude/checkpoints.log
+echo "$(date +%Y-%m-%d-%H:%M) | $CHECKPOINT_NAME | $(git rev-parse --short HEAD)" >> .jk/checkpoints.log
 ```
 
 4. Informe que o checkpoint foi criado

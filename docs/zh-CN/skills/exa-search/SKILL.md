@@ -1,7 +1,7 @@
 ---
 name: exa-search
 description: 通过Exa MCP进行神经搜索，适用于网络、代码和公司研究。当用户需要网络搜索、代码示例、公司情报、人员查找，或使用Exa神经搜索引擎进行AI驱动的深度研究时使用。
-origin: ECC
+origin: JK
 ---
 
 # Exa 搜索
@@ -19,7 +19,7 @@ origin: ECC
 
 ## MCP 要求
 
-必须配置 Exa MCP 服务器。添加到 `~/.claude.json`：
+必须配置 Exa MCP 服务器。添加到 `~/.jk.json`：
 
 ```json
 "exa-web-search": {

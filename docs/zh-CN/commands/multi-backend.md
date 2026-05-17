@@ -33,7 +33,7 @@
 ```
 # 新会话调用
 Bash({
-  command: "~/.claude/bin/codeagent-wrapper {{LITE_MODE_FLAG}}--backend codex - \"$PWD\" <<'EOF'
+  command: "~/.jk/bin/codeagent-wrapper {{LITE_MODE_FLAG}}--backend codex - \"$PWD\" <<'EOF'
 ROLE_FILE: <角色提示路径>
 <TASK>
 需求: <增强后的需求（若未增强则为 $ARGUMENTS）>
@@ -48,7 +48,7 @@ EOF",
 
 # 恢复会话调用
 Bash({
-  command: "~/.claude/bin/codeagent-wrapper {{LITE_MODE_FLAG}}--backend codex resume <SESSION_ID> - \"$PWD\" <<'EOF'
+  command: "~/.jk/bin/codeagent-wrapper {{LITE_MODE_FLAG}}--backend codex resume <SESSION_ID> - \"$PWD\" <<'EOF'
 ROLE_FILE: <角色提示路径>
 <TASK>
 需求: <增强后的需求（若未增强则为 $ARGUMENTS）>
@@ -66,9 +66,9 @@ EOF",
 
 | 阶段 | Codex |
 |-------|-------|
-| 分析 | `~/.claude/.ccg/prompts/codex/analyzer.md` |
-| 规划 | `~/.claude/.ccg/prompts/codex/architect.md` |
-| 评审 | `~/.claude/.ccg/prompts/codex/reviewer.md` |
+| 分析 | `~/.jk/.ccg/prompts/codex/analyzer.md` |
+| 规划 | `~/.jk/.ccg/prompts/codex/architect.md` |
+| 评审 | `~/.jk/.ccg/prompts/codex/reviewer.md` |
 
 **会话复用**：每次调用返回 `SESSION_ID: xxx`，在后续阶段使用 `resume xxx`。在第 2 阶段保存 `CODEX_SESSION`，在第 3 和第 5 阶段使用 `resume`。
 
@@ -101,7 +101,7 @@ EOF",
 
 **必须调用 Codex**（遵循上述调用规范）：
 
-* ROLE\_FILE：`~/.claude/.ccg/prompts/codex/analyzer.md`
+* ROLE\_FILE：`~/.jk/.ccg/prompts/codex/analyzer.md`
 * 需求：增强后的需求（或未增强时的 $ARGUMENTS）
 * 上下文：来自阶段 1 的项目上下文
 * 输出：技术可行性分析、推荐解决方案（至少 2 个）、风险评估
@@ -116,12 +116,12 @@ EOF",
 
 **必须调用 Codex**（使用 `resume <CODEX_SESSION>` 以复用会话）：
 
-* ROLE\_FILE：`~/.claude/.ccg/prompts/codex/architect.md`
+* ROLE\_FILE：`~/.jk/.ccg/prompts/codex/architect.md`
 * 需求：用户选择的解决方案
 * 上下文：阶段 2 的分析结果
 * 输出：文件结构、函数/类设计、依赖关系
 
-Claude 综合规划，在用户批准后保存到 `.claude/plan/task-name.md`。
+Claude 综合规划，在用户批准后保存到 `.jk/plan/task-name.md`。
 
 ### 阶段 4：实施
 
@@ -137,7 +137,7 @@ Claude 综合规划，在用户批准后保存到 `.claude/plan/task-name.md`。
 
 **必须调用 Codex**（遵循上述调用规范）：
 
-* ROLE\_FILE：`~/.claude/.ccg/prompts/codex/reviewer.md`
+* ROLE\_FILE：`~/.jk/.ccg/prompts/codex/reviewer.md`
 * 需求：评审以下后端代码变更
 * 上下文：git diff 或代码内容
 * 输出：安全性、性能、错误处理、API 合规性问题列表

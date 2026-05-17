@@ -2,7 +2,7 @@
 /**
  * Cost Tracker Hook
  *
- * Appends lightweight session usage metrics to ~/.claude/metrics/costs.jsonl.
+ * Appends lightweight session usage metrics to ~/.jk/metrics/costs.jsonl.
  */
 
 'use strict';
@@ -54,8 +54,8 @@ process.stdin.on('end', () => {
     const inputTokens = toNumber(usage.input_tokens || usage.prompt_tokens || 0);
     const outputTokens = toNumber(usage.output_tokens || usage.completion_tokens || 0);
 
-    const model = String(input.model || input._cursor?.model || process.env.CLAUDE_MODEL || 'unknown');
-    const sessionId = String(process.env.ECC_SESSION_ID || process.env.CLAUDE_SESSION_ID || 'default');
+    const model = String(input.model || input._cursor?.model || process.env.JK_MODEL || 'unknown');
+    const sessionId = String(process.env.JK_SESSION_ID || process.env.JK_SESSION_ID || 'default');
 
     const metricsDir = path.join(getClaudeDir(), 'metrics');
     ensureDir(metricsDir);

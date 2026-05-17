@@ -87,7 +87,7 @@ function dlxServer(name, pkg, extraFields, extraToml) {
 const DEFAULT_MCP_STARTUP_TIMEOUT_SEC = 30;
 const DEFAULT_MCP_STARTUP_TIMEOUT_TOML = `startup_timeout_sec = ${DEFAULT_MCP_STARTUP_TIMEOUT_SEC}`;
 
-const ECC_SERVERS = {
+const JK_SERVERS = {
   supabase: dlxServer('supabase', '@supabase/mcp-server-supabase@latest', { startup_timeout_sec: 20.0, tool_timeout_sec: 120.0 }, 'startup_timeout_sec = 20.0\ntool_timeout_sec = 120.0'),
   playwright: dlxServer('playwright', '@playwright/mcp@latest', { startup_timeout_sec: DEFAULT_MCP_STARTUP_TIMEOUT_SEC }, DEFAULT_MCP_STARTUP_TIMEOUT_TOML),
   context7: dlxServer('context7', '@upstash/context7-mcp@latest', { startup_timeout_sec: DEFAULT_MCP_STARTUP_TIMEOUT_SEC }, DEFAULT_MCP_STARTUP_TIMEOUT_TOML),
@@ -104,8 +104,8 @@ const ECC_SERVERS = {
 };
 
 // Append --features arg for supabase after dlxServer builds the base
-ECC_SERVERS.supabase.fields.args.push('--features=account,docs,database,debugging,development,functions,storage,branching');
-ECC_SERVERS.supabase.toml = ECC_SERVERS.supabase.toml.replace(/^(args = \[.*)\]$/m, '$1, "--features=account,docs,database,debugging,development,functions,storage,branching"]');
+JK_SERVERS.supabase.fields.args.push('--features=account,docs,database,debugging,development,functions,storage,branching');
+JK_SERVERS.supabase.toml = JK_SERVERS.supabase.toml.replace(/^(args = \[.*)\]$/m, '$1, "--features=account,docs,database,debugging,development,functions,storage,branching"]');
 
 // Legacy section names that should be treated as an existing ECC server.
 // e.g. older configs shipped [mcp_servers.context7-mcp] instead of [mcp_servers.context7].
@@ -211,7 +211,7 @@ function main() {
   const configPath = args.find(a => !a.startsWith('-'));
   const dryRun = args.includes('--dry-run');
   const updateMcp = args.includes('--update-mcp');
-  const disabledServers = new Set(parseDisabledMcpServers(process.env.ECC_DISABLED_MCPS));
+  const disabledServers = new Set(parseDisabledMcpServers(process.env.JK_DISABLED_MCPS));
 
   if (!configPath) {
     console.error('Usage: merge-mcp-config.js <config.toml> [--dry-run] [--update-mcp]');
@@ -225,7 +225,7 @@ function main() {
 
   log(`Package manager: ${PM_NAME} (exec: ${PM_EXEC})`);
   if (disabledServers.size > 0) {
-    log(`Disabled via ECC_DISABLED_MCPS: ${[...disabledServers].join(', ')}`);
+    log(`Disabled via JK_DISABLED_MCPS: ${[...disabledServers].join(', ')}`);
   }
 
   let raw = fs.readFileSync(configPath, 'utf8');
@@ -241,7 +241,7 @@ function main() {
   const toAppend = [];
   const toRemoveLog = [];
 
-  for (const [name, spec] of Object.entries(ECC_SERVERS)) {
+  for (const [name, spec] of Object.entries(JK_SERVERS)) {
     const entry = existing[name];
     const aliases = LEGACY_ALIASES[name] || [];
     const legacyName = aliases.find(a => existing[a] && typeof existing[a].command === 'string');

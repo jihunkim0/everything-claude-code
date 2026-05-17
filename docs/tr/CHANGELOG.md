@@ -33,7 +33,7 @@
 - `ai-regression-testing` — AI regresyon test iş akışları (#433)
 - `claude-devfleet` — Çok ajanlı orkestrasyon (#505)
 - `blueprint` — Çok oturumlu yapı planlaması
-- `everything-claude-code` — Öz-referansiyel ECC becerisi (#335)
+- `everything-jk` — Öz-referansiyel JK becerisi (#335)
 - `prompt-optimizer` — Prompt optimizasyon becerisi (#418)
 - 8 Evos operasyonel alan becerisi (#290)
 - 3 Laravel becerisi (#420)
@@ -132,7 +132,7 @@
 - Oturum özet kalıcılığı, transcript payload'ın mevcut olduğu `Stop`'a taşındı.
 - Quality-gate ve cost-tracker hook'ları eklendi.
 - Kırılgan inline hook tek satırlıkları özel script dosyalarıyla değiştirildi.
-- `ECC_HOOK_PROFILE` ve `ECC_DISABLED_HOOKS` kontrolleri eklendi.
+- `JK_HOOK_PROFILE` ve `JK_DISABLED_HOOKS` kontrolleri eklendi.
 
 ### Platformlar Arası
 

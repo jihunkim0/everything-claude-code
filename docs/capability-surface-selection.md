@@ -2,7 +2,7 @@
 
 Use this as the routing guide when deciding whether a capability belongs in a rule, a skill, an MCP server, or a plain CLI/API workflow.
 
-ECC does not treat these surfaces as interchangeable. The goal is to put each capability in the narrowest surface that preserves correctness, keeps token cost under control, and does not create unnecessary runtime or supply-chain drag.
+JK does not treat these surfaces as interchangeable. The goal is to put each capability in the narrowest surface that preserves correctness, keeps token cost under control, and does not create unnecessary runtime or supply-chain drag.
 
 ## The Short Version
 
@@ -62,7 +62,7 @@ Use MCP when the capability benefits from:
 - structured tool inputs/outputs
 - reusable resources or prompts
 - repeated cross-client usage
-- a stable interface that should work across Claude Code, Codex, Cursor, OpenCode, and related harnesses
+- a stable interface that should work across JK, Codex, Cursor, OpenCode, and related harnesses
 - a long-lived server process being worth the operational overhead
 
 Avoid MCP when:
@@ -104,17 +104,17 @@ When two options are both viable:
 - prefer the smaller runtime surface
 - prefer the lower token overhead
 - prefer the path with fewer external moving parts
-- prefer ECC-native packaging over introducing another third-party dependency
+- prefer JK-native packaging over introducing another third-party dependency
 
-Do not normalize external plugin or package dependencies as first-class ECC surfaces unless the capability is clearly worth the maintenance, security, and install burden.
+Do not normalize external plugin or package dependencies as first-class JK surfaces unless the capability is clearly worth the maintenance, security, and install burden.
 
 ## Repo Policy
 
 When bringing in ideas from external repos:
 
 - copy the underlying idea, not the external dependency
-- repackage it as an ECC-native rule, skill, script, or MCP surface
-- rename it if the functionality has been materially expanded or reshaped for ECC
+- repackage it as an JK-native rule, skill, script, or MCP surface
+- rename it if the functionality has been materially expanded or reshaped for JK
 - avoid shipping instructions that require users to install unrelated third-party packages unless that dependency is intentional, audited, and central to the workflow
 
 ## Examples

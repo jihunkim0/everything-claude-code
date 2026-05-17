@@ -13,7 +13,7 @@ paths:
 
 ## PostToolUse 钩子
 
-在 `~/.claude/settings.json` 中配置：
+在 `~/.jk/settings.json` 中配置：
 
 * **Pint / PHP-CS-Fixer**：自动格式化编辑过的 `.php` 文件。
 * **PHPStan / Psalm**：在类型化代码库中对编辑过的 PHP 文件运行静态分析。

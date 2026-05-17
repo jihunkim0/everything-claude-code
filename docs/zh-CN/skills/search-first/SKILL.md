@@ -1,7 +1,7 @@
 ---
 name: search-first
 description: 研究优先于编码的工作流程。在编写自定义代码之前，搜索现有的工具、库和模式。调用研究员代理。
-origin: ECC
+origin: JK
 ---
 
 # /search-first — 编码前先研究
@@ -64,8 +64,8 @@ origin: ECC
 
 0. 这已经在仓库中存在吗？ → 首先通过相关模块/测试检查 `rg`
 1. 这是一个常见问题吗？ → 搜索 npm/PyPI
-2. 有对应的 MCP 吗？ → 检查 `~/.claude/settings.json` 并进行搜索
-3. 有对应的技能吗？ → 检查 `~/.claude/skills/`
+2. 有对应的 MCP 吗？ → 检查 `~/.jk/settings.json` 并进行搜索
+3. 有对应的技能吗？ → 检查 `~/.jk/skills/`
 4. 有 GitHub 上的实现/模板吗？ → 在编写全新代码之前，先运行 GitHub 代码搜索以查找维护中的开源项目
 
 ### 完整模式（代理）
@@ -78,7 +78,7 @@ origin: ECC
   语言/框架：[语言]
   约束：[任何]
 
-  搜索：npm/PyPI、MCP 服务器、Claude Code 技能、GitHub
+  搜索：npm/PyPI、MCP 服务器、JK 技能、GitHub
   返回：结构化对比与推荐
 ")
 ```

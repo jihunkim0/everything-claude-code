@@ -10,7 +10,7 @@ paths:
 
 ## PostToolUse Hooks
 
-`~/.claude/settings.json` içinde yapılandır:
+`~/.jk/settings.json` içinde yapılandır:
 
 - **gofmt/goimports**: Edit'ten sonra `.go` dosyalarını otomatik formatla
 - **go vet**: `.go` dosyalarını düzenledikten sonra statik analiz çalıştır

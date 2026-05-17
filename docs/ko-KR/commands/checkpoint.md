@@ -17,10 +17,10 @@ Checkpoint를 생성할 때:
 
 1. `/verify quick`를 실행하여 현재 상태가 깨끗한지 확인합니다
 2. Checkpoint 이름으로 git stash 또는 commit을 생성합니다
-3. `.claude/checkpoints.log`에 checkpoint를 기록합니다:
+3. `.jk/checkpoints.log`에 checkpoint를 기록합니다:
 
 ```bash
-echo "$(date +%Y-%m-%d-%H:%M) | $CHECKPOINT_NAME | $(git rev-parse --short HEAD)" >> .claude/checkpoints.log
+echo "$(date +%Y-%m-%d-%H:%M) | $CHECKPOINT_NAME | $(git rev-parse --short HEAD)" >> .jk/checkpoints.log
 ```
 
 4. Checkpoint 생성 완료를 보고합니다

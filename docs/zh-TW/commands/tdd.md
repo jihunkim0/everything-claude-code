@@ -94,7 +94,7 @@ REPEAT:   下一個功能/情境
 ## 相關 Agent
 
 此指令呼叫位於以下位置的 `tdd-guide` Agent：
-`~/.claude/agents/tdd-guide.md`
+`~/.jk/agents/tdd-guide.md`
 
 並可參考位於以下位置的 `tdd-workflow` 技能：
-`~/.claude/skills/tdd-workflow/`
+`~/.jk/skills/tdd-workflow/`

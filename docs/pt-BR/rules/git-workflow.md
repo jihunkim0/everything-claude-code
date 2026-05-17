@@ -9,7 +9,7 @@
 
 Tipos: feat, fix, refactor, docs, test, chore, perf, ci
 
-Nota: Atribuição desabilitada globalmente via ~/.claude/settings.json.
+Nota: Atribuição desabilitada globalmente via ~/.jk/settings.json.
 
 ## Fluxo de Trabalho de Pull Request
 

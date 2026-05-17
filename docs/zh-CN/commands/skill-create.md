@@ -21,7 +21,7 @@ allowed_tools: ["Bash", "Read", "Write", "Grep", "Glob"]
 
 1. **解析 Git 历史** - 分析提交记录、文件更改和模式
 2. **检测模式** - 识别重复出现的工作流程和约定
-3. **生成 SKILL.md** - 创建有效的 Claude Code 技能文件
+3. **生成 SKILL.md** - 创建有效的 JK 技能文件
 4. **可选创建 Instincts** - 用于 continuous-learning-v2 系统
 
 ## 分析步骤
@@ -173,4 +173,4 @@ src/
 
 ***
 
-*属于 [Everything Claude Code](https://github.com/affaan-m/everything-claude-code)*
+*属于 [Everything JK](https://github.com/affaan-m/everything-jk)*

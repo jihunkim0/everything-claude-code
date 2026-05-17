@@ -1,7 +1,7 @@
 ---
 name: continuous-learning-v2
 description: 基于本能的学习系统，通过钩子观察会话，创建带置信度评分的原子本能，并将其进化为技能/命令/代理。v2.1版本增加了项目范围的本能，以防止跨项目污染。
-origin: ECC
+origin: JK
 version: 2.1.0
 ---
 
@@ -9,13 +9,13 @@ version: 2.1.0
 
 的架构
 
-一个高级学习系统，通过原子化的“本能”——带有置信度评分的小型习得行为——将你的 Claude Code 会话转化为可重用的知识。
+一个高级学习系统，通过原子化的“本能”——带有置信度评分的小型习得行为——将你的 JK 会话转化为可重用的知识。
 
 **v2.1** 新增了**项目作用域的本能** — React 模式保留在你的 React 项目中，Python 约定保留在你的 Python 项目中，而通用模式（如“始终验证输入”）则全局共享。
 
 ## 何时激活
 
-* 设置从 Claude Code 会话自动学习
+* 设置从 JK 会话自动学习
 * 通过钩子配置基于本能的行为提取
 * 调整已学习行为的置信度阈值
 * 查看、导出或导入本能库
@@ -27,7 +27,7 @@ version: 2.1.0
 
 | 特性 | v2.0 | v2.1 |
 |---------|------|------|
-| 存储 | 全局 (~/.claude/homunculus/) | 项目作用域 (projects/<hash>/) |
+| 存储 | 全局 (~/.jk/homunculus/) | 项目作用域 (projects/<hash>/) |
 | 作用域 | 所有本能随处适用 | 项目作用域 + 全局 |
 | 检测 | 无 | git remote URL / 仓库路径 |
 | 提升 | 不适用 | 在 2+ 个项目中出现时，项目 → 全局 |
@@ -129,26 +129,26 @@ Use functional patterns over classes when appropriate.
 
 系统会自动检测您当前的项目：
 
-1. **`CLAUDE_PROJECT_DIR` 环境变量** (最高优先级)
+1. **`JK_PROJECT_DIR` 环境变量** (最高优先级)
 2. **`git remote get-url origin`** -- 哈希化以创建可移植的项目 ID (同一仓库在不同机器上获得相同的 ID)
 3. **`git rev-parse --show-toplevel`** -- 使用仓库路径作为后备方案 (机器特定)
 4. **全局后备方案** -- 如果未检测到项目，本能将进入全局作用域
 
-每个项目都会获得一个 12 字符的哈希 ID (例如 `a1b2c3d4e5f6`)。`~/.claude/homunculus/projects.json` 处的注册表文件将 ID 映射到人类可读的名称。
+每个项目都会获得一个 12 字符的哈希 ID (例如 `a1b2c3d4e5f6`)。`~/.jk/homunculus/projects.json` 处的注册表文件将 ID 映射到人类可读的名称。
 
 ## 快速开始
 
 ### 1. 启用观察钩子
 
-添加到你的 `~/.claude/settings.json` 中。
+添加到你的 `~/.jk/settings.json` 中。
 
 **如果作为插件安装**（推荐）：
 
-不需要在 `~/.claude/settings.json` 中额外添加 hooks。Claude Code v2.1+ 会自动加载插件的 `hooks/hooks.json`，其中已经注册了 `observe.sh`。
+不需要在 `~/.jk/settings.json` 中额外添加 hooks。JK v2.1+ 会自动加载插件的 `hooks/hooks.json`，其中已经注册了 `observe.sh`。
 
-如果您之前把 `observe.sh` 复制到了 `~/.claude/settings.json`，请删除重复的 `PreToolUse` / `PostToolUse` 配置。重复注册会导致重复执行，并触发 `${CLAUDE_PLUGIN_ROOT}` 解析错误，因为该变量只会在插件自己的 `hooks/hooks.json` 中展开。
+如果您之前把 `observe.sh` 复制到了 `~/.jk/settings.json`，请删除重复的 `PreToolUse` / `PostToolUse` 配置。重复注册会导致重复执行，并触发 `${JK_PLUGIN_ROOT}` 解析错误，因为该变量只会在插件自己的 `hooks/hooks.json` 中展开。
 
-**如果手动安装**到 `~/.claude/skills`，请将以下内容添加到 `~/.claude/settings.json`：
+**如果手动安装**到 `~/.jk/skills`，请将以下内容添加到 `~/.jk/settings.json`：
 
 ```json
 {
@@ -157,14 +157,14 @@ Use functional patterns over classes when appropriate.
       "matcher": "*",
       "hooks": [{
         "type": "command",
-        "command": "~/.claude/skills/continuous-learning-v2/hooks/observe.sh"
+        "command": "~/.jk/skills/continuous-learning-v2/hooks/observe.sh"
       }]
     }],
     "PostToolUse": [{
       "matcher": "*",
       "hooks": [{
         "type": "command",
-        "command": "~/.claude/skills/continuous-learning-v2/hooks/observe.sh"
+        "command": "~/.jk/skills/continuous-learning-v2/hooks/observe.sh"
       }]
     }]
   }
@@ -177,7 +177,7 @@ Use functional patterns over classes when appropriate.
 
 ```bash
 # Global directories
-mkdir -p ~/.claude/homunculus/{instincts/{personal,inherited},evolved/{agents,skills,commands},projects}
+mkdir -p ~/.jk/homunculus/{instincts/{personal,inherited},evolved/{agents,skills,commands},projects}
 
 # Project directories are auto-created when the hook first runs in a git repo
 ```
@@ -230,7 +230,7 @@ mkdir -p ~/.claude/homunculus/{instincts/{personal,inherited},evolved/{agents,sk
 ## 文件结构
 
 ```
-~/.claude/homunculus/
+~/.jk/homunculus/
 +-- identity.json           # 你的个人资料，技术水平
 +-- projects.json           # 注册表：项目哈希 -> 名称/路径/远程地址
 +-- observations.jsonl      # 全局观察记录（备用）
@@ -331,8 +331,8 @@ python3 instinct-cli.py promote --dry-run
 
 v2.1 与 v2.0 和 v1 完全兼容：
 
-* `~/.claude/homunculus/instincts/` 中现有的全局本能仍然作为全局本能工作
-* 来自 v1 的现有 `~/.claude/skills/learned/` 技能仍然有效
+* `~/.jk/homunculus/instincts/` 中现有的全局本能仍然作为全局本能工作
+* 来自 v1 的现有 `~/.jk/skills/learned/` 技能仍然有效
 * 停止钩子仍然运行 (但现在也会输入到 v2)
 * 逐步迁移：并行运行两者
 

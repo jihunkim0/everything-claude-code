@@ -27,18 +27,18 @@ node scripts/setup-package-manager.js --list
 
 Hangi paket yöneticisinin kullanılacağını belirlerken, şu sıra kontrol edilir:
 
-1. **Environment variable**: `CLAUDE_PACKAGE_MANAGER`
-2. **Proje config**: `.claude/package-manager.json`
+1. **Environment variable**: `JK_PACKAGE_MANAGER`
+2. **Proje config**: `.jk/package-manager.json`
 3. **package.json**: `packageManager` alanı
 4. **Lock dosyası**: package-lock.json, yarn.lock, pnpm-lock.yaml veya bun.lockb varlığı
-5. **Global config**: `~/.claude/package-manager.json`
+5. **Global config**: `~/.jk/package-manager.json`
 6. **Fallback**: İlk mevcut paket yöneticisi (pnpm > bun > yarn > npm)
 
 ## Yapılandırma Dosyaları
 
 ### Global Yapılandırma
 ```json
-// ~/.claude/package-manager.json
+// ~/.jk/package-manager.json
 {
   "packageManager": "pnpm"
 }
@@ -46,7 +46,7 @@ Hangi paket yöneticisinin kullanılacağını belirlerken, şu sıra kontrol ed
 
 ### Proje Yapılandırması
 ```json
-// .claude/package-manager.json
+// .jk/package-manager.json
 {
   "packageManager": "bun"
 }
@@ -61,14 +61,14 @@ Hangi paket yöneticisinin kullanılacağını belirlerken, şu sıra kontrol ed
 
 ## Environment Variable
 
-Tüm diğer tespit yöntemlerini geçersiz kılmak için `CLAUDE_PACKAGE_MANAGER` ayarlayın:
+Tüm diğer tespit yöntemlerini geçersiz kılmak için `JK_PACKAGE_MANAGER` ayarlayın:
 
 ```bash
 # Windows (PowerShell)
-$env:CLAUDE_PACKAGE_MANAGER = "pnpm"
+$env:JK_PACKAGE_MANAGER = "pnpm"
 
 # macOS/Linux
-export CLAUDE_PACKAGE_MANAGER=pnpm
+export JK_PACKAGE_MANAGER=pnpm
 ```
 
 ## Tespiti Çalıştır

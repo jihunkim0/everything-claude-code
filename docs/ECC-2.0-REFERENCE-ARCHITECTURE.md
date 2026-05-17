@@ -1,4 +1,4 @@
-# ECC 2.0 Reference Architecture
+# JK 2.0 Reference Architecture
 
 Research summary from competitor/reference analysis (2026-03-22).
 
@@ -6,7 +6,7 @@ Research summary from competitor/reference analysis (2026-03-22).
 
 | Project | Stars | Language | Type | Multi-Agent | Worktrees | Terminal-native |
 |---------|-------|----------|------|-------------|-----------|-----------------|
-| **ECC 2.0** | - | Rust | TUI | Yes | Yes | **Yes (SSH)** |
+| **JK 2.0** | - | Rust | TUI | Yes | Yes | **Yes (SSH)** |
 | superset-sh/superset | 7.7K | TypeScript | Electron | Yes | Yes | No (desktop) |
 | standardagents/dmux | 1.2K | TypeScript | TUI (Ink) | Yes | Yes | Yes |
 | opencode-ai/opencode | 11.5K | Go | TUI | No | No | Yes |
@@ -45,7 +45,7 @@ Research summary from competitor/reference analysis (2026-03-22).
 - **Lifecycle hooks** — worktree_created, pre_merge, post_merge
 - **Background cleanup queue** — async worktree deletion
 
-## ECC 2.0 Advantages
+## JK 2.0 Advantages
 - Terminal-native (works over SSH, unlike Superset)
 - Integrates with 116-skill ecosystem
 - AgentShield security scanning

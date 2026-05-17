@@ -1,7 +1,7 @@
 ---
 name: x-api
 description: X/Twitter API集成，用于发布推文、线程、读取时间线、搜索和分析。涵盖OAuth认证模式、速率限制和平台原生内容发布。当用户希望以编程方式与X交互时使用。
-origin: ECC
+origin: JK
 ---
 
 # X API
@@ -39,7 +39,7 @@ headers = {"Authorization": f"Bearer {bearer}"}
 resp = requests.get(
     "https://api.x.com/2/tweets/search/recent",
     headers=headers,
-    params={"query": "claude code", "max_results": 10}
+    params={"query": "JK", "max_results": 10}
 )
 tweets = resp.json()
 ```
@@ -75,7 +75,7 @@ oauth = OAuth1Session(
 ```python
 resp = oauth.post(
     "https://api.x.com/2/tweets",
-    json={"text": "Hello from Claude Code"}
+    json={"text": "Hello from JK"}
 )
 resp.raise_for_status()
 tweet_id = resp.json()["data"]["id"]

@@ -12,10 +12,10 @@ Checkpoint oluştururken:
 
 1. Mevcut durumun temiz olduğundan emin olmak için `/verify quick` çalıştır
 2. Checkpoint adıyla bir git stash veya commit oluştur
-3. Checkpoint'i `.claude/checkpoints.log`'a kaydet:
+3. Checkpoint'i `.jk/checkpoints.log`'a kaydet:
 
 ```bash
-echo "$(date +%Y-%m-%d-%H:%M) | $CHECKPOINT_NAME | $(git rev-parse --short HEAD)" >> .claude/checkpoints.log
+echo "$(date +%Y-%m-%d-%H:%M) | $CHECKPOINT_NAME | $(git rev-parse --short HEAD)" >> .jk/checkpoints.log
 ```
 
 4. Checkpoint oluşturulduğunu raporla

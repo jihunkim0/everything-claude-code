@@ -1,6 +1,6 @@
 ---
 description: Generate and run E2E tests with Playwright
-agent: everything-claude-code:e2e-runner
+agent: everything-jk:e2e-runner
 subtask: true
 ---
 

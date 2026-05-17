@@ -3,7 +3,7 @@
 ## Snapshot
 
 This document records a live GitHub triage snapshot for the
-`everything-claude-code` pull-request queue as of `2026-03-13T08:33:31Z`.
+`everything-jk` pull-request queue as of `2026-03-13T08:33:31Z`.
 
 Sources used:
 
@@ -36,11 +36,11 @@ Validation performed against merged head `546628182200c16cc222b97673ddd79e942eac
 - `node tests/hooks/hooks.test.js` (`204` passed, `0` failed)
 - targeted hook invocations for:
   - interactive CLI session
-  - `CLAUDE_CODE_ENTRYPOINT=mcp`
-  - `ECC_HOOK_PROFILE=minimal`
-  - `ECC_SKIP_OBSERVE=1`
+  - `JK_CODE_ENTRYPOINT=mcp`
+  - `JK_HOOK_PROFILE=minimal`
+  - `JK_SKIP_OBSERVE=1`
   - `agent_id` payload
-  - trimmed `ECC_OBSERVE_SKIP_PATHS`
+  - trimmed `JK_OBSERVE_SKIP_PATHS`
 
 Behavioral result:
 
@@ -58,8 +58,8 @@ Remaining findings:
    later exit early.
 2. Low: the new guard matrix shipped without direct regression coverage.
    The hook test suite still validates adjacent behavior, but it does not
-   directly assert the new `CLAUDE_CODE_ENTRYPOINT`, `ECC_HOOK_PROFILE`,
-   `ECC_SKIP_OBSERVE`, `agent_id`, or trimmed skip-path branches.
+   directly assert the new `JK_CODE_ENTRYPOINT`, `JK_HOOK_PROFILE`,
+   `JK_SKIP_OBSERVE`, `agent_id`, or trimmed skip-path branches.
 
 Verdict:
 
@@ -79,7 +79,7 @@ There are currently `4` open PRs.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `#292` | `chore(config): governance and config foundation (PR #272 split 1/6)` | `false` | `MERGEABLE` | `UNSTABLE` | `2026-03-13T07:26:55Z` | `No` | `Best current merge candidate` |
 | `#298` | `feat(agents,skills,rules): add Rust, Java, mobile, DevOps, and performance content` | `false` | `CONFLICTING` | `DIRTY` | `2026-03-11T04:29:07Z` | `No` | `Needs changes before review can finish` |
-| `#336` | `Customisation for Codex CLI - Features from Claude Code and OpenCode` | `true` | `MERGEABLE` | `UNSTABLE` | `2026-03-13T07:26:12Z` | `No` | `Needs manual review and draft exit` |
+| `#336` | `Customisation for Codex CLI - Features from JK and OpenCode` | `true` | `MERGEABLE` | `UNSTABLE` | `2026-03-13T07:26:12Z` | `No` | `Needs manual review and draft exit` |
 | `#420` | `feat: add laravel skills` | `true` | `MERGEABLE` | `UNSTABLE` | `2026-03-12T22:57:36Z` | `No` | `Low-risk draft, review after draft exit` |
 
 No currently open PR is stale by the `>30 days since last update` rule.
@@ -177,7 +177,7 @@ Scope:
 - `scripts/codex-git-hooks/pre-push`
 - `scripts/codex/check-codex-global-state.sh`
 - `scripts/codex/install-global-git-hooks.sh`
-- `scripts/sync-ecc-to-codex.sh`
+- `scripts/sync-jk-to-codex.sh`
 
 Assessment:
 

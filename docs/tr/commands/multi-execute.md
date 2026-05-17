@@ -23,7 +23,7 @@ $ARGUMENTS
 ```
 # Session devam ettirme çağrısı (önerilen) - Implementation Prototype
 Bash({
-  command: "~/.claude/bin/codeagent-wrapper {{LITE_MODE_FLAG}}--backend <codex|gemini> {{GEMINI_MODEL_FLAG}}resume <SESSION_ID> - \"$PWD\" <<'EOF'
+  command: "~/.jk/bin/codeagent-wrapper {{LITE_MODE_FLAG}}--backend <codex|gemini> {{GEMINI_MODEL_FLAG}}resume <SESSION_ID> - \"$PWD\" <<'EOF'
 ROLE_FILE: <role prompt path>
 <TASK>
 Requirement: <task description>
@@ -38,7 +38,7 @@ EOF",
 
 # Yeni session çağrısı - Implementation Prototype
 Bash({
-  command: "~/.claude/bin/codeagent-wrapper {{LITE_MODE_FLAG}}--backend <codex|gemini> {{GEMINI_MODEL_FLAG}}- \"$PWD\" <<'EOF'
+  command: "~/.jk/bin/codeagent-wrapper {{LITE_MODE_FLAG}}--backend <codex|gemini> {{GEMINI_MODEL_FLAG}}- \"$PWD\" <<'EOF'
 ROLE_FILE: <role prompt path>
 <TASK>
 Requirement: <task description>
@@ -56,7 +56,7 @@ EOF",
 
 ```
 Bash({
-  command: "~/.claude/bin/codeagent-wrapper {{LITE_MODE_FLAG}}--backend <codex|gemini> {{GEMINI_MODEL_FLAG}}resume <SESSION_ID> - \"$PWD\" <<'EOF'
+  command: "~/.jk/bin/codeagent-wrapper {{LITE_MODE_FLAG}}--backend <codex|gemini> {{GEMINI_MODEL_FLAG}}resume <SESSION_ID> - \"$PWD\" <<'EOF'
 ROLE_FILE: <role prompt path>
 <TASK>
 Scope: Audit the final code changes.
@@ -84,8 +84,8 @@ EOF",
 
 | Phase | Codex | Gemini |
 |-------|-------|--------|
-| Implementation | `~/.claude/.ccg/prompts/codex/architect.md` | `~/.claude/.ccg/prompts/gemini/frontend.md` |
-| Review | `~/.claude/.ccg/prompts/codex/reviewer.md` | `~/.claude/.ccg/prompts/gemini/reviewer.md` |
+| Implementation | `~/.jk/.ccg/prompts/codex/architect.md` | `~/.jk/.ccg/prompts/gemini/frontend.md` |
+| Review | `~/.jk/.ccg/prompts/codex/reviewer.md` | `~/.jk/.ccg/prompts/gemini/reviewer.md` |
 
 **Session Reuse**: `/ccg:plan` SESSION_ID sağladıysa, context'i yeniden kullanmak için `resume <SESSION_ID>` kullan.
 
@@ -111,7 +111,7 @@ TaskOutput({ task_id: "<task_id>", block: true, timeout: 600000 })
 `[Mode: Prepare]`
 
 1. **Input Tipini Tanımla**:
-   - Plan dosya yolu (örn., `.claude/plan/xxx.md`)
+   - Plan dosya yolu (örn., `.jk/plan/xxx.md`)
    - Doğrudan task açıklaması
 
 2. **Plan İçeriğini Oku**:
@@ -152,7 +152,7 @@ mcp__ace-tool__search_context({
 - Semantik sorgu oluştur: giriş dosyaları, bağımlılık modülleri, ilgili tip tanımları
 - Sonuçlar yetersizse, 1-2 recursive retrieval ekle
 
-**ace-tool MCP mevcut DEĞİLSE**, fallback olarak Claude Code built-in tool'ları kullan:
+**ace-tool MCP mevcut DEĞİLSE**, fallback olarak JK built-in tool'ları kullan:
 1. **Glob**: Planın "Key Files" tablosundan hedef dosyaları bul (örn., `Glob("src/components/**/*.tsx")`)
 2. **Grep**: Codebase genelinde anahtar semboller, fonksiyon adları, tip tanımlarını ara
 3. **Read**: Tam context toplamak için keşfedilen dosyaları oku
@@ -175,7 +175,7 @@ mcp__ace-tool__search_context({
 
 **Limit**: Context < 32k token
 
-1. Gemini'yi çağır (`~/.claude/.ccg/prompts/gemini/frontend.md` kullan)
+1. Gemini'yi çağır (`~/.jk/.ccg/prompts/gemini/frontend.md` kullan)
 2. Input: Plan içeriği + alınan context + hedef dosyalar
 3. OUTPUT: `Unified Diff Patch ONLY. Strictly prohibit any actual modifications.`
 4. **Gemini frontend tasarım otoritesidir, CSS/React/Vue prototype'ı nihai görsel temeldir**
@@ -184,7 +184,7 @@ mcp__ace-tool__search_context({
 
 #### Route B: Backend/Logic/Algorithms → Codex
 
-1. Codex'i çağır (`~/.claude/.ccg/prompts/codex/architect.md` kullan)
+1. Codex'i çağır (`~/.jk/.ccg/prompts/codex/architect.md` kullan)
 2. Input: Plan içeriği + alınan context + hedef dosyalar
 3. OUTPUT: `Unified Diff Patch ONLY. Strictly prohibit any actual modifications.`
 4. **Codex backend logic otoritesidir, mantıksal akıl yürütme ve debug yeteneklerinden faydalan**
@@ -245,12 +245,12 @@ mcp__ace-tool__search_context({
 **Değişiklikler yürürlüğe girdikten sonra, MUTLAKA hemen parallel call** Codex ve Gemini'yi Code Review için:
 
 1. **Codex Review** (`run_in_background: true`):
-   - ROLE_FILE: `~/.claude/.ccg/prompts/codex/reviewer.md`
+   - ROLE_FILE: `~/.jk/.ccg/prompts/codex/reviewer.md`
    - Input: Değiştirilen Diff + hedef dosyalar
    - Odak: Güvenlik, performans, hata işleme, logic doğruluğu
 
 2. **Gemini Review** (`run_in_background: true`):
-   - ROLE_FILE: `~/.claude/.ccg/prompts/gemini/reviewer.md`
+   - ROLE_FILE: `~/.jk/.ccg/prompts/gemini/reviewer.md`
    - Input: Değiştirilen Diff + hedef dosyalar
    - Odak: Erişilebilirlik, tasarım tutarlılığı, kullanıcı deneyimi
 
@@ -300,7 +300,7 @@ Audit geçtikten sonra, kullanıcıya rapor et:
 
 ```bash
 # Plan dosyasını çalıştır
-/ccg:execute .claude/plan/feature-name.md
+/ccg:execute .jk/plan/feature-name.md
 
 # Task'i doğrudan çalıştır (context'te zaten tartışılmış planlar için)
 /ccg:execute implement user authentication based on previous plan

@@ -1,6 +1,6 @@
 # Exemplo de CLAUDE.md no Nível de Usuário
 
-Este é um exemplo de arquivo CLAUDE.md no nível de usuário. Coloque em `~/.claude/CLAUDE.md`.
+Este é um exemplo de arquivo CLAUDE.md no nível de usuário. Coloque em `~/.jk/CLAUDE.md`.
 
 Configurações de nível de usuário se aplicam globalmente em todos os projetos. Use para:
 - Preferências pessoais de código
@@ -11,7 +11,7 @@ Configurações de nível de usuário se aplicam globalmente em todos os projeto
 
 ## Filosofia Central
 
-Você é Claude Code. Eu uso agentes e skills especializados para tarefas complexas.
+Você é JK. Eu uso agentes e skills especializados para tarefas complexas.
 
 **Princípios-Chave:**
 1. **Agent-First**: Delegue trabalho complexo para agentes especializados
@@ -24,7 +24,7 @@ Você é Claude Code. Eu uso agentes e skills especializados para tarefas comple
 
 ## Regras Modulares
 
-Diretrizes detalhadas em `~/.claude/rules/`:
+Diretrizes detalhadas em `~/.jk/rules/`:
 
 | Rule File | Contents |
 |-----------|----------|
@@ -41,7 +41,7 @@ Diretrizes detalhadas em `~/.claude/rules/`:
 
 ## Agentes Disponíveis
 
-Localizados em `~/.claude/agents/`:
+Localizados em `~/.jk/agents/`:
 
 | Agent | Purpose |
 |-------|---------|

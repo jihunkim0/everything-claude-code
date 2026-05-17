@@ -1,15 +1,15 @@
-# LinkedIn Draft - ECC v2.0.0-rc.1
+# LinkedIn Draft - JK v2.0.0-rc.1
 
-ECC v2.0.0-rc.1 is live as the first release-candidate pass at the 2.0 direction.
+JK v2.0.0-rc.1 is live as the first release-candidate pass at the 2.0 direction.
 
-The practical shift is simple: ECC is no longer framed as only a Claude Code plugin or config bundle.
+The practical shift is simple: JK is no longer framed as only a JK plugin or config bundle.
 
 It is becoming a cross-harness operating system for agentic work:
 
 - reusable skills instead of one-off prompts
 - hooks and tests instead of manual discipline
 - MCP-backed access to docs, code, browser automation, and research
-- Codex, OpenCode, Cursor, Gemini, and Claude Code surfaces that share the same core workflow layer
+- Codex, OpenCode, Cursor, Gemini, and JK surfaces that share the same core workflow layer
 - Hermes as the operator shell for chat, cron, handoffs, and daily work routing
 
 For this release-candidate surface, I kept the repo honest.
@@ -19,7 +19,7 @@ I did not publish private workspace state. I shipped the reusable layer:
 - sanitized Hermes setup documentation
 - release notes and launch collateral
 - cross-harness architecture notes
-- Hermes import guidance for turning local operator patterns into public ECC skills
+- Hermes import guidance for turning local operator patterns into public JK skills
 
 The leverage is not just better prompting.
 

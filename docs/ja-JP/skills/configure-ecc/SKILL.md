@@ -1,39 +1,39 @@
 ---
 name: configure-ecc
-description: Everything Claude Code のインタラクティブなインストーラー — スキルとルールの選択とインストールをユーザーレベルまたはプロジェクトレベルのディレクトリへガイドし、パスを検証し、必要に応じてインストールされたファイルを最適化します。
+description: Everything JK のインタラクティブなインストーラー — スキルとルールの選択とインストールをユーザーレベルまたはプロジェクトレベルのディレクトリへガイドし、パスを検証し、必要に応じてインストールされたファイルを最適化します。
 ---
 
-# Configure Everything Claude Code (ECC)
+# Configure Everything JK (JK)
 
-Everything Claude Code プロジェクトのインタラクティブなステップバイステップのインストールウィザードです。`AskUserQuestion` を使用してスキルとルールの選択的インストールをユーザーにガイドし、正確性を検証し、最適化を提供します。
+Everything JK プロジェクトのインタラクティブなステップバイステップのインストールウィザードです。`AskUserQuestion` を使用してスキルとルールの選択的インストールをユーザーにガイドし、正確性を検証し、最適化を提供します。
 
 ## 起動タイミング
 
-- ユーザーが "configure ecc"、"install ecc"、"setup everything claude code" などと言った場合
+- ユーザーが "configure ecc"、"install ecc"、"setup Everything JK" などと言った場合
 - ユーザーがこのプロジェクトからスキルまたはルールを選択的にインストールしたい場合
-- ユーザーが既存の ECC インストールを検証または修正したい場合
+- ユーザーが既存の JK インストールを検証または修正したい場合
 - ユーザーがインストールされたスキルまたはルールをプロジェクト用に最適化したい場合
 
 ## 前提条件
 
-このスキルは起動前に Claude Code からアクセス可能である必要があります。ブートストラップには2つの方法があります：
-1. **プラグイン経由**: `/plugin install everything-claude-code@everything-claude-code` — プラグインがこのスキルを自動的にロードします
-2. **手動**: このスキルのみを `~/.claude/skills/configure-ecc/SKILL.md` にコピーし、"configure ecc" と言って起動します
+このスキルは起動前に JK からアクセス可能である必要があります。ブートストラップには2つの方法があります：
+1. **プラグイン経由**: `/plugin install everything-jk@everything-jk` — プラグインがこのスキルを自動的にロードします
+2. **手動**: このスキルのみを `~/.jk/skills/configure-ecc/SKILL.md` にコピーし、"configure ecc" と言って起動します
 
 ---
 
-## ステップ 0: ECC リポジトリのクローン
+## ステップ 0: JK リポジトリのクローン
 
-インストールの前に、最新の ECC ソースを `/tmp` にクローンします：
+インストールの前に、最新の JK ソースを `/tmp` にクローンします：
 
 ```bash
-rm -rf /tmp/everything-claude-code
-git clone https://github.com/affaan-m/everything-claude-code.git /tmp/everything-claude-code
+rm -rf /tmp/everything-jk
+git clone https://github.com/affaan-m/everything-jk.git /tmp/everything-jk
 ```
 
-以降のすべてのコピー操作のソースとして `ECC_ROOT=/tmp/everything-claude-code` を設定します。
+以降のすべてのコピー操作のソースとして `JK_ROOT=/tmp/everything-jk` を設定します。
 
-クローンが失敗した場合（ネットワークの問題など）、`AskUserQuestion` を使用してユーザーに既存の ECC クローンへのローカルパスを提供するよう依頼します。
+クローンが失敗した場合（ネットワークの問題など）、`AskUserQuestion` を使用してユーザーに既存の JK クローンへのローカルパスを提供するよう依頼します。
 
 ---
 
@@ -42,17 +42,17 @@ git clone https://github.com/affaan-m/everything-claude-code.git /tmp/everything
 `AskUserQuestion` を使用してユーザーにインストール先を尋ねます：
 
 ```
-Question: "ECC コンポーネントをどこにインストールしますか？"
+Question: "JK コンポーネントをどこにインストールしますか？"
 Options:
-  - "User-level (~/.claude/)" — "すべての Claude Code プロジェクトに適用されます"
-  - "Project-level (.claude/)" — "現在のプロジェクトのみに適用されます"
+  - "User-level (~/.jk/)" — "すべての JK プロジェクトに適用されます"
+  - "Project-level (.jk/)" — "現在のプロジェクトのみに適用されます"
   - "Both" — "共通/共有アイテムはユーザーレベル、プロジェクト固有アイテムはプロジェクトレベル"
 ```
 
 選択を `INSTALL_LEVEL` として保存します。ターゲットディレクトリを設定します：
-- User-level: `TARGET=~/.claude`
-- Project-level: `TARGET=.claude`（現在のプロジェクトルートからの相対パス）
-- Both: `TARGET_USER=~/.claude`、`TARGET_PROJECT=.claude`
+- User-level: `TARGET=~/.jk`
+- Project-level: `TARGET=.jk`（現在のプロジェクトルートからの相対パス）
+- Both: `TARGET_USER=~/.jk`、`TARGET_PROJECT=.jk`
 
 ターゲットディレクトリが存在しない場合は作成します：
 ```bash
@@ -132,7 +132,7 @@ Options:
 
 選択された各スキルについて、スキルディレクトリ全体をコピーします：
 ```bash
-cp -r $ECC_ROOT/skills/<skill-name> $TARGET/skills/
+cp -r $JK_ROOT/skills/<skill-name> $TARGET/skills/
 ```
 
 注: `continuous-learning` と `continuous-learning-v2` には追加ファイル（config.json、フック、スクリプト）があります — SKILL.md だけでなく、ディレクトリ全体がコピーされることを確認してください。
@@ -155,12 +155,12 @@ Options:
 インストールを実行：
 ```bash
 # 共通ルール（rules/ にフラットコピー）
-cp -r $ECC_ROOT/rules/common/* $TARGET/rules/
+cp -r $JK_ROOT/rules/common/* $TARGET/rules/
 
 # 言語固有のルール（rules/ にフラットコピー）
-cp -r $ECC_ROOT/rules/typescript/* $TARGET/rules/   # 選択された場合
-cp -r $ECC_ROOT/rules/python/* $TARGET/rules/        # 選択された場合
-cp -r $ECC_ROOT/rules/golang/* $TARGET/rules/        # 選択された場合
+cp -r $JK_ROOT/rules/typescript/* $TARGET/rules/   # 選択された場合
+cp -r $JK_ROOT/rules/python/* $TARGET/rules/        # 選択された場合
+cp -r $JK_ROOT/rules/golang/* $TARGET/rules/        # 選択された場合
 ```
 
 **重要**: ユーザーが言語固有のルールを選択したが、共通ルールを選択しなかった場合、警告します：
@@ -184,14 +184,14 @@ ls -la $TARGET/rules/
 
 インストールされたすべての `.md` ファイルでパス参照をスキャンします：
 ```bash
-grep -rn "~/.claude/" $TARGET/skills/ $TARGET/rules/
+grep -rn "~/.jk/" $TARGET/skills/ $TARGET/rules/
 grep -rn "../common/" $TARGET/rules/
 grep -rn "skills/" $TARGET/skills/
 ```
 
-**プロジェクトレベルのインストールの場合**、`~/.claude/` パスへの参照をフラグします：
-- スキルが `~/.claude/settings.json` を参照している場合 — これは通常問題ありません（設定は常にユーザーレベルです）
-- スキルが `~/.claude/skills/` または `~/.claude/rules/` を参照している場合 — プロジェクトレベルのみにインストールされている場合、これは壊れている可能性があります
+**プロジェクトレベルのインストールの場合**、`~/.jk/` パスへの参照をフラグします：
+- スキルが `~/.jk/settings.json` を参照している場合 — これは通常問題ありません（設定は常にユーザーレベルです）
+- スキルが `~/.jk/skills/` または `~/.jk/rules/` を参照している場合 — プロジェクトレベルのみにインストールされている場合、これは壊れている可能性があります
 - スキルが別のスキルを名前で参照している場合 — 参照されているスキルもインストールされているか確認します
 
 ### 4c: スキル間の相互参照のチェック
@@ -199,7 +199,7 @@ grep -rn "skills/" $TARGET/skills/
 一部のスキルは他のスキルを参照します。これらの依存関係を検証します：
 - `django-tdd` は `django-patterns` を参照する可能性があります
 - `springboot-tdd` は `springboot-patterns` を参照する可能性があります
-- `continuous-learning-v2` は `~/.claude/homunculus/` ディレクトリを参照します
+- `continuous-learning-v2` は `~/.jk/homunculus/` ディレクトリを参照します
 - `python-testing` は `python-patterns` を参照する可能性があります
 - `golang-testing` は `golang-patterns` を参照する可能性があります
 - 言語固有のルールは `common/` の対応物を参照します
@@ -209,8 +209,8 @@ grep -rn "skills/" $TARGET/skills/
 見つかった各問題について、報告します：
 1. **ファイル**: 問題のある参照を含むファイル
 2. **行**: 行番号
-3. **問題**: 何が間違っているか（例: "~/.claude/skills/python-patterns を参照していますが、python-patterns がインストールされていません"）
-4. **推奨される修正**: 何をすべきか（例: "python-patterns スキルをインストール" または "パスを .claude/skills/ に更新"）
+3. **問題**: 何が間違っているか（例: "~/.jk/skills/python-patterns を参照していますが、python-patterns がインストールされていません"）
+4. **推奨される修正**: 何をすべきか（例: "python-patterns スキルをインストール" または "パスを .jk/skills/ に更新"）
 
 ---
 
@@ -243,7 +243,7 @@ Options:
    - セキュリティ要件
 3. インストール先でルールファイルをその場で編集します
 
-**重要**: インストール先（`$TARGET/`）のファイルのみを変更し、ソース ECC リポジトリ（`$ECC_ROOT/`）のファイルは決して変更しないでください。
+**重要**: インストール先（`$TARGET/`）のファイルのみを変更し、ソース JK リポジトリ（`$JK_ROOT/`）のファイルは決して変更しないでください。
 
 ---
 
@@ -252,13 +252,13 @@ Options:
 `/tmp` からクローンされたリポジトリをクリーンアップします：
 
 ```bash
-rm -rf /tmp/everything-claude-code
+rm -rf /tmp/everything-jk
 ```
 
 次にサマリーレポートを出力します：
 
 ```
-## ECC インストール完了
+## JK インストール完了
 
 ### インストール先
 - レベル: [user-level / project-level / both]
@@ -284,15 +284,15 @@ rm -rf /tmp/everything-claude-code
 
 ## トラブルシューティング
 
-### "スキルが Claude Code に認識されません"
+### "スキルが JK に認識されません"
 - スキルディレクトリに `SKILL.md` ファイルが含まれていることを確認します（単なる緩い .md ファイルではありません）
-- ユーザーレベルの場合: `~/.claude/skills/<skill-name>/SKILL.md` が存在するか確認します
-- プロジェクトレベルの場合: `.claude/skills/<skill-name>/SKILL.md` が存在するか確認します
+- ユーザーレベルの場合: `~/.jk/skills/<skill-name>/SKILL.md` が存在するか確認します
+- プロジェクトレベルの場合: `.jk/skills/<skill-name>/SKILL.md` が存在するか確認します
 
 ### "ルールが機能しません"
 - ルールはフラットファイルで、サブディレクトリにはありません: `$TARGET/rules/coding-style.md`（正しい） vs `$TARGET/rules/common/coding-style.md`（フラットインストールでは不正）
-- ルールをインストール後、Claude Code を再起動します
+- ルールをインストール後、JK を再起動します
 
 ### "プロジェクトレベルのインストール後のパス参照エラー"
-- 一部のスキルは `~/.claude/` パスを前提としています。ステップ4の検証を実行してこれらを見つけて修正します。
-- `continuous-learning-v2` の場合、`~/.claude/homunculus/` ディレクトリは常にユーザーレベルです — これは想定されており、エラーではありません。
+- 一部のスキルは `~/.jk/` パスを前提としています。ステップ4の検証を実行してこれらを見つけて修正します。
+- `continuous-learning-v2` の場合、`~/.jk/homunculus/` ディレクトリは常にユーザーレベルです — これは想定されており、エラーではありません。

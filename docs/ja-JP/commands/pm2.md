@@ -36,7 +36,7 @@
 project/
 ├── ecosystem.config.cjs              # PM2設定
 ├── {backend}/start.cjs               # Pythonラッパー(該当する場合)
-└── .claude/
+└── .jk/
     ├── commands/
     │   ├── pm2-all.md                # すべて起動 + monit
     │   ├── pm2-all-stop.md           # すべて停止
@@ -202,8 +202,8 @@ pm2 monit
 1. プロジェクトのサービスをスキャン
 2. `ecosystem.config.cjs`を生成
 3. Pythonサービス用の`{backend}/start.cjs`を生成(該当する場合)
-4. `.claude/commands/`にコマンドファイルを生成
-5. `.claude/scripts/`にスクリプトファイルを生成
+4. `.jk/commands/`にコマンドファイルを生成
+5. `.jk/scripts/`にスクリプトファイルを生成
 6. **プロジェクトのCLAUDE.md**をPM2情報で更新(下記参照)
 7. ターミナルコマンドを含む**完了サマリーを表示**
 

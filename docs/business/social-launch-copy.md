@@ -5,12 +5,12 @@ Use these templates as launch-ready starting points. Replace placeholders before
 ## X Post: Release Announcement
 
 ```text
-ECC v1.8.0 is live.
+JK v1.8.0 is live.
 
 We moved from “config pack” to an agent harness performance system:
 - hook reliability fixes
 - new harness commands
-- cross-tool parity (Claude Code, Cursor, OpenCode, Codex)
+- cross-tool parity (JK, Cursor, OpenCode, Codex)
 
 Start here: <repo-link>
 ```
@@ -19,7 +19,7 @@ Start here: <repo-link>
 
 ```text
 If you evaluate agent tooling, use blended distribution metrics:
-- npm installs (`ecc-universal`, `ecc-agentshield`)
+- npm installs (`jk-universal`, `jk-agentshield`)
 - GitHub App installs
 - repo adoption (stars/forks/contributors)
 
@@ -31,7 +31,7 @@ We now track this monthly in-repo for sponsor transparency.
 ```text
 Strong point on eval discipline.
 
-In ECC we turned this into production checks via:
+In JK we turned this into production checks via:
 - /harness-audit
 - /quality-gate
 - Stop-phase session summaries
@@ -50,12 +50,12 @@ Our v1.8.0 focus was reliability + parity + measurable quality gates across tool
 ## LinkedIn Post: Partner-Friendly Summary
 
 ```text
-We shipped ECC v1.8.0 with one objective: improve agent harness performance in production.
+We shipped JK v1.8.0 with one objective: improve agent harness performance in production.
 
 Highlights:
 - more reliable hook lifecycle behavior
 - new harness-level quality commands
-- parity across Claude Code, Cursor, OpenCode, and Codex
+- parity across JK, Cursor, OpenCode, and Codex
 - stronger sponsor-facing metrics tracking
 
 If your team runs AI coding agents daily, this is designed for operational use.

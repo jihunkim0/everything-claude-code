@@ -6,7 +6,7 @@ origin: community
 
 # Plankton 代码质量技能
 
-Plankton（作者：@alxfazio）的集成参考，这是一个用于 Claude Code 的编写时代码质量强制执行系统。Plankton 通过 PostToolUse 钩子在每次文件编辑时运行格式化程序和 linter，然后生成 Claude 子进程来修复代理未捕获的违规。
+Plankton（作者：@alxfazio）的集成参考，这是一个用于 JK 的编写时代码质量强制执行系统。Plankton 通过 PostToolUse 钩子在每次文件编辑时运行格式化程序和 linter，然后生成 Claude 子进程来修复代理未捕获的违规。
 
 ## 何时使用
 
@@ -19,7 +19,7 @@ Plankton（作者：@alxfazio）的集成参考，这是一个用于 Claude Code
 
 ### 三阶段架构
 
-每次 Claude Code 编辑或写入文件时，Plankton 的 `multi_linter.sh` PostToolUse 钩子都会运行：
+每次 JK 编辑或写入文件时，Plankton 的 `multi_linter.sh` PostToolUse 钩子都会运行：
 
 ```
 阶段 1：自动格式化（静默）
@@ -85,18 +85,18 @@ brew install jaq ruff uv
 # Install Python linters
 uv sync --all-extras
 
-# Start Claude Code — hooks activate automatically
+# Start JK — hooks activate automatically
 claude
 ```
 
-无需安装命令，无需插件配置。当你运行 Claude Code 时，`.claude/settings.json` 中的钩子会在 Plankton 目录中被自动拾取。
+无需安装命令，无需插件配置。当你运行 JK 时，`.jk/settings.json` 中的钩子会在 Plankton 目录中被自动拾取。
 
 ### 按项目集成
 
 要在你自己的项目中使用 Plankton 钩子：
 
-1. 将 `.claude/hooks/` 目录复制到你的项目
-2. 复制 `.claude/settings.json` 钩子配置
+1. 将 `.jk/hooks/` 目录复制到你的项目
+2. 复制 `.jk/settings.json` 钩子配置
 3. 复制 linter 配置文件（`.ruff.toml`, `biome.json` 等）
 4. 为你使用的语言安装 linter
 
@@ -113,11 +113,11 @@ claude
 | TOML | `taplo` | — |
 | JSON | `jaq` | — |
 
-## 与 ECC 配对使用
+## 与 JK 配对使用
 
 ### 互补而非重叠
 
-| 关注点 | ECC | Plankton |
+| 关注点 | JK | Plankton |
 |---------|-----|----------|
 | 代码质量强制执行 | PostToolUse 钩子 (Prettier, tsc) | PostToolUse 钩子 (20+ linter + 子进程修复) |
 | 安全扫描 | AgentShield, security-reviewer 代理 | Bandit (Python), Semgrep (TypeScript) |
@@ -128,22 +128,22 @@ claude
 
 ### 推荐组合
 
-1. 将 ECC 安装为你的插件（代理、技能、命令、规则）
+1. 将 JK 安装为你的插件（代理、技能、命令、规则）
 2. 添加 Plankton 钩子以实现编写时质量强制执行
 3. 使用 AgentShield 进行安全审计
-4. 在 PR 之前使用 ECC 的 verification-loop 作为最后一道关卡
+4. 在 PR 之前使用 JK 的 verification-loop 作为最后一道关卡
 
 ### 避免钩子冲突
 
-如果同时运行 ECC 和 Plankton 钩子：
+如果同时运行 JK 和 Plankton 钩子：
 
-* ECC 的 Prettier 钩子和 Plankton 的 biome 格式化程序可能在 JS/TS 文件上冲突
-* 解决方案：使用 Plankton 时禁用 ECC 的 Prettier PostToolUse 钩子（Plankton 的 biome 更全面）
-* 两者可以在不同的文件类型上共存（ECC 处理 Plankton 未覆盖的内容）
+* JK 的 Prettier 钩子和 Plankton 的 biome 格式化程序可能在 JS/TS 文件上冲突
+* 解决方案：使用 Plankton 时禁用 JK 的 Prettier PostToolUse 钩子（Plankton 的 biome 更全面）
+* 两者可以在不同的文件类型上共存（JK 处理 Plankton 未覆盖的内容）
 
 ## 配置参考
 
-Plankton 的 `.claude/hooks/config.json` 控制所有行为：
+Plankton 的 `.jk/hooks/config.json` 控制所有行为：
 
 ```json
 {
@@ -198,16 +198,16 @@ Plankton 的 `.claude/hooks/config.json` 控制所有行为：
 * Plankton REFERENCE.md — 完整的架构文档（作者：@alxfazio）
 * Plankton SETUP.md — 详细的安装指南（作者：@alxfazio）
 
-## ECC v1.8 新增内容
+## JK v1.8 新增内容
 
 ### 可复制的钩子配置文件
 
 设置严格的质量行为：
 
 ```bash
-export ECC_HOOK_PROFILE=strict
-export ECC_QUALITY_GATE_FIX=true
-export ECC_QUALITY_GATE_STRICT=true
+export JK_HOOK_PROFILE=strict
+export JK_QUALITY_GATE_FIX=true
+export JK_QUALITY_GATE_STRICT=true
 ```
 
 ### 语言关卡表

@@ -1,6 +1,6 @@
-# Everything Claude Code
+# Everything JK
 
-[![Stars](https://img.shields.io/github/stars/affaan-m/everything-claude-code?style=flat)](https://github.com/affaan-m/everything-claude-code/stargazers)
+[![Stars](https://img.shields.io/github/stars/affaan-m/everything-jk?style=flat)](https://github.com/affaan-m/everything-jk/stargazers)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Shell](https://img.shields.io/badge/-Shell-4EAA25?logo=gnu-bash&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/-TypeScript-3178C6?logo=typescript&logoColor=white)
@@ -19,7 +19,7 @@
 
 ---
 
-**來自 Anthropic 黑客松冠軍的完整 Claude Code 設定集合。**
+**來自 Anthropic 黑客松冠軍的完整 JK 設定集合。**
 
 經過 10 個月以上密集日常使用、打造真實產品所淬煉出的生產就緒代理程式、技能、鉤子、指令、規則和 MCP 設定。
 
@@ -33,12 +33,12 @@
 <tr>
 <td width="50%">
 <a href="https://x.com/affaanmustafa/status/2012378465664745795">
-<img src="https://github.com/user-attachments/assets/1a471488-59cc-425b-8345-5245c7efbcef" alt="Everything Claude Code 簡明指南" />
+<img src="https://github.com/user-attachments/assets/1a471488-59cc-425b-8345-5245c7efbcef" alt="Everything JK 簡明指南" />
 </a>
 </td>
 <td width="50%">
 <a href="https://x.com/affaanmustafa/status/2014040193557471352">
-<img src="https://github.com/user-attachments/assets/c9ca43bc-b149-427f-b551-af6840c368f0" alt="Everything Claude Code 完整指南" />
+<img src="https://github.com/user-attachments/assets/c9ca43bc-b149-427f-b551-af6840c368f0" alt="Everything JK 完整指南" />
 </a>
 </td>
 </tr>
@@ -67,22 +67,22 @@
 
 ```bash
 # 新增市集
-/plugin marketplace add https://github.com/affaan-m/everything-claude-code
+/plugin marketplace add https://github.com/affaan-m/everything-jk
 
 # 安裝外掛程式
-/plugin install everything-claude-code
+/plugin install everything-jk
 ```
 
 ### 第二步：安裝規則（必需）
 
-> WARNING: **重要提示：** Claude Code 外掛程式無法自動分發 `rules`，需要手動安裝：
+> WARNING: **重要提示：** JK 外掛程式無法自動分發 `rules`，需要手動安裝：
 
 ```bash
 # 首先複製儲存庫
-git clone https://github.com/affaan-m/everything-claude-code.git
+git clone https://github.com/affaan-m/everything-jk.git
 
 # 複製規則（應用於所有專案）
-cp -r everything-claude-code/rules/* ~/.claude/rules/
+cp -r everything-jk/rules/* ~/.jk/rules/
 ```
 
 ### 第三步：開始使用
@@ -95,7 +95,7 @@ cp -r everything-claude-code/rules/* ~/.claude/rules/
 # /plan "新增使用者認證"
 
 # 查看可用指令
-/plugin list everything-claude-code@everything-claude-code
+/plugin list everything-jk@everything-jk
 ```
 
 **完成！** 您現在使用 15+ 代理程式、30+ 技能和 20+ 指令。
@@ -110,18 +110,18 @@ cp -r everything-claude-code/rules/* ~/.claude/rules/
 
 外掛程式會自動偵測您偏好的套件管理器（npm、pnpm、yarn 或 bun），優先順序如下：
 
-1. **環境變數**：`CLAUDE_PACKAGE_MANAGER`
-2. **專案設定**：`.claude/package-manager.json`
+1. **環境變數**：`JK_PACKAGE_MANAGER`
+2. **專案設定**：`.jk/package-manager.json`
 3. **package.json**：`packageManager` 欄位
 4. **鎖定檔案**：從 package-lock.json、yarn.lock、pnpm-lock.yaml 或 bun.lockb 偵測
-5. **全域設定**：`~/.claude/package-manager.json`
+5. **全域設定**：`~/.jk/package-manager.json`
 6. **備援方案**：第一個可用的套件管理器
 
 設定您偏好的套件管理器：
 
 ```bash
 # 透過環境變數
-export CLAUDE_PACKAGE_MANAGER=pnpm
+export JK_PACKAGE_MANAGER=pnpm
 
 # 透過全域設定
 node scripts/setup-package-manager.js --global pnpm
@@ -133,17 +133,17 @@ node scripts/setup-package-manager.js --project bun
 node scripts/setup-package-manager.js --detect
 ```
 
-或在 Claude Code 中使用 `/setup-pm` 指令。
+或在 JK 中使用 `/setup-pm` 指令。
 
 ---
 
 ## 內容概覽
 
-本儲存庫是一個 **Claude Code 外掛程式** - 可直接安裝或手動複製元件。
+本儲存庫是一個 **JK 外掛程式** - 可直接安裝或手動複製元件。
 
 ```
-everything-claude-code/
-|-- .claude-plugin/   # 外掛程式和市集清單
+everything-jk/
+|-- .jk-plugin/   # 外掛程式和市集清單
 |   |-- plugin.json         # 外掛程式中繼資料和元件路徑
 |   |-- marketplace.json    # 用於 /plugin marketplace add 的市集目錄
 |
@@ -190,7 +190,7 @@ everything-claude-code/
 |   |-- go-test.md          # /go-test - Go TDD 工作流程（新增）
 |   |-- go-build.md         # /go-build - 修復 Go 建置錯誤（新增）
 |
-|-- rules/            # 必須遵守的準則（複製到 ~/.claude/rules/）
+|-- rules/            # 必須遵守的準則（複製到 ~/.jk/rules/）
 |   |-- security.md         # 強制性安全檢查
 |   |-- coding-style.md     # 不可變性、檔案組織
 |   |-- testing.md          # TDD、80% 覆蓋率要求
@@ -241,18 +241,18 @@ everything-claude-code/
 
 ### ecc.tools - 技能建立器
 
-從您的儲存庫自動生成 Claude Code 技能。
+從您的儲存庫自動生成 JK 技能。
 
 [安裝 GitHub App](https://github.com/apps/skill-creator) | [ecc.tools](https://ecc.tools)
 
 分析您的儲存庫並建立：
-- **SKILL.md 檔案** - 可直接用於 Claude Code 的技能
+- **SKILL.md 檔案** - 可直接用於 JK 的技能
 - **本能集合** - 用於 continuous-learning-v2
 - **模式擷取** - 從您的提交歷史學習
 
 ```bash
 # 安裝 GitHub App 後，技能會出現在：
-~/.claude/skills/generated/
+~/.jk/skills/generated/
 ```
 
 與 `continuous-learning-v2` 技能無縫整合以繼承本能。
@@ -263,17 +263,17 @@ everything-claude-code/
 
 ### 選項 1：以外掛程式安裝（建議）
 
-使用本儲存庫最簡單的方式 - 安裝為 Claude Code 外掛程式：
+使用本儲存庫最簡單的方式 - 安裝為 JK 外掛程式：
 
 ```bash
 # 將此儲存庫新增為市集
-/plugin marketplace add https://github.com/affaan-m/everything-claude-code
+/plugin marketplace add https://github.com/affaan-m/everything-jk
 
 # 安裝外掛程式
-/plugin install everything-claude-code
+/plugin install everything-jk
 ```
 
-或直接新增到您的 `~/.claude/settings.json`：
+或直接新增到您的 `~/.jk/settings.json`：
 
 ```json
 {
@@ -281,12 +281,12 @@ everything-claude-code/
     "ecc": {
       "source": {
         "source": "github",
-        "repo": "affaan-m/everything-claude-code"
+        "repo": "affaan-m/everything-jk"
       }
     }
   },
   "enabledPlugins": {
-    "everything-claude-code@everything-claude-code": true
+    "everything-jk@everything-jk": true
   }
 }
 ```
@@ -301,30 +301,30 @@ everything-claude-code/
 
 ```bash
 # 複製儲存庫
-git clone https://github.com/affaan-m/everything-claude-code.git
+git clone https://github.com/affaan-m/everything-jk.git
 
 # 將代理程式複製到您的 Claude 設定
-cp everything-claude-code/agents/*.md ~/.claude/agents/
+cp everything-jk/agents/*.md ~/.jk/agents/
 
 # 複製規則
-cp everything-claude-code/rules/*.md ~/.claude/rules/
+cp everything-jk/rules/*.md ~/.jk/rules/
 
 # 複製指令
-cp everything-claude-code/commands/*.md ~/.claude/commands/
+cp everything-jk/commands/*.md ~/.jk/commands/
 
 # 複製技能
-cp -r everything-claude-code/skills/* ~/.claude/skills/
+cp -r everything-jk/skills/* ~/.jk/skills/
 ```
 
 #### 將鉤子新增到 settings.json
 
-僅在手動安裝時，才將 `hooks/hooks.json` 中的鉤子複製到您的 `~/.claude/settings.json`。
+僅在手動安裝時，才將 `hooks/hooks.json` 中的鉤子複製到您的 `~/.jk/settings.json`。
 
-如果您是透過 `/plugin install` 安裝 ECC，請不要再把這些鉤子複製到 `settings.json`。Claude Code v2.1+ 會自動載入外掛中的 `hooks/hooks.json`，重複註冊會導致重複執行以及 `${CLAUDE_PLUGIN_ROOT}` 無法解析。
+如果您是透過 `/plugin install` 安裝 JK，請不要再把這些鉤子複製到 `settings.json`。JK v2.1+ 會自動載入外掛中的 `hooks/hooks.json`，重複註冊會導致重複執行以及 `${JK_PLUGIN_ROOT}` 無法解析。
 
 #### 設定 MCP
 
-將 `mcp-configs/mcp-servers.json` 中所需的 MCP 伺服器複製到您的 `~/.claude.json`。
+將 `mcp-configs/mcp-servers.json` 中所需的 MCP 伺服器複製到您的 `~/.jk.json`。
 
 **重要：** 將 `YOUR_*_HERE` 佔位符替換為您實際的 API 金鑰。
 
@@ -380,7 +380,7 @@ You are a senior code reviewer...
 規則是必須遵守的準則。保持模組化：
 
 ```
-~/.claude/rules/
+~/.jk/rules/
   security.md      # 禁止寫死密鑰
   coding-style.md  # 不可變性、檔案限制
   testing.md       # TDD、覆蓋率要求
@@ -428,7 +428,7 @@ node tests/hooks/hooks.test.js
 
 ## 背景
 
-我從實驗性推出就開始使用 Claude Code。2025 年 9 月與 [@DRodriguezFX](https://x.com/DRodriguezFX) 一起使用 Claude Code 打造 [zenith.chat](https://zenith.chat)，贏得了 Anthropic x Forum Ventures 黑客松。
+我從實驗性推出就開始使用 JK。2025 年 9 月與 [@DRodriguezFX](https://x.com/DRodriguezFX) 一起使用 JK 打造 [zenith.chat](https://zenith.chat)，贏得了 Anthropic x Forum Ventures 黑客松。
 
 這些設定已在多個生產應用程式中經過實戰測試。
 
@@ -459,14 +459,14 @@ node tests/hooks/hooks.test.js
 
 ## Star 歷史
 
-[![Star History Chart](https://api.star-history.com/svg?repos=affaan-m/everything-claude-code&type=Date)](https://star-history.com/#affaan-m/everything-claude-code&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=affaan-m/everything-jk&type=Date)](https://star-history.com/#affaan-m/everything-jk&Date)
 
 ---
 
 ## 連結
 
-- **簡明指南（從這裡開始）：** [Everything Claude Code 簡明指南](https://x.com/affaanmustafa/status/2012378465664745795)
-- **完整指南（進階）：** [Everything Claude Code 完整指南](https://x.com/affaanmustafa/status/2014040193557471352)
+- **簡明指南（從這裡開始）：** [Everything JK 簡明指南](https://x.com/affaanmustafa/status/2012378465664745795)
+- **完整指南（進階）：** [Everything JK 完整指南](https://x.com/affaanmustafa/status/2014040193557471352)
 - **追蹤：** [@affaanmustafa](https://x.com/affaanmustafa)
 - **zenith.chat：** [zenith.chat](https://zenith.chat)
 - **技能目錄：** awesome-agent-skills（社區維護的智能體技能目錄）

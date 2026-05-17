@@ -1,7 +1,7 @@
 ---
 name: agent-eval
-description: 编码代理（Claude Code、Aider、Codex等）在自定义任务上的直接比较，包含通过率、成本、时间和一致性指标
-origin: ECC
+description: 编码代理（JK、Aider、Codex等）在自定义任务上的直接比较，包含通过率、成本、时间和一致性指标
+origin: JK
 tools: Read, Write, Edit, Bash, Grep, Glob
 ---
 
@@ -11,7 +11,7 @@ tools: Read, Write, Edit, Bash, Grep, Glob
 
 ## 何时使用
 
-* 在你自己的代码库上比较编码代理（Claude Code、Aider、Codex 等）
+* 在你自己的代码库上比较编码代理（JK、Aider、Codex 等）
 * 在采用新工具或模型之前衡量代理性能
 * 当代理更新其模型或工具时运行回归检查
 * 为团队做出数据支持的代理选择决策
@@ -76,7 +76,7 @@ mkdir tasks
 针对你的任务执行代理：
 
 ```bash
-agent-eval run --task tasks/add-retry-logic.yaml --agent claude-code --agent aider --runs 3
+agent-eval run --task tasks/add-retry-logic.yaml --agent jk --agent aider --runs 3
 ```
 
 每次运行：
@@ -99,7 +99,7 @@ Task: add-retry-logic (3 runs each)
 ┌──────────────┬───────────┬────────┬────────┬─────────────┐
 │ Agent        │ Pass Rate │ Cost   │ Time   │ Consistency │
 ├──────────────┼───────────┼────────┼────────┼─────────────┤
-│ claude-code  │ 3/3       │ $0.12  │ 45s    │ 100%        │
+│ jk  │ 3/3       │ $0.12  │ 45s    │ 100%        │
 │ aider        │ 2/3       │ $0.08  │ 38s    │  67%        │
 └──────────────┴───────────┴────────┴────────┴─────────────┘
 ```

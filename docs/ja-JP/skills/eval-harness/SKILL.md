@@ -1,12 +1,12 @@
 ---
 name: eval-harness
-description: Claude Codeセッションの正式な評価フレームワークで、評価駆動開発（EDD）の原則を実装します
+description: JKセッションの正式な評価フレームワークで、評価駆動開発（EDD）の原則を実装します
 tools: Read, Write, Edit, Bash, Grep, Glob
 ---
 
 # Eval Harnessスキル
 
-Claude Codeセッションの正式な評価フレームワークで、評価駆動開発（EDD）の原則を実装します。
+JKセッションの正式な評価フレームワークで、評価駆動開発（EDD）の原則を実装します。
 
 ## 哲学
 
@@ -159,7 +159,7 @@ npm test -- --testPathPattern="existing"
 ```
 /eval define feature-name
 ```
-`.claude/evals/feature-name.md`に評価定義ファイルを作成
+`.jk/evals/feature-name.md`に評価定義ファイルを作成
 
 ### 実装中
 ```
@@ -177,7 +177,7 @@ npm test -- --testPathPattern="existing"
 
 プロジェクト内に評価を保存：
 ```
-.claude/
+.jk/
   evals/
     feature-xyz.md      # 評価定義
     feature-xyz.log     # 評価実行履歴

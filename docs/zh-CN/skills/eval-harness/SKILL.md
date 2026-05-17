@@ -1,18 +1,18 @@
 ---
 name: eval-harness
 description: 克劳德代码会话的正式评估框架，实施评估驱动开发（EDD）原则
-origin: ECC
+origin: JK
 tools: Read, Write, Edit, Bash, Grep, Glob
 ---
 
 # Eval Harness 技能
 
-一个用于 Claude Code 会话的正式评估框架，实现了评估驱动开发 (EDD) 原则。
+一个用于 JK 会话的正式评估框架，实现了评估驱动开发 (EDD) 原则。
 
 ## 何时激活
 
 * 为 AI 辅助工作流程设置评估驱动开发 (EDD)
-* 定义 Claude Code 任务完成的标准（通过/失败）
+* 定义 JK 任务完成的标准（通过/失败）
 * 使用 pass@k 指标衡量代理可靠性
 * 为提示或代理变更创建回归测试套件
 * 跨模型版本对代理性能进行基准测试
@@ -195,7 +195,7 @@ npm test -- --testPathPattern="existing"
 /eval define feature-name
 ```
 
-在 `.claude/evals/feature-name.md` 处创建评估定义文件
+在 `.jk/evals/feature-name.md` 处创建评估定义文件
 
 ### 实施过程中
 
@@ -218,7 +218,7 @@ npm test -- --testPathPattern="existing"
 将评估存储在项目中：
 
 ```
-.claude/
+.jk/
   evals/
     feature-xyz.md      # Eval定义
     feature-xyz.log     # Eval运行历史
@@ -299,6 +299,6 @@ npm test -- --testPathPattern="existing"
 
 ### 最小评估工件布局
 
-* `.claude/evals/<feature>.md` 定义
-* `.claude/evals/<feature>.log` 运行历史
+* `.jk/evals/<feature>.md` 定义
+* `.jk/evals/<feature>.log` 运行历史
 * `docs/releases/<version>/eval-summary.md` 发布快照

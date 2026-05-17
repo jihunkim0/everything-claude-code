@@ -1,6 +1,6 @@
-# 貢獻 Everything Claude Code
+# 貢獻 Everything JK
 
-感謝您想要貢獻。本儲存庫旨在成為 Claude Code 使用者的社群資源。
+感謝您想要貢獻。本儲存庫旨在成為 JK 使用者的社群資源。
 
 ## 我們正在尋找什麼
 
@@ -60,8 +60,8 @@
 ### 1. Fork 儲存庫
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/everything-claude-code.git
-cd everything-claude-code
+git clone https://github.com/YOUR_USERNAME/everything-jk.git
+cd everything-jk
 ```
 
 ### 2. 建立分支
@@ -137,7 +137,7 @@ Detailed instructions...
 
 ### 5. 測試您的貢獻
 
-在提交前確保您的設定能與 Claude Code 正常運作。
+在提交前確保您的設定能與 JK 正常運作。
 
 ### 6. 提交 PR
 

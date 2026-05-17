@@ -1,12 +1,12 @@
 ---
 name: verification-loop
-description: "Claude Code oturumları için kapsamlı doğrulama sistemi."
-origin: ECC
+description: "JK oturumları için kapsamlı doğrulama sistemi."
+origin: JK
 ---
 
 # Verification Loop Skill
 
-Claude Code oturumları için kapsamlı doğrulama sistemi.
+JK oturumları için kapsamlı doğrulama sistemi.
 
 ## Ne Zaman Kullanılır
 

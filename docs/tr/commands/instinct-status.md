@@ -13,13 +13,13 @@ Mevcut proje için öğrenilen içgüdüleri ve global içgüdüleri, domain'e g
 Plugin root path kullanarak instinct CLI'ı çalıştır:
 
 ```bash
-python3 "${CLAUDE_PLUGIN_ROOT}/skills/continuous-learning-v2/scripts/instinct-cli.py" status
+python3 "${JK_PLUGIN_ROOT}/skills/continuous-learning-v2/scripts/instinct-cli.py" status
 ```
 
-Veya `CLAUDE_PLUGIN_ROOT` ayarlanmamışsa (manuel kurulum):
+Veya `JK_PLUGIN_ROOT` ayarlanmamışsa (manuel kurulum):
 
 ```bash
-python3 ~/.claude/skills/continuous-learning-v2/scripts/instinct-cli.py status
+python3 ~/.jk/skills/continuous-learning-v2/scripts/instinct-cli.py status
 ```
 
 ## Kullanım
@@ -31,8 +31,8 @@ python3 ~/.claude/skills/continuous-learning-v2/scripts/instinct-cli.py status
 ## Yapılacaklar
 
 1. Mevcut proje bağlamını tespit et (git remote/path hash)
-2. `~/.claude/homunculus/projects/<project-id>/instincts/` konumundan proje içgüdülerini oku
-3. `~/.claude/homunculus/instincts/` konumundan global içgüdüleri oku
+2. `~/.jk/homunculus/projects/<project-id>/instincts/` konumundan proje içgüdülerini oku
+3. `~/.jk/homunculus/instincts/` konumundan global içgüdüleri oku
 4. Öncelik kurallarıyla birleştir (ID çakışmasında proje global'i geçersiz kılar)
 5. Domain'e göre gruplandırılmış, güven çubukları ve gözlem istatistikleriyle göster
 

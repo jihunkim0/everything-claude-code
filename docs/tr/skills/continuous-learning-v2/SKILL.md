@@ -1,19 +1,19 @@
 ---
 name: continuous-learning-v2
 description: Hook'lar aracılığıyla oturumları gözlemleyen, güven skorlaması ile atomik instinct'ler oluşturan ve bunları skill/command/agent'lara evriltiren instinct tabanlı öğrenme sistemi. v2.1 çapraz proje kontaminasyonunu önlemek için proje kapsamlı instinct'ler ekler.
-origin: ECC
+origin: JK
 version: 2.1.0
 ---
 
 # Sürekli Öğrenme v2.1 - Instinct Tabanlı Mimari
 
-Claude Code oturumlarınızı güven skorlaması ile atomik "instinct'ler" - küçük öğrenilmiş davranışlar - aracılığıyla yeniden kullanılabilir bilgiye dönüştüren gelişmiş bir öğrenme sistemi.
+JK oturumlarınızı güven skorlaması ile atomik "instinct'ler" - küçük öğrenilmiş davranışlar - aracılığıyla yeniden kullanılabilir bilgiye dönüştüren gelişmiş bir öğrenme sistemi.
 
 **v2.1** **proje kapsamlı instinct'ler** ekler — React kalıpları React projenizde kalır, Python kuralları Python projenizde kalır ve evrensel kalıplar (örneğin "her zaman input'u doğrula") global olarak paylaşılır.
 
 ## Ne Zaman Aktifleştirmelisiniz
 
-- Claude Code oturumlarından otomatik öğrenme ayarlarken
+- JK oturumlarından otomatik öğrenme ayarlarken
 - Hook'lar aracılığıyla instinct tabanlı davranış çıkarmayı yapılandırırken
 - Öğrenilmiş davranışlar için güven eşiklerini ayarlarken
 - Instinct kütüphanelerini incelerken, dışa veya içe aktarırken
@@ -25,7 +25,7 @@ Claude Code oturumlarınızı güven skorlaması ile atomik "instinct'ler" - kü
 
 | Özellik | v2.0 | v2.1 |
 |---------|------|------|
-| Depolama | Global (~/.claude/homunculus/) | Proje kapsamlı (projects/<hash>/) |
+| Depolama | Global (~/.jk/homunculus/) | Proje kapsamlı (projects/<hash>/) |
 | Kapsam | Tüm instinct'ler her yerde geçerli | Proje kapsamlı + global |
 | Tespit | Yok | git remote URL / repo path |
 | Yükseltme | Yok | Proje → 2+ projede görülünce global |
@@ -126,26 +126,26 @@ Oturum Aktivitesi (bir git repo'sunda)
 
 Sistem mevcut projenizi otomatik olarak tespit eder:
 
-1. **`CLAUDE_PROJECT_DIR` env var** (en yüksek öncelik)
+1. **`JK_PROJECT_DIR` env var** (en yüksek öncelik)
 2. **`git remote get-url origin`** -- taşınabilir proje ID'si oluşturmak için hash'lenir (farklı makinelerde aynı repo aynı ID'yi alır)
 3. **`git rev-parse --show-toplevel`** -- repo path kullanan yedek (makineye özgü)
 4. **Global yedek** -- proje tespit edilemezse, instinct'ler global kapsamına gider
 
-Her proje 12 karakterlik bir hash ID alır (örn. `a1b2c3d4e5f6`). `~/.claude/homunculus/projects.json` dosyasındaki kayıt dosyası ID'leri insanların okuyabileceği isimlerle eşler.
+Her proje 12 karakterlik bir hash ID alır (örn. `a1b2c3d4e5f6`). `~/.jk/homunculus/projects.json` dosyasındaki kayıt dosyası ID'leri insanların okuyabileceği isimlerle eşler.
 
 ## Hızlı Başlangıç
 
 ### 1. Gözlem Hook'larını Aktifleştirin
 
-`~/.claude/settings.json` dosyanıza ekleyin.
+`~/.jk/settings.json` dosyanıza ekleyin.
 
 **Plugin olarak kuruluysa** (önerilen):
 
-`~/.claude/settings.json` içine ek hook bloğu eklemeyin. Claude Code v2.1+ eklentinin `hooks/hooks.json` dosyasını otomatik yükler; `observe.sh` zaten orada kayıtlıdır.
+`~/.jk/settings.json` içine ek hook bloğu eklemeyin. JK v2.1+ eklentinin `hooks/hooks.json` dosyasını otomatik yükler; `observe.sh` zaten orada kayıtlıdır.
 
-Daha önce `observe.sh` satırlarını `~/.claude/settings.json` içine kopyaladıysanız, yinelenen `PreToolUse` / `PostToolUse` bloğunu kaldırın. Yinelenen kayıt hem çift çalıştırmaya yol açar hem de `${CLAUDE_PLUGIN_ROOT}` çözümleme hatası üretir; bu değişken yalnızca eklentiye ait `hooks/hooks.json` girdilerinde genişletilir.
+Daha önce `observe.sh` satırlarını `~/.jk/settings.json` içine kopyaladıysanız, yinelenen `PreToolUse` / `PostToolUse` bloğunu kaldırın. Yinelenen kayıt hem çift çalıştırmaya yol açar hem de `${JK_PLUGIN_ROOT}` çözümleme hatası üretir; bu değişken yalnızca eklentiye ait `hooks/hooks.json` girdilerinde genişletilir.
 
-**`~/.claude/skills` dizinine manuel kuruluysa**, aşağıdakini `~/.claude/settings.json` içine ekleyin:
+**`~/.jk/skills` dizinine manuel kuruluysa**, aşağıdakini `~/.jk/settings.json` içine ekleyin:
 
 ```json
 {
@@ -154,14 +154,14 @@ Daha önce `observe.sh` satırlarını `~/.claude/settings.json` içine kopyalad
       "matcher": "*",
       "hooks": [{
         "type": "command",
-        "command": "~/.claude/skills/continuous-learning-v2/hooks/observe.sh"
+        "command": "~/.jk/skills/continuous-learning-v2/hooks/observe.sh"
       }]
     }],
     "PostToolUse": [{
       "matcher": "*",
       "hooks": [{
         "type": "command",
-        "command": "~/.claude/skills/continuous-learning-v2/hooks/observe.sh"
+        "command": "~/.jk/skills/continuous-learning-v2/hooks/observe.sh"
       }]
     }]
   }
@@ -174,7 +174,7 @@ Sistem ilk kullanımda dizinleri otomatik oluşturur, ancak manuel olarak da olu
 
 ```bash
 # Global dizinler
-mkdir -p ~/.claude/homunculus/{instincts/{personal,inherited},evolved/{agents,skills,commands},projects}
+mkdir -p ~/.jk/homunculus/{instincts/{personal,inherited},evolved/{agents,skills,commands},projects}
 
 # Proje dizinleri hook bir git repo'sunda ilk çalıştığında otomatik oluşturulur
 ```
@@ -227,7 +227,7 @@ Diğer davranışlar (gözlem yakalama, instinct eşikleri, proje kapsamı, yük
 ## Dosya Yapısı
 
 ```
-~/.claude/homunculus/
+~/.jk/homunculus/
 +-- identity.json           # Profiliniz, teknik seviye
 +-- projects.json           # Kayıt: proje hash -> isim/path/remote
 +-- observations.jsonl      # Global gözlemler (yedek)
@@ -323,8 +323,8 @@ Hook'lar **%100** deterministik olarak tetiklenir. Bu şu anlama gelir:
 ## Geriye Dönük Uyumluluk
 
 v2.1, v2.0 ve v1 ile tamamen uyumludur:
-- `~/.claude/homunculus/instincts/` içindeki mevcut global instinct'ler hala global instinct olarak çalışır
-- v1'den `~/.claude/skills/learned/` skill'leri hala çalışır
+- `~/.jk/homunculus/instincts/` içindeki mevcut global instinct'ler hala global instinct olarak çalışır
+- v1'den `~/.jk/skills/learned/` skill'leri hala çalışır
 - Stop hook hala çalışır (ama şimdi v2'ye de beslenir)
 - Kademeli geçiş: her ikisini de paralel çalıştırın
 
@@ -338,7 +338,7 @@ v2.1, v2.0 ve v1 ile tamamen uyumludur:
 
 ## İlgili
 
-- [ECC-Tools GitHub App](https://github.com/apps/ecc-tools) - Repo geçmişinden instinct'ler oluştur
+- [JK-Tools GitHub App](https://github.com/apps/jk-tools) - Repo geçmişinden instinct'ler oluştur
 - Homunculus - v2 instinct tabanlı mimariye ilham veren topluluk projesi (atomik gözlemler, güven skorlaması, instinct evrim hattı)
 - [The Longform Guide](https://x.com/affaanmustafa/status/2014040193557471352) - Sürekli öğrenme bölümü
 

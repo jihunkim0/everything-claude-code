@@ -1,6 +1,6 @@
 # Session Adapter Contract
 
-This document defines the canonical ECC session snapshot contract for
+This document defines the canonical JK session snapshot contract for
 `ecc.session.v1`.
 
 The contract is implemented in
@@ -9,7 +9,7 @@ normative specification for adapters and consumers.
 
 ## Purpose
 
-ECC has multiple session sources:
+JK has multiple session sources:
 
 - tmux-orchestrated worktree sessions
 - Claude local session history
@@ -211,7 +211,7 @@ If any of those happen, the producer MUST emit a new version string such as
 
 ## Adapter Compliance Requirements
 
-Every ECC session adapter MUST:
+Every JK session adapter MUST:
 
 1. Emit `schemaVersion: "ecc.session.v1"` exactly.
 2. Return a snapshot that satisfies all required fields and types.

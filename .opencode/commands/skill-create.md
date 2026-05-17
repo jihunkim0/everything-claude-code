@@ -1,11 +1,11 @@
 ---
 description: Generate skills from git history analysis
-agent: everything-claude-code:build
+agent: everything-jk:build
 ---
 
 # Skill Create Command
 
-Analyze git history to generate Claude Code skills: $ARGUMENTS
+Analyze git history to generate JK skills: $ARGUMENTS
 
 ## Your Task
 

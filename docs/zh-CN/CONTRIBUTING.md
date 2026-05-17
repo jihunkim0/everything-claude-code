@@ -1,6 +1,6 @@
-# 为 Everything Claude Code 做贡献
+# 为 Everything JK 做贡献
 
-感谢您想要贡献！这个仓库是 Claude Code 用户的社区资源。
+感谢您想要贡献！这个仓库是 JK 用户的社区资源。
 
 ## 目录
 
@@ -59,8 +59,8 @@
 
 ```bash
 # 1. Fork and clone
-gh repo fork affaan-m/everything-claude-code --clone
-cd everything-claude-code
+gh repo fork affaan-m/everything-jk --clone
+cd everything-jk
 
 # 2. Create a branch
 git checkout -b feat/my-contribution
@@ -68,8 +68,8 @@ git checkout -b feat/my-contribution
 # 3. Add your contribution (see sections below)
 
 # 4. Test locally
-cp -r skills/my-skill ~/.claude/skills/  # for skills
-# Then test with Claude Code
+cp -r skills/my-skill ~/.jk/skills/  # for skills
+# Then test with JK
 
 # 5. Submit PR
 git add . && git commit -m "feat: add my-skill" && git push -u origin feat/my-contribution
@@ -79,7 +79,7 @@ git add . && git commit -m "feat: add my-skill" && git push -u origin feat/my-co
 
 ## 贡献技能
 
-技能是 Claude Code 根据上下文加载的知识模块。
+技能是 JK 根据上下文加载的知识模块。
 
 ### 目录结构
 
@@ -95,7 +95,7 @@ skills/
 ---
 name: your-skill-name
 description: Brief description shown in skill list
-origin: ECC
+origin: JK
 ---
 
 # 你的技能标题
@@ -121,7 +121,7 @@ function example() {
 * \[ ] 包含实用的代码示例
 * \[ ] 少于 500 行
 * \[ ] 使用清晰的章节标题
-* \[ ] 已通过 Claude Code 测试
+* \[ ] 已通过 JK 测试
 
 ### 技能示例
 
@@ -208,7 +208,7 @@ model: sonnet
 
 ## 贡献钩子
 
-钩子是由 Claude Code 事件触发的自动行为。
+钩子是由 JK 事件触发的自动行为。
 
 ### 文件位置
 
@@ -358,7 +358,7 @@ description: 在 /help 中显示的简要描述
 * **Context7** 是一个暴露 `resolve-library-id` 和 `query-docs` 的 MCP 服务器。当用户询问库、框架或 API 时，请使用它，以便答案能反映最新的文档和代码示例。
 * 在贡献依赖于实时文档的**技能**时（例如设置、API 使用），请描述如何使用相关的 MCP 工具（例如，解析库 ID，然后查询文档），并指向 `documentation-lookup` 技能或 Context7 作为参考模式。
 * 在贡献能回答文档/API 问题的**智能体**时，请在智能体的工具中包含 Context7 MCP 工具名称（例如 `mcp__context7__resolve-library-id`, `mcp__context7__query-docs`），并记录解析 → 查询的工作流程。
-* **mcp-configs/mcp-servers.json** 包含一个 Context7 条目；用户在其工具链（例如 Claude Code, Cursor）中启用它，以使用文档查找技能（位于 `skills/documentation-lookup/`）和 `/docs` 命令。
+* **mcp-configs/mcp-servers.json** 包含一个 Context7 条目；用户在其工具链（例如 JK, Cursor）中启用它，以使用文档查找技能（位于 `skills/documentation-lookup/`）和 `/docs` 命令。
 
 ***
 
@@ -366,7 +366,7 @@ description: 在 /help 中显示的简要描述
 
 ### 技能子集 (Codex 和 Cursor)
 
-ECC 为其他平台提供了技能子集：
+JK 为其他平台提供了技能子集：
 
 * **Codex:** `.agents/skills/` — `agents/openai.yaml` 中列出的技能会被 Codex 加载。
 * **Cursor:** `.cursor/skills/` — 为 Cursor 打包了一个技能子集。
@@ -414,7 +414,7 @@ docs: 完善贡献指南
 
 ## 检查清单
 - [ ] 遵循格式指南
-- [ ] 已使用 Claude Code 进行测试
+- [ ] 已使用 JK 进行测试
 - [ ] 无敏感信息（API 密钥、路径）
 - [ ] 描述清晰
 
@@ -457,7 +457,7 @@ docs: 完善贡献指南
 
 ## 有问题吗？
 
-* **问题：** [github.com/affaan-m/everything-claude-code/issues](https://github.com/affaan-m/everything-claude-code/issues)
+* **问题：** [github.com/affaan-m/everything-jk/issues](https://github.com/affaan-m/everything-jk/issues)
 * **X/Twitter：** [@affaanmustafa](https://x.com/affaanmustafa)
 
 ***

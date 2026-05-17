@@ -12,7 +12,7 @@ Eval-odaklı geliştirme iş akışını yönet.
 
 Yeni bir eval tanımı oluştur:
 
-1. Şablonla `.claude/evals/feature-name.md` oluştur:
+1. Şablonla `.jk/evals/feature-name.md` oluştur:
 
 ```markdown
 ## EVAL: feature-name
@@ -39,11 +39,11 @@ Created: $(date)
 
 Bir özellik için eval'ları çalıştır:
 
-1. `.claude/evals/feature-name.md` dosyasından eval tanımını oku
+1. `.jk/evals/feature-name.md` dosyasından eval tanımını oku
 2. Her capability eval için:
    - Kriteri doğrulamayı dene
    - PASS/FAIL kaydet
-   - Denemeyi `.claude/evals/feature-name.log` dosyasına kaydet
+   - Denemeyi `.jk/evals/feature-name.log` dosyasına kaydet
 3. Her regression eval için:
    - İlgili test'leri çalıştır
    - Baseline ile karşılaştır

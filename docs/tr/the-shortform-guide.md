@@ -1,10 +1,10 @@
-# Claude Code'un Her Şeyine Dair Kısa Kılavuz
+# JK'un Her Şeyine Dair Kısa Kılavuz
 
-![Header: Anthropic Hackathon Winner - Tips & Tricks for Claude Code](../assets/images/shortform/00-header.png)
+![Header: Anthropic Hackathon Winner - Tips & Tricks for JK](../assets/images/shortform/00-header.png)
 
 ---
 
-**Şubat ayında deneysel kullanıma sunulduğundan beri hevesli bir Claude Code kullanıcısıyım ve [@DRodriguezFX](https://x.com/DRodriguezFX) ile birlikte tamamen Claude Code kullanarak [zenith.chat](https://zenith.chat) projesiyle Anthropic x Forum Ventures hackathon'unu kazandım.**
+**Şubat ayında deneysel kullanıma sunulduğundan beri hevesli bir JK kullanıcısıyım ve [@DRodriguezFX](https://x.com/DRodriguezFX) ile birlikte tamamen JK kullanarak [zenith.chat](https://zenith.chat) projesiyle Anthropic x Forum Ventures hackathon'unu kazandım.**
 
 İşte 10 aylık günlük kullanım sonrası eksiksiz kurulumum: skill'ler, hook'lar, subagent'lar, MCP'ler, plugin'ler ve gerçekten işe yarayanlar.
 
@@ -21,12 +21,12 @@ Opus 4.5 ile uzun bir kodlama oturumundan sonra ölü kodu ve gevşek .md dosyal
 
 Command'lar, slash command'lar aracılığıyla yürütülen skill'lerdir. Örtüşürler ancak farklı şekilde saklanırlar:
 
-- **Skill'ler**: `~/.claude/skills/` - daha geniş iş akışı tanımları
-- **Command'lar**: `~/.claude/commands/` - hızlı çalıştırılabilir prompt'lar
+- **Skill'ler**: `~/.jk/skills/` - daha geniş iş akışı tanımları
+- **Command'lar**: `~/.jk/commands/` - hızlı çalıştırılabilir prompt'lar
 
 ```bash
 # Örnek skill yapısı
-~/.claude/skills/
+~/.jk/skills/
   pmx-guidelines.md      # Projeye özel desenler
   coding-standards.md    # Dile özgü en iyi uygulamalar
   tdd-workflow/          # README.md ile çok dosyalı skill
@@ -67,7 +67,7 @@ Hook'lar, belirli olaylarda tetiklenen otomasyonlardır. Skill'lerin aksine, ara
 ```
 
 ![PostToolUse hook feedback](../assets/images/shortform/03-posttooluse-hook.png)
-*PostToolUse hook çalıştırırken Claude Code'da aldığınız geri bildirimin örneği*
+*PostToolUse hook çalıştırırken JK'da aldığınız geri bildirimin örneği*
 
 **Pro ipucu:** JSON'u manuel yazmak yerine hook'ları konuşarak oluşturmak için `hookify` plugin'ini kullanın. `/hookify` çalıştırın ve ne istediğinizi açıklayın.
 
@@ -81,7 +81,7 @@ Subagent'lar skill'lerle güzel çalışır - skill'lerinizin bir alt kümesini 
 
 ```bash
 # Örnek subagent yapısı
-~/.claude/agents/
+~/.jk/agents/
   planner.md           # Özellik uygulama planlaması
   architect.md         # Sistem tasarım kararları
   tdd-guide.md         # Test odaklı geliştirme
@@ -104,7 +104,7 @@ Uygun kapsam belirleme için her subagent için izin verilen araçları, MCP'ler
 2. **Rules klasörü** - Endişelere göre gruplandırılmış modüler `.md` dosyaları
 
 ```bash
-~/.claude/rules/
+~/.jk/rules/
   security.md      # Sabit kodlanmış secret yok, girişleri doğrula
   coding-style.md  # Değişmezlik, dosya organizasyonu
   testing.md       # TDD iş akışı, %80 coverage
@@ -149,7 +149,7 @@ Sıkıştırmadan önce 200k context window'unuz, çok fazla araç etkinleştiri
 # Etkin MCP'leri kontrol edin
 /mcp
 
-# ~/.claude.json içinde projects.disabledMcpServers altında kullanılmayanları devre dışı bırakın
+# ~/.jk.json içinde projects.disabledMcpServers altında kullanılmayanları devre dışı bırakın
 ```
 
 ---
@@ -171,7 +171,7 @@ claude plugin marketplace add https://github.com/mixedbread-ai/mgrep
 ![Marketplaces tab showing mgrep](../assets/images/shortform/06-marketplaces-mgrep.jpeg)
 *Yeni yüklenen Mixedbread-Grep marketplace'i gösterme*
 
-**LSP Plugin'leri**, Claude Code'u sık sık editör dışında çalıştırıyorsanız özellikle kullanışlıdır. Language Server Protocol, Claude'a IDE açık olmadan gerçek zamanlı tip kontrolü, tanıma gitme ve akıllı tamamlamalar verir.
+**LSP Plugin'leri**, JK'u sık sık editör dışında çalıştırıyorsanız özellikle kullanışlıdır. Language Server Protocol, Claude'a IDE açık olmadan gerçek zamanlı tip kontrolü, tanıma gitme ve akıllı tamamlamalar verir.
 
 ```bash
 # Etkin plugin'ler örneği
@@ -250,13 +250,13 @@ Riskli işlemler için sandbox modunu kullanın - Claude gerçek sisteminizi etk
 
 ## Editörler Hakkında
 
-Editör seçiminiz Claude Code iş akışını önemli ölçüde etkiler. Claude Code herhangi bir terminalden çalışırken, yetenekli bir editörle eşleştirmek gerçek zamanlı dosya takibi, hızlı gezinme ve entegre komut yürütme sağlar.
+Editör seçiminiz JK iş akışını önemli ölçüde etkiler. JK herhangi bir terminalden çalışırken, yetenekli bir editörle eşleştirmek gerçek zamanlı dosya takibi, hızlı gezinme ve entegre komut yürütme sağlar.
 
 ### Zed (Benim Tercihim)
 
 Ben [Zed](https://zed.dev) kullanıyorum - Rust ile yazılmış, bu nedenle gerçekten hızlı. Anında açılır, büyük kod tabanlarını terletmeden işler ve sistem kaynaklarına zar zor dokunur.
 
-**Neden Zed + Claude Code harika bir kombinasyon:**
+**Neden Zed + JK harika bir kombinasyon:**
 
 - **Hız** - Rust tabanlı performans, Claude hızla dosyaları düzenlediğinde gecikme olmadığı anlamına gelir. Editörünüz ayak uydurur
 - **Agent Panel Entegrasyonu** - Zed'in Claude entegrasyonu, Claude düzenlerken dosya değişikliklerini gerçek zamanlı takip etmenizi sağlar. Editörü terk etmeden Claude'un referans verdiği dosyalar arasında geçiş yapın
@@ -269,7 +269,7 @@ Ben [Zed](https://zed.dev) kullanıyorum - Rust ile yazılmış, bu nedenle ger�
 
 **Editörden Bağımsız İpuçları:**
 
-1. **Ekranınızı bölün** - Bir tarafta Claude Code ile terminal, diğer tarafta editör
+1. **Ekranınızı bölün** - Bir tarafta JK ile terminal, diğer tarafta editör
 2. **Ctrl + G** - Claude'un üzerinde çalıştığı dosyayı Zed'de hızlıca açın
 3. **Otomatik kaydetme** - Otomatik kaydetmeyi etkinleştirin böylece Claude'un dosya okumaları her zaman güncel olur
 4. **Git entegrasyonu** - Claude'un değişikliklerini commit etmeden önce incelemek için editörün git özelliklerini kullanın
@@ -277,10 +277,10 @@ Ben [Zed](https://zed.dev) kullanıyorum - Rust ile yazılmış, bu nedenle ger�
 
 ### VSCode / Cursor
 
-Bu da geçerli bir seçimdir ve Claude Code ile iyi çalışır. LSP işlevselliğini etkinleştiren `\ide` ile editörünüzle otomatik senkronizasyon ile terminal formatında kullanabilirsiniz (artık plugin'lerle biraz gereksiz). Veya Editor ile daha entegre olan ve eşleşen bir UI'ya sahip extension'ı tercih edebilirsiniz.
+Bu da geçerli bir seçimdir ve JK ile iyi çalışır. LSP işlevselliğini etkinleştiren `\ide` ile editörünüzle otomatik senkronizasyon ile terminal formatında kullanabilirsiniz (artık plugin'lerle biraz gereksiz). Veya Editor ile daha entegre olan ve eşleşen bir UI'ya sahip extension'ı tercih edebilirsiniz.
 
-![VS Code Claude Code Extension](../assets/images/shortform/10-vscode-extension.jpeg)
-*VS Code extension, doğrudan IDE'nize entegre edilmiş Claude Code için native bir grafik arayüz sağlar.*
+![VS Code JK Extension](../assets/images/shortform/10-vscode-extension.jpeg)
+*VS Code extension, doğrudan IDE'nize entegre edilmiş JK için native bir grafik arayüz sağlar.*
 
 ---
 
@@ -291,17 +291,17 @@ Bu da geçerli bir seçimdir ve Claude Code ile iyi çalışır. LSP işlevselli
 **Yüklü:** (Genellikle bunlardan sadece 4-5'i aynı anda etkin tutuluyor)
 
 ```markdown
-ralph-wiggum@claude-code-plugins       # Loop otomasyonu
-frontend-design@claude-code-plugins    # UI/UX desenleri
-commit-commands@claude-code-plugins    # Git iş akışı
-security-guidance@claude-code-plugins  # Güvenlik kontrolleri
-pr-review-toolkit@claude-code-plugins  # PR otomasyonu
+ralph-wiggum@jk-plugins       # Loop otomasyonu
+frontend-design@jk-plugins    # UI/UX desenleri
+commit-commands@jk-plugins    # Git iş akışı
+security-guidance@jk-plugins  # Güvenlik kontrolleri
+pr-review-toolkit@jk-plugins  # PR otomasyonu
 typescript-lsp@claude-plugins-official # TS zekası
 hookify@claude-plugins-official        # Hook oluşturma
 code-simplifier@claude-plugins-official
-feature-dev@claude-code-plugins
-explanatory-output-style@claude-code-plugins
-code-review@claude-code-plugins
+feature-dev@jk-plugins
+explanatory-output-style@jk-plugins
+code-review@jk-plugins
 context7@claude-plugins-official       # Canlı dokümantasyon
 pyright-lsp@claude-plugins-official    # Python tipleri
 mgrep@Mixedbread-Grep                  # Daha iyi arama
@@ -374,7 +374,7 @@ affoon:~ ctx:65% Opus 4.5 19:52
 ### Rules Yapısı
 
 ```
-~/.claude/rules/
+~/.jk/rules/
   security.md      # Zorunlu güvenlik kontrolleri
   coding-style.md  # Değişmezlik, dosya boyutu limitleri
   testing.md       # TDD, %80 coverage
@@ -388,7 +388,7 @@ affoon:~ ctx:65% Opus 4.5 19:52
 ### Subagent'lar
 
 ```
-~/.claude/agents/
+~/.jk/agents/
   planner.md           # Özellikleri parçalara ayırma
   architect.md         # Sistem tasarımı
   tdd-guide.md         # Önce testleri yaz
@@ -414,13 +414,13 @@ affoon:~ ctx:65% Opus 4.5 19:52
 
 ## Referanslar
 
-- [Plugin'ler Referansı](https://code.claude.com/docs/en/plugins-reference)
-- [Hook'lar Dokümantasyonu](https://code.claude.com/docs/en/hooks)
-- [Checkpoint'leme](https://code.claude.com/docs/en/checkpointing)
-- [Interactive Mode](https://code.claude.com/docs/en/interactive-mode)
-- [Memory Sistemi](https://code.claude.com/docs/en/memory)
-- [Subagent'lar](https://code.claude.com/docs/en/sub-agents)
-- [MCP Genel Bakış](https://code.claude.com/docs/en/mcp-overview)
+- [Plugin'ler Referansı](https://code.jk.com/docs/en/plugins-reference)
+- [Hook'lar Dokümantasyonu](https://code.jk.com/docs/en/hooks)
+- [Checkpoint'leme](https://code.jk.com/docs/en/checkpointing)
+- [Interactive Mode](https://code.jk.com/docs/en/interactive-mode)
+- [Memory Sistemi](https://code.jk.com/docs/en/memory)
+- [Subagent'lar](https://code.jk.com/docs/en/sub-agents)
+- [MCP Genel Bakış](https://code.jk.com/docs/en/mcp-overview)
 
 ---
 

@@ -9,7 +9,7 @@
 
 Types: feat, fix, refactor, docs, test, chore, perf, ci
 
-Not: Attribution ~/.claude/settings.json aracılığıyla global olarak devre dışı bırakıldı.
+Not: Attribution ~/.jk/settings.json aracılığıyla global olarak devre dışı bırakıldı.
 
 ## Pull Request İş Akışı
 

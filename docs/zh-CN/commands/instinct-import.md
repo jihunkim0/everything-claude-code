@@ -11,13 +11,13 @@ command: true
 使用插件根路径运行本能 CLI：
 
 ```bash
-python3 "${CLAUDE_PLUGIN_ROOT}/skills/continuous-learning-v2/scripts/instinct-cli.py" import <file-or-url> [--dry-run] [--force] [--min-confidence 0.7] [--scope project|global]
+python3 "${JK_PLUGIN_ROOT}/skills/continuous-learning-v2/scripts/instinct-cli.py" import <file-or-url> [--dry-run] [--force] [--min-confidence 0.7] [--scope project|global]
 ```
 
-或者，如果 `CLAUDE_PLUGIN_ROOT` 未设置（手动安装）：
+或者，如果 `JK_PLUGIN_ROOT` 未设置（手动安装）：
 
 ```bash
-python3 ~/.claude/skills/continuous-learning-v2/scripts/instinct-cli.py import <file-or-url>
+python3 ~/.jk/skills/continuous-learning-v2/scripts/instinct-cli.py import <file-or-url>
 ```
 
 从本地文件路径或 HTTP(S) URL 导入本能。
@@ -38,8 +38,8 @@ python3 ~/.claude/skills/continuous-learning-v2/scripts/instinct-cli.py import <
 3. 检查与现有本能的重复项
 4. 合并或添加新本能
 5. 保存到继承的本能目录：
-   * 项目范围：`~/.claude/homunculus/projects/<project-id>/instincts/inherited/`
-   * 全局范围：`~/.claude/homunculus/instincts/inherited/`
+   * 项目范围：`~/.jk/homunculus/projects/<project-id>/instincts/inherited/`
+   * 全局范围：`~/.jk/homunculus/instincts/inherited/`
 
 ## 导入过程
 
@@ -111,7 +111,7 @@ PASS: 导入完成！
 更新：1 项本能
 跳过：3 项本能（已存在同等或更高置信度的版本）
 
-新本能已保存至：~/.claude/homunculus/instincts/inherited/
+新本能已保存至：~/.jk/homunculus/instincts/inherited/
 
 运行 /instinct-status 以查看所有本能。
 ```

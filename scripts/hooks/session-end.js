@@ -26,8 +26,8 @@ const {
   log
 } = require('../lib/utils');
 
-const SUMMARY_START_MARKER = '<!-- ECC:SUMMARY:START -->';
-const SUMMARY_END_MARKER = '<!-- ECC:SUMMARY:END -->';
+const SUMMARY_START_MARKER = '<!-- JK:SUMMARY:START -->';
+const SUMMARY_END_MARKER = '<!-- JK:SUMMARY:END -->';
 const SESSION_SEPARATOR = '\n---\n';
 
 /**
@@ -53,7 +53,7 @@ function extractSessionSummary(transcriptPath) {
 
       // Collect user messages (first 200 chars each)
       if (entry.type === 'user' || entry.role === 'user' || entry.message?.role === 'user') {
-        // Support both direct content and nested message.content (Claude Code JSONL format)
+        // Support both direct content and nested message.content (JK JSONL format)
         const rawContent = entry.message?.content ?? entry.content;
         const text = typeof rawContent === 'string'
           ? rawContent
@@ -77,7 +77,7 @@ function extractSessionSummary(transcriptPath) {
         }
       }
 
-      // Extract tool uses from assistant message content blocks (Claude Code JSONL format)
+      // Extract tool uses from assistant message content blocks (JK JSONL format)
       if (entry.type === 'assistant' && Array.isArray(entry.message?.content)) {
         for (const block of entry.message.content) {
           if (block.type === 'tool_use') {
@@ -110,7 +110,7 @@ function extractSessionSummary(transcriptPath) {
   };
 }
 
-// Read hook input from stdin (Claude Code provides transcript_path via stdin JSON)
+// Read hook input from stdin (JK provides transcript_path via stdin JSON)
 const MAX_STDIN = 1024 * 1024;
 let stdinData = '';
 process.stdin.setEncoding('utf8');
@@ -191,7 +191,7 @@ async function main() {
     // Malformed stdin: fall through to the env-var fallback below.
   }
   if (!transcriptPath) {
-    const envTranscriptPath = process.env.CLAUDE_TRANSCRIPT_PATH;
+    const envTranscriptPath = process.env.JK_TRANSCRIPT_PATH;
     if (typeof envTranscriptPath === 'string' && envTranscriptPath.length > 0) {
       transcriptPath = envTranscriptPath;
     }

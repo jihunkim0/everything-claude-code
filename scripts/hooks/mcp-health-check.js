@@ -4,7 +4,7 @@
 /**
  * MCP health-check hook.
  *
- * Compatible with Claude Code's existing hook events:
+ * Compatible with JK's existing hook events:
  * - PreToolUse: probe MCP server health before MCP tool execution
  * - PostToolUseFailure: mark unhealthy servers, attempt reconnect, and re-probe
  *
@@ -25,7 +25,7 @@ const DEFAULT_TIMEOUT_MS = 5000;
 const DEFAULT_BACKOFF_MS = 30 * 1000;
 const MAX_BACKOFF_MS = 10 * 60 * 1000;
 // The preflight HTTP probe only checks reachability; it does not have access to
-// Claude Code's stored OAuth bearer token. Treat auth-gated responses as
+// JK's stored OAuth bearer token. Treat auth-gated responses as
 // reachable so the real MCP client can attempt the authenticated call.
 const HEALTHY_HTTP_CODES = new Set([200, 201, 202, 204, 301, 302, 303, 304, 307, 308, 400, 401, 403, 405]);
 const RECONNECT_STATUS_CODES = new Set([401, 403, 429, 503]);
@@ -43,15 +43,15 @@ function envNumber(name, fallback) {
 }
 
 function stateFilePath() {
-  if (process.env.ECC_MCP_HEALTH_STATE_PATH) {
-    return path.resolve(process.env.ECC_MCP_HEALTH_STATE_PATH);
+  if (process.env.JK_MCP_HEALTH_STATE_PATH) {
+    return path.resolve(process.env.JK_MCP_HEALTH_STATE_PATH);
   }
-  return path.join(os.homedir(), '.claude', 'mcp-health-cache.json');
+  return path.join(os.homedir(), '.jk', 'mcp-health-cache.json');
 }
 
 function configPaths() {
-  if (process.env.ECC_MCP_CONFIG_PATH) {
-    return process.env.ECC_MCP_CONFIG_PATH
+  if (process.env.JK_MCP_CONFIG_PATH) {
+    return process.env.JK_MCP_CONFIG_PATH
       .split(path.delimiter)
       .map(entry => entry.trim())
       .filter(Boolean)
@@ -62,10 +62,10 @@ function configPaths() {
   const home = os.homedir();
 
   return [
-    path.join(cwd, '.claude.json'),
-    path.join(cwd, '.claude', 'settings.json'),
-    path.join(home, '.claude.json'),
-    path.join(home, '.claude', 'settings.json')
+    path.join(cwd, '.jk.json'),
+    path.join(cwd, '.jk', 'settings.json'),
+    path.join(home, '.jk.json'),
+    path.join(home, '.jk', 'settings.json')
   ];
 }
 
@@ -102,7 +102,7 @@ function saveState(filePath, state) {
 function readRawStdin() {
   return new Promise(resolve => {
     let raw = '';
-    let truncated = /^(1|true|yes)$/i.test(String(process.env.ECC_HOOK_INPUT_TRUNCATED || ''));
+    let truncated = /^(1|true|yes)$/i.test(String(process.env.JK_HOOK_INPUT_TRUNCATED || ''));
     process.stdin.setEncoding('utf8');
     process.stdin.on('data', chunk => {
       if (raw.length < MAX_STDIN) {
@@ -198,7 +198,7 @@ function markHealthy(state, serverName, now, details = {}) {
   state.servers[serverName] = {
     status: 'healthy',
     checkedAt: now,
-    expiresAt: now + envNumber('ECC_MCP_HEALTH_TTL_MS', DEFAULT_TTL_MS),
+    expiresAt: now + envNumber('JK_MCP_HEALTH_TTL_MS', DEFAULT_TTL_MS),
     failureCount: 0,
     lastError: null,
     lastFailureCode: null,
@@ -211,7 +211,7 @@ function markHealthy(state, serverName, now, details = {}) {
 function markUnhealthy(state, serverName, now, failureCode, errorMessage) {
   const previous = state.servers[serverName] || {};
   const failureCount = Number(previous.failureCount || 0) + 1;
-  const backoffBase = envNumber('ECC_MCP_HEALTH_BACKOFF_MS', DEFAULT_BACKOFF_MS);
+  const backoffBase = envNumber('JK_MCP_HEALTH_BACKOFF_MS', DEFAULT_BACKOFF_MS);
   const nextRetryDelay = Math.min(backoffBase * (2 ** Math.max(failureCount - 1, 0)), MAX_BACKOFF_MS);
 
   state.servers[serverName] = {
@@ -300,7 +300,7 @@ function probeCommandServer(serverName, config) {
   return new Promise(resolve => {
     const command = config.command;
     const args = Array.isArray(config.args) ? config.args.map(arg => String(arg)) : [];
-    const timeoutMs = envNumber('ECC_MCP_HEALTH_TIMEOUT_MS', DEFAULT_TIMEOUT_MS);
+    const timeoutMs = envNumber('JK_MCP_HEALTH_TIMEOUT_MS', DEFAULT_TIMEOUT_MS);
     const mergedEnv = {
       ...process.env,
       ...(config.env && typeof config.env === 'object' && !Array.isArray(config.env) ? config.env : {})
@@ -403,7 +403,7 @@ async function probeServer(serverName, resolvedConfig) {
   const config = resolvedConfig.config;
 
   if (config.type === 'http' || config.url) {
-    const result = await requestHttp(config.url, config.headers || {}, envNumber('ECC_MCP_HEALTH_TIMEOUT_MS', DEFAULT_TIMEOUT_MS));
+    const result = await requestHttp(config.url, config.headers || {}, envNumber('JK_MCP_HEALTH_TIMEOUT_MS', DEFAULT_TIMEOUT_MS));
 
     return {
       ok: result.ok,
@@ -433,8 +433,8 @@ async function probeServer(serverName, resolvedConfig) {
 }
 
 function reconnectCommand(serverName) {
-  const key = `ECC_MCP_RECONNECT_${String(serverName).toUpperCase().replace(/[^A-Z0-9]/g, '_')}`;
-  const command = process.env[key] || process.env.ECC_MCP_RECONNECT_COMMAND || '';
+  const key = `JK_MCP_RECONNECT_${String(serverName).toUpperCase().replace(/[^A-Z0-9]/g, '_')}`;
+  const command = process.env[key] || process.env.JK_MCP_RECONNECT_COMMAND || '';
   if (!command.trim()) {
     return null;
   }
@@ -455,7 +455,7 @@ function attemptReconnect(serverName) {
     env: process.env,
     cwd: process.cwd(),
     encoding: 'utf8',
-    timeout: envNumber('ECC_MCP_RECONNECT_TIMEOUT_MS', DEFAULT_TIMEOUT_MS)
+    timeout: envNumber('JK_MCP_RECONNECT_TIMEOUT_MS', DEFAULT_TIMEOUT_MS)
   });
 
   if (result.error) {
@@ -474,7 +474,7 @@ function attemptReconnect(serverName) {
 }
 
 function shouldFailOpen() {
-  return /^(1|true|yes)$/i.test(String(process.env.ECC_MCP_HEALTH_FAIL_OPEN || ''));
+  return /^(1|true|yes)$/i.test(String(process.env.JK_MCP_HEALTH_FAIL_OPEN || ''));
 }
 
 function emitLogs(logs) {
@@ -608,7 +608,7 @@ async function main() {
   }
 
   if (truncated) {
-    const limit = Number(process.env.ECC_HOOK_INPUT_MAX_BYTES) || MAX_STDIN;
+    const limit = Number(process.env.JK_HOOK_INPUT_MAX_BYTES) || MAX_STDIN;
     const logs = [
       shouldFailOpen()
         ? `[MCPHealthCheck] Hook input exceeded ${limit} bytes while checking ${target.server}; allowing ${target.tool || 'tool'} because fail-open mode is enabled`
@@ -620,7 +620,7 @@ async function main() {
     return;
   }
 
-  const eventName = process.env.CLAUDE_HOOK_EVENT_NAME || 'PreToolUse';
+  const eventName = process.env.JK_HOOK_EVENT_NAME || 'PreToolUse';
   const now = Date.now();
   const statePathValue = stateFilePath();
 

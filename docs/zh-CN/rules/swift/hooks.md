@@ -10,7 +10,7 @@ paths:
 
 ## PostToolUse 钩子
 
-在 `~/.claude/settings.json` 中配置：
+在 `~/.jk/settings.json` 中配置：
 
 * **SwiftFormat**: 在编辑后自动格式化 `.swift` 文件
 * **SwiftLint**: 在编辑 `.swift` 文件后运行代码检查

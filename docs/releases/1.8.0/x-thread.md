@@ -1,6 +1,6 @@
-# X Thread Draft - ECC v1.8.0
+# X Thread Draft - JK v1.8.0
 
-1/ ECC v1.8.0 is live. This release is about one thing: better agent harness performance.
+1/ JK v1.8.0 is live. This release is about one thing: better agent harness performance.
 
 2/ We shipped hook reliability fixes, loop operations commands, and stronger eval workflows.
 
@@ -8,4 +8,4 @@
 
 4/ If your agents are underperforming, start with `/harness-audit` and tighten quality gates.
 
-5/ Cross-harness parity remains a priority: Claude Code, Cursor, OpenCode, Codex.
+5/ Cross-harness parity remains a priority: JK, Cursor, OpenCode, Codex.

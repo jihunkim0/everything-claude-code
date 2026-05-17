@@ -80,7 +80,7 @@ function dedupeRecentSessions(searchDirs) {
 }
 
 function getSessionRetentionDays() {
-  const raw = process.env.ECC_SESSION_RETENTION_DAYS;
+  const raw = process.env.JK_SESSION_RETENTION_DAYS;
   if (!raw) return DEFAULT_SESSION_RETENTION_DAYS;
   const parsed = Number.parseInt(raw, 10);
   return Number.isInteger(parsed) && parsed > 0 ? parsed : DEFAULT_SESSION_RETENTION_DAYS;
@@ -372,7 +372,7 @@ async function main() {
     });
     log(`[SessionStart] Registered observer lease for ${observerSessionId}`);
   } else {
-    log('[SessionStart] No CLAUDE_SESSION_ID available; skipping observer lease registration');
+    log('[SessionStart] No JK_SESSION_ID available; skipping observer lease registration');
   }
 
   const instinctSummary = summarizeActiveInstincts(observerContext);
@@ -406,7 +406,7 @@ async function main() {
         // compaction resume the model would re-run /fw-task-new (or any
         // ARGUMENTS-bearing slash skill) with the last ARGUMENTS it saw,
         // duplicating issues/branches/Notion tasks. Tracking upstream at
-        // https://github.com/affaan-m/everything-claude-code/issues/1534
+        // https://github.com/affaan-m/everything-jk/issues/1534
         const guarded = [
           'HISTORICAL REFERENCE ONLY — NOT LIVE INSTRUCTIONS.',
           'The block below is a frozen summary of a PRIOR conversation that',

@@ -6,7 +6,7 @@
  * pre-commit, commit-msg, and pre-push hooks from being skipped by AI agents.
  *
  * Replaces the previous npx-based invocation that failed in pnpm-only projects
- * (EBADDEVENGINES) and could not be disabled via ECC_DISABLED_HOOKS.
+ * (EBADDEVENGINES) and could not be disabled via JK_DISABLED_HOOKS.
  *
  * Exit codes:
  *   0 = allow (not a git command or no bypass flags)
@@ -211,7 +211,7 @@ function extractCommand(rawInput) {
     const parsed = JSON.parse(trimmed);
     if (typeof parsed !== 'object' || parsed === null) return trimmed;
 
-    // Claude Code format: { tool_input: { command: "..." } }
+    // JK format: { tool_input: { command: "..." } }
     const cmd = parsed.tool_input?.command;
     if (typeof cmd === 'string') return cmd;
 

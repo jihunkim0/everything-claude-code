@@ -27,18 +27,18 @@ node scripts/setup-package-manager.js --list
 
 Ao determinar qual package manager usar, esta ordem é verificada:
 
-1. **Environment variable**: `CLAUDE_PACKAGE_MANAGER`
-2. **Project config**: `.claude/package-manager.json`
+1. **Environment variable**: `JK_PACKAGE_MANAGER`
+2. **Project config**: `.jk/package-manager.json`
 3. **package.json**: `packageManager` field
 4. **Lock file**: Presence of package-lock.json, yarn.lock, pnpm-lock.yaml, or bun.lockb
-5. **Global config**: `~/.claude/package-manager.json`
+5. **Global config**: `~/.jk/package-manager.json`
 6. **Fallback**: First available package manager (pnpm > bun > yarn > npm)
 
 ## Arquivos de Configuração
 
 ### Configuração Global
 ```json
-// ~/.claude/package-manager.json
+// ~/.jk/package-manager.json
 {
   "packageManager": "pnpm"
 }
@@ -46,7 +46,7 @@ Ao determinar qual package manager usar, esta ordem é verificada:
 
 ### Configuração do Projeto
 ```json
-// .claude/package-manager.json
+// .jk/package-manager.json
 {
   "packageManager": "bun"
 }
@@ -61,14 +61,14 @@ Ao determinar qual package manager usar, esta ordem é verificada:
 
 ## Variável de Ambiente
 
-Defina `CLAUDE_PACKAGE_MANAGER` para sobrescrever todos os outros métodos de detecção:
+Defina `JK_PACKAGE_MANAGER` para sobrescrever todos os outros métodos de detecção:
 
 ```bash
 # Windows (PowerShell)
-$env:CLAUDE_PACKAGE_MANAGER = "pnpm"
+$env:JK_PACKAGE_MANAGER = "pnpm"
 
 # macOS/Linux
-export CLAUDE_PACKAGE_MANAGER=pnpm
+export JK_PACKAGE_MANAGER=pnpm
 ```
 
 ## Rodar a Detecção

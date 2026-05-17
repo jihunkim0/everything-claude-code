@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Apply ECC hook fix to ~/.claude/settings.local.json.
+# Apply ECC hook fix to ~/.jk/settings.local.json.
 #
 # - Creates a timestamped backup next to the original.
 # - Rewrites the file as UTF-8 (no BOM), LF line endings.
@@ -9,8 +9,8 @@
 
 set -euo pipefail
 
-TARGET="${1:-$HOME/.claude/settings.local.json}"
-WRAPPER="${ECC_OBSERVE_WRAPPER:-$HOME/.claude/skills/continuous-learning/hooks/observe-wrapper.sh}"
+TARGET="${1:-$HOME/.jk/settings.local.json}"
+WRAPPER="${JK_OBSERVE_WRAPPER:-$HOME/.jk/skills/continuous-learning/hooks/observe-wrapper.sh}"
 
 if [ ! -f "$WRAPPER" ]; then
   echo "[hook-fix] wrapper not found: $WRAPPER" >&2

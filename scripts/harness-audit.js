@@ -171,13 +171,13 @@ function hasFileWithExtension(rootDir, relativeDir, extensions) {
 
 function detectTargetMode(rootDir) {
   const packageJson = safeParseJson(safeRead(rootDir, 'package.json'));
-  if (packageJson?.name === 'everything-claude-code') {
+  if (packageJson?.name === 'everything-jk') {
     return 'repo';
   }
 
   if (
     fileExists(rootDir, 'scripts/harness-audit.js') &&
-    fileExists(rootDir, '.claude-plugin/plugin.json') &&
+    fileExists(rootDir, '.jk-plugin/plugin.json') &&
     fileExists(rootDir, 'agents') &&
     fileExists(rootDir, 'skills')
   ) {
@@ -192,18 +192,18 @@ function findPluginInstall(rootDir) {
   const pluginDirs = [
     'ecc',
     'ecc@ecc',
-    'everything-claude-code',
-    'everything-claude-code@everything-claude-code',
+    'everything-jk',
+    'everything-jk@everything-jk',
   ];
   const candidateRoots = [
-    path.join(rootDir, '.claude', 'plugins'),
-    path.join(rootDir, '.claude', 'plugins', 'marketplaces'),
-    homeDir && path.join(homeDir, '.claude', 'plugins'),
-    homeDir && path.join(homeDir, '.claude', 'plugins', 'marketplaces'),
+    path.join(rootDir, '.jk', 'plugins'),
+    path.join(rootDir, '.jk', 'plugins', 'marketplaces'),
+    homeDir && path.join(homeDir, '.jk', 'plugins'),
+    homeDir && path.join(homeDir, '.jk', 'plugins', 'marketplaces'),
   ].filter(Boolean);
   const candidates = candidateRoots.flatMap((pluginsDir) =>
     pluginDirs.flatMap((pluginDir) => [
-      path.join(pluginsDir, pluginDir, '.claude-plugin', 'plugin.json'),
+      path.join(pluginsDir, pluginDir, '.jk-plugin', 'plugin.json'),
       path.join(pluginsDir, pluginDir, 'plugin.json'),
     ])
   );
@@ -484,7 +484,7 @@ function getRepoChecks(rootDir) {
 function getConsumerChecks(rootDir) {
   const packageJson = safeParseJson(safeRead(rootDir, 'package.json'));
   const gitignore = safeRead(rootDir, '.gitignore');
-  const projectHooks = safeRead(rootDir, '.claude/settings.json');
+  const projectHooks = safeRead(rootDir, '.jk/settings.json');
   const pluginInstall = findPluginInstall(rootDir);
 
   return [
@@ -493,8 +493,8 @@ function getConsumerChecks(rootDir) {
       category: 'Tool Coverage',
       points: 4,
       scopes: ['repo'],
-      path: '~/.claude/plugins/ecc/ (legacy everything-claude-code paths also supported)',
-      description: 'Everything Claude Code is installed for the active user or project',
+      path: '~/.jk/plugins/ecc/ (legacy everything-jk paths also supported)',
+      description: 'Everything JK is installed for the active user or project',
       pass: Boolean(pluginInstall),
       fix: 'Install the ECC plugin for this user or project before auditing project-specific harness quality.',
     },
@@ -503,14 +503,14 @@ function getConsumerChecks(rootDir) {
       category: 'Tool Coverage',
       points: 3,
       scopes: ['repo', 'hooks', 'skills', 'commands', 'agents'],
-      path: '.claude/',
-      description: 'Project-specific harness overrides exist under .claude/',
-      pass: countFiles(rootDir, '.claude/agents', '.md') > 0 ||
-        countFiles(rootDir, '.claude/skills', 'SKILL.md') > 0 ||
-        countFiles(rootDir, '.claude/commands', '.md') > 0 ||
-        fileExists(rootDir, '.claude/settings.json') ||
-        fileExists(rootDir, '.claude/hooks.json'),
-      fix: 'Add project-local .claude hooks, commands, skills, or settings that tailor ECC to this repo.',
+      path: '.jk/',
+      description: 'Project-specific harness overrides exist under .jk/',
+      pass: countFiles(rootDir, '.jk/agents', '.md') > 0 ||
+        countFiles(rootDir, '.jk/skills', 'SKILL.md') > 0 ||
+        countFiles(rootDir, '.jk/commands', '.md') > 0 ||
+        fileExists(rootDir, '.jk/settings.json') ||
+        fileExists(rootDir, '.jk/hooks.json'),
+      fix: 'Add project-local .jk hooks, commands, skills, or settings that tailor ECC to this repo.',
     },
     {
       id: 'consumer-instructions',
@@ -519,7 +519,7 @@ function getConsumerChecks(rootDir) {
       scopes: ['repo'],
       path: 'AGENTS.md',
       description: 'The project has explicit agent or instruction context',
-      pass: fileExists(rootDir, 'AGENTS.md') || fileExists(rootDir, 'CLAUDE.md') || fileExists(rootDir, '.claude/CLAUDE.md'),
+      pass: fileExists(rootDir, 'AGENTS.md') || fileExists(rootDir, 'CLAUDE.md') || fileExists(rootDir, '.jk/CLAUDE.md'),
       fix: 'Add AGENTS.md or CLAUDE.md so the harness has project-specific instructions.',
     },
     {
@@ -529,8 +529,8 @@ function getConsumerChecks(rootDir) {
       scopes: ['repo', 'hooks'],
       path: '.mcp.json',
       description: 'The project declares local MCP or Claude settings',
-      pass: fileExists(rootDir, '.mcp.json') || fileExists(rootDir, '.claude/settings.json') || fileExists(rootDir, '.claude/settings.local.json'),
-      fix: 'Add .mcp.json or .claude/settings.json so project-local tool configuration is explicit.',
+      pass: fileExists(rootDir, '.mcp.json') || fileExists(rootDir, '.jk/settings.json') || fileExists(rootDir, '.jk/settings.local.json'),
+      fix: 'Add .mcp.json or .jk/settings.json so project-local tool configuration is explicit.',
     },
     {
       id: 'consumer-test-suite',
@@ -557,10 +557,10 @@ function getConsumerChecks(rootDir) {
       category: 'Memory Persistence',
       points: 2,
       scopes: ['repo'],
-      path: '.claude/memory.md',
+      path: '.jk/memory.md',
       description: 'Project memory or durable notes are checked in',
-      pass: fileExists(rootDir, '.claude/memory.md') || countFiles(rootDir, 'docs/adr', '.md') > 0,
-      fix: 'Add durable project memory such as .claude/memory.md or ADRs under docs/adr/.',
+      pass: fileExists(rootDir, '.jk/memory.md') || countFiles(rootDir, 'docs/adr', '.md') > 0,
+      fix: 'Add durable project memory such as .jk/memory.md or ADRs under docs/adr/.',
     },
     {
       id: 'consumer-eval-coverage',
@@ -597,9 +597,9 @@ function getConsumerChecks(rootDir) {
       category: 'Security Guardrails',
       points: 2,
       scopes: ['repo', 'hooks'],
-      path: '.claude/settings.json',
+      path: '.jk/settings.json',
       description: 'Project-local hook settings reference tool/prompt guardrails',
-      pass: projectHooks.includes('PreToolUse') || projectHooks.includes('beforeSubmitPrompt') || fileExists(rootDir, '.claude/hooks.json'),
+      pass: projectHooks.includes('PreToolUse') || projectHooks.includes('beforeSubmitPrompt') || fileExists(rootDir, '.jk/hooks.json'),
       fix: 'Add project-local hook settings or hook definitions for prompt/tool guardrails.',
     },
   ];

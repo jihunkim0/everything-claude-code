@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Executes a hook script only when enabled by ECC hook profile flags.
+ * Executes a hook script only when enabled by JK hook profile flags.
  *
  * Usage:
  *   node run-with-flags.js <hookId> <scriptRelativePath> [profilesCsv]
@@ -79,8 +79,8 @@ function writeLegacySpawnOutput(raw, result) {
 }
 
 function getPluginRoot() {
-  if (process.env.CLAUDE_PLUGIN_ROOT && process.env.CLAUDE_PLUGIN_ROOT.trim()) {
-    return process.env.CLAUDE_PLUGIN_ROOT;
+  if (process.env.JK_PLUGIN_ROOT && process.env.JK_PLUGIN_ROOT.trim()) {
+    return process.env.JK_PLUGIN_ROOT;
   }
   return path.resolve(__dirname, '..', '..');
 }
@@ -152,8 +152,8 @@ async function main() {
     encoding: 'utf8',
     env: {
       ...process.env,
-      ECC_HOOK_INPUT_TRUNCATED: truncated ? '1' : '0',
-      ECC_HOOK_INPUT_MAX_BYTES: String(MAX_STDIN)
+      JK_HOOK_INPUT_TRUNCATED: truncated ? '1' : '0',
+      JK_HOOK_INPUT_MAX_BYTES: String(MAX_STDIN)
     },
     cwd: process.cwd(),
     timeout: 30000

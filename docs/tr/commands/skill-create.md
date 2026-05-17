@@ -21,7 +21,7 @@ Repository'nizin git geçmişini analiz ederek kodlama desenlerini çıkarın ve
 
 1. **Git Geçmişini Parse Eder** - Commit'leri, dosya değişikliklerini ve desenleri analiz eder
 2. **Desenleri Tespit Eder** - Tekrarlayan iş akışlarını ve kuralları tanımlar
-3. **SKILL.md Oluşturur** - Geçerli Claude Code skill dosyaları oluşturur
+3. **SKILL.md Oluşturur** - Geçerli JK skill dosyaları oluşturur
 4. **İsteğe Bağlı Instinct'ler Oluşturur** - continuous-learning-v2 sistemi için
 
 ## Analiz Adımları
@@ -171,4 +171,4 @@ Gelişmiş özellikler için (10k+ commit, ekip paylaşımı, otomatik PR'lar), 
 
 ---
 
-*[Everything Claude Code](https://github.com/affaan-m/everything-claude-code)'un bir parçası*
+*[Everything JK](https://github.com/affaan-m/everything-jk)'un bir parçası*

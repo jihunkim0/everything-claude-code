@@ -1,15 +1,15 @@
-# ECC v1.8.0 Release Notes
+# JK v1.8.0 Release Notes
 
 ## Positioning
 
-ECC v1.8.0 positions the project as an agent harness performance system, not just a config bundle.
+JK v1.8.0 positions the project as an agent harness performance system, not just a config bundle.
 
 ## Key Improvements
 
 - Stabilized hooks and lifecycle behavior.
 - Expanded eval and loop operations surface.
 - Upgraded NanoClaw for operational use.
-- Improved cross-harness parity (Claude Code, Cursor, OpenCode, Codex).
+- Improved cross-harness parity (JK, Cursor, OpenCode, Codex).
 
 ## Upgrade Focus
 

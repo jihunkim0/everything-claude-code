@@ -30,7 +30,7 @@ function createInstallPlanFromRequest(request, options = {}) {
       legacyLanguages: request.legacyLanguages,
       projectRoot: options.projectRoot,
       homeDir: options.homeDir,
-      claudeRulesDir: options.claudeRulesDir,
+      jkRulesDir: options.jkRulesDir,
       sourceRoot: options.sourceRoot,
     });
   }
@@ -41,7 +41,7 @@ function createInstallPlanFromRequest(request, options = {}) {
       languages: request.languages,
       projectRoot: options.projectRoot,
       homeDir: options.homeDir,
-      claudeRulesDir: options.claudeRulesDir,
+      jkRulesDir: options.jkRulesDir,
       sourceRoot: options.sourceRoot,
     });
   }

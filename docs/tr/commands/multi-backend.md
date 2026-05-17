@@ -32,7 +32,7 @@ Backend odaklı iş akışı (Research → Ideation → Plan → Execute → Opt
 ```
 # Yeni session çağrısı
 Bash({
-  command: "~/.claude/bin/codeagent-wrapper {{LITE_MODE_FLAG}}--backend codex - \"$PWD\" <<'EOF'
+  command: "~/.jk/bin/codeagent-wrapper {{LITE_MODE_FLAG}}--backend codex - \"$PWD\" <<'EOF'
 ROLE_FILE: <role prompt path>
 <TASK>
 Requirement: <enhanced requirement (veya enhance edilmediyse $ARGUMENTS)>
@@ -47,7 +47,7 @@ EOF",
 
 # Session devam ettirme çağrısı
 Bash({
-  command: "~/.claude/bin/codeagent-wrapper {{LITE_MODE_FLAG}}--backend codex resume <SESSION_ID> - \"$PWD\" <<'EOF'
+  command: "~/.jk/bin/codeagent-wrapper {{LITE_MODE_FLAG}}--backend codex resume <SESSION_ID> - \"$PWD\" <<'EOF'
 ROLE_FILE: <role prompt path>
 <TASK>
 Requirement: <enhanced requirement (veya enhance edilmediyse $ARGUMENTS)>
@@ -65,9 +65,9 @@ EOF",
 
 | Phase | Codex |
 |-------|-------|
-| Analysis | `~/.claude/.ccg/prompts/codex/analyzer.md` |
-| Planning | `~/.claude/.ccg/prompts/codex/architect.md` |
-| Review | `~/.claude/.ccg/prompts/codex/reviewer.md` |
+| Analysis | `~/.jk/.ccg/prompts/codex/analyzer.md` |
+| Planning | `~/.jk/.ccg/prompts/codex/architect.md` |
+| Review | `~/.jk/.ccg/prompts/codex/reviewer.md` |
 
 **Session Reuse**: Her çağrı `SESSION_ID: xxx` döndürür, sonraki fazlar için `resume xxx` kullan. Phase 2'de `CODEX_SESSION` kaydet, Phase 3 ve 5'te `resume` kullan.
 
@@ -99,7 +99,7 @@ EOF",
 `[Mode: Ideation]` - Codex liderliğinde analiz
 
 **Codex'i MUTLAKA çağır** (yukarıdaki çağrı spesifikasyonunu takip et):
-- ROLE_FILE: `~/.claude/.ccg/prompts/codex/analyzer.md`
+- ROLE_FILE: `~/.jk/.ccg/prompts/codex/analyzer.md`
 - Requirement: Enhanced requirement (veya enhance edilmediyse $ARGUMENTS)
 - Context: Phase 1'den proje context'i
 - OUTPUT: Teknik fizibilite analizi, önerilen çözümler (en az 2), risk değerlendirmesi
@@ -113,12 +113,12 @@ EOF",
 `[Mode: Plan]` - Codex liderliğinde planlama
 
 **Codex'i MUTLAKA çağır** (session'ı yeniden kullanmak için `resume <CODEX_SESSION>` kullan):
-- ROLE_FILE: `~/.claude/.ccg/prompts/codex/architect.md`
+- ROLE_FILE: `~/.jk/.ccg/prompts/codex/architect.md`
 - Requirement: Kullanıcının seçtiği çözüm
 - Context: Phase 2'den analiz sonuçları
 - OUTPUT: Dosya yapısı, fonksiyon/sınıf tasarımı, bağımlılık ilişkileri
 
-Claude planı sentezler, kullanıcı onayından sonra `.claude/plan/task-name.md`'ye kaydet.
+Claude planı sentezler, kullanıcı onayından sonra `.jk/plan/task-name.md`'ye kaydet.
 
 ### Phase 4: Implementation
 
@@ -133,7 +133,7 @@ Claude planı sentezler, kullanıcı onayından sonra `.claude/plan/task-name.md
 `[Mode: Optimize]` - Codex liderliğinde review
 
 **Codex'i MUTLAKA çağır** (yukarıdaki çağrı spesifikasyonunu takip et):
-- ROLE_FILE: `~/.claude/.ccg/prompts/codex/reviewer.md`
+- ROLE_FILE: `~/.jk/.ccg/prompts/codex/reviewer.md`
 - Requirement: Aşağıdaki backend kod değişikliklerini incele
 - Context: git diff veya kod içeriği
 - OUTPUT: Güvenlik, performans, hata işleme, API uyumu sorunlar listesi

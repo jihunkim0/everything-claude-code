@@ -13,13 +13,13 @@ command: true
 使用插件根目录路径运行本能 CLI：
 
 ```bash
-python3 "${CLAUDE_PLUGIN_ROOT}/skills/continuous-learning-v2/scripts/instinct-cli.py" prune
+python3 "${JK_PLUGIN_ROOT}/skills/continuous-learning-v2/scripts/instinct-cli.py" prune
 ```
 
-或者如果 `CLAUDE_PLUGIN_ROOT` 未设置（手动安装）：
+或者如果 `JK_PLUGIN_ROOT` 未设置（手动安装）：
 
 ```bash
-python3 ~/.claude/skills/continuous-learning-v2/scripts/instinct-cli.py prune
+python3 ~/.jk/skills/continuous-learning-v2/scripts/instinct-cli.py prune
 ```
 
 ## 用法

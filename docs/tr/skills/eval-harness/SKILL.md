@@ -1,18 +1,18 @@
 ---
 name: eval-harness
-description: Eval-driven development (EDD) ilkelerini uygulayan Claude Code oturumları için formal değerlendirme çerçevesi
-origin: ECC
+description: Eval-driven development (EDD) ilkelerini uygulayan JK oturumları için formal değerlendirme çerçevesi
+origin: JK
 tools: Read, Write, Edit, Bash, Grep, Glob
 ---
 
 # Eval Harness Skill
 
-Claude Code oturumları için eval-driven development (EDD) ilkelerini uygulayan formal değerlendirme çerçevesi.
+JK oturumları için eval-driven development (EDD) ilkelerini uygulayan formal değerlendirme çerçevesi.
 
 ## Ne Zaman Aktifleştirmeli
 
 - AI destekli iş akışları için eval-driven development (EDD) kurarken
-- Claude Code görev tamamlama için geçti/kaldı kriterleri tanımlarken
+- JK görev tamamlama için geçti/kaldı kriterleri tanımlarken
 - pass@k metrikleriyle agent güvenilirliğini ölçerken
 - Prompt veya agent değişiklikleri için regresyon test paketleri oluştururken
 - Model versiyonları arasında agent performansını benchmark ederken
@@ -168,7 +168,7 @@ Durum: İNCELEMEYE HAZIR
 ```
 /eval define feature-name
 ```
-`.claude/evals/feature-name.md` konumunda eval tanım dosyası oluşturur
+`.jk/evals/feature-name.md` konumunda eval tanım dosyası oluşturur
 
 ### İmplementasyon Sırasında
 ```
@@ -186,7 +186,7 @@ Tam eval raporu oluşturur
 
 Eval'ları projede sakla:
 ```
-.claude/
+.jk/
   evals/
     feature-xyz.md      # Eval tanımı
     feature-xyz.log     # Eval çalıştırma geçmişi
@@ -265,6 +265,6 @@ Davranış kalitesi sadece birim testlerle yakalanamadığında product eval'lar
 
 ### Minimal Eval Artifact Düzeni
 
-- `.claude/evals/<feature>.md` tanımı
-- `.claude/evals/<feature>.log` çalıştırma geçmişi
+- `.jk/evals/<feature>.md` tanımı
+- `.jk/evals/<feature>.log` çalıştırma geçmişi
 - `docs/releases/<version>/eval-summary.md` yayın snapshot'ı

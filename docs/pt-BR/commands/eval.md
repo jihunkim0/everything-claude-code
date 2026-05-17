@@ -12,7 +12,7 @@ Gerencie o fluxo de desenvolvimento orientado por evals.
 
 Crie uma nova definição de eval:
 
-1. Crie `.claude/evals/feature-name.md` com o template:
+1. Crie `.jk/evals/feature-name.md` com o template:
 
 ```markdown
 ## EVAL: feature-name
@@ -39,11 +39,11 @@ Created: $(date)
 
 Rode evals para uma feature:
 
-1. Leia a definição de eval em `.claude/evals/feature-name.md`
+1. Leia a definição de eval em `.jk/evals/feature-name.md`
 2. Para cada eval de capability:
    - Tente verificar o critério
    - Registre PASS/FAIL
-   - Salve tentativa em `.claude/evals/feature-name.log`
+   - Salve tentativa em `.jk/evals/feature-name.log`
 3. Para cada eval de regressão:
    - Rode os testes relevantes
    - Compare com baseline

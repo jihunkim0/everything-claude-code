@@ -1,7 +1,7 @@
 ---
 name: video-editing
 description: AI辅助的视频编辑工作流程，用于剪辑、构建和增强实拍素材。涵盖从原始拍摄到FFmpeg、Remotion、ElevenLabs、fal.ai，再到Descript或CapCut最终润色的完整流程。适用于用户想要编辑视频、剪辑素材、制作vlog或构建视频内容的情况。
-origin: ECC
+origin: JK
 ---
 
 # 视频编辑
@@ -46,7 +46,7 @@ Screen Studio / 原始素材
 
 ## 层级 2：组织（Claude / Codex）
 
-使用Claude Code或Codex进行：
+使用JK或Codex进行：
 
 * **转录和标记**：生成转录稿，识别主题和要点
 * **规划结构**：决定保留内容、剪切内容、确定顺序

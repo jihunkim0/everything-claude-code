@@ -1,19 +1,19 @@
 ---
 name: security-scan
-description: 使用AgentShield扫描您的Claude代码配置（.claude/目录），以发现安全漏洞、配置错误和注入风险。检查CLAUDE.md、settings.json、MCP服务器、钩子和代理定义。
-origin: ECC
+description: 使用AgentShield扫描您的Claude代码配置（.jk/目录），以发现安全漏洞、配置错误和注入风险。检查CLAUDE.md、settings.json、MCP服务器、钩子和代理定义。
+origin: JK
 ---
 
 # 安全扫描技能
 
-使用 [AgentShield](https://github.com/affaan-m/agentshield) 审计您的 Claude Code 配置中的安全问题。
+使用 [AgentShield](https://github.com/affaan-m/agentshield) 审计您的 JK 配置中的安全问题。
 
 ## 何时激活
 
-* 设置新的 Claude Code 项目时
-* 修改 `.claude/settings.json`、`CLAUDE.md` 或 MCP 配置后
+* 设置新的 JK 项目时
+* 修改 `.jk/settings.json`、`CLAUDE.md` 或 MCP 配置后
 * 提交配置更改前
-* 加入具有现有 Claude Code 配置的新代码库时
+* 加入具有现有 JK 配置的新代码库时
 * 定期进行安全卫生检查时
 
 ## 扫描内容
@@ -32,46 +32,46 @@ origin: ECC
 
 ```bash
 # Check if installed
-npx ecc-agentshield --version
+npx jk-agentshield --version
 
 # Install globally (recommended)
-npm install -g ecc-agentshield
+npm install -g jk-agentshield
 
 # Or run directly via npx (no install needed)
-npx ecc-agentshield scan .
+npx jk-agentshield scan .
 ```
 
 ## 使用方法
 
 ### 基础扫描
 
-针对当前项目的 `.claude/` 目录运行：
+针对当前项目的 `.jk/` 目录运行：
 
 ```bash
 # Scan current project
-npx ecc-agentshield scan
+npx jk-agentshield scan
 
 # Scan a specific path
-npx ecc-agentshield scan --path /path/to/.claude
+npx jk-agentshield scan --path /path/to/.jk
 
 # Scan with minimum severity filter
-npx ecc-agentshield scan --min-severity medium
+npx jk-agentshield scan --min-severity medium
 ```
 
 ### 输出格式
 
 ```bash
 # Terminal output (default) — colored report with grade
-npx ecc-agentshield scan
+npx jk-agentshield scan
 
 # JSON — for CI/CD integration
-npx ecc-agentshield scan --format json
+npx jk-agentshield scan --format json
 
 # Markdown — for documentation
-npx ecc-agentshield scan --format markdown
+npx jk-agentshield scan --format markdown
 
 # HTML — self-contained dark-theme report
-npx ecc-agentshield scan --format html > security-report.html
+npx jk-agentshield scan --format html > security-report.html
 ```
 
 ### 自动修复
@@ -79,7 +79,7 @@ npx ecc-agentshield scan --format html > security-report.html
 自动应用安全的修复（仅修复标记为可自动修复的问题）：
 
 ```bash
-npx ecc-agentshield scan --fix
+npx jk-agentshield scan --fix
 ```
 
 这将：
@@ -95,7 +95,7 @@ npx ecc-agentshield scan --fix
 ```bash
 # Requires ANTHROPIC_API_KEY
 export ANTHROPIC_API_KEY=your-key
-npx ecc-agentshield scan --opus --stream
+npx jk-agentshield scan --opus --stream
 ```
 
 这将运行：
@@ -106,10 +106,10 @@ npx ecc-agentshield scan --opus --stream
 
 ### 初始化安全配置
 
-从头开始搭建一个新的安全 `.claude/` 配置：
+从头开始搭建一个新的安全 `.jk/` 配置：
 
 ```bash
-npx ecc-agentshield init
+npx jk-agentshield init
 ```
 
 创建：
@@ -169,4 +169,4 @@ npx ecc-agentshield init
 ## 链接
 
 * **GitHub**: [github.com/affaan-m/agentshield](https://github.com/affaan-m/agentshield)
-* **npm**: [npmjs.com/package/ecc-agentshield](https://www.npmjs.com/package/ecc-agentshield)
+* **npm**: [npmjs.com/package/jk-agentshield](https://www.npmjs.com/package/jk-agentshield)

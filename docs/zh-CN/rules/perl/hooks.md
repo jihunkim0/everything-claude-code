@@ -13,7 +13,7 @@ paths:
 
 ## PostToolUse 钩子
 
-在 `~/.claude/settings.json` 中配置：
+在 `~/.jk/settings.json` 中配置：
 
 * **perltidy**：编辑后自动格式化 `.pl` 和 `.pm` 文件
 * **perlcritic**：编辑 `.pm` 文件后运行代码检查

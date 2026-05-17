@@ -13,13 +13,13 @@ command: true
 使用插件根路径运行本能 CLI：
 
 ```bash
-python3 "${CLAUDE_PLUGIN_ROOT}/skills/continuous-learning-v2/scripts/instinct-cli.py" promote [instinct-id] [--force] [--dry-run]
+python3 "${JK_PLUGIN_ROOT}/skills/continuous-learning-v2/scripts/instinct-cli.py" promote [instinct-id] [--force] [--dry-run]
 ```
 
-或者如果未设置 `CLAUDE_PLUGIN_ROOT`（手动安装）：
+或者如果未设置 `JK_PLUGIN_ROOT`（手动安装）：
 
 ```bash
-python3 ~/.claude/skills/continuous-learning-v2/scripts/instinct-cli.py promote [instinct-id] [--force] [--dry-run]
+python3 ~/.jk/skills/continuous-learning-v2/scripts/instinct-cli.py promote [instinct-id] [--force] [--dry-run]
 ```
 
 ## 用法
@@ -38,4 +38,4 @@ python3 ~/.claude/skills/continuous-learning-v2/scripts/instinct-cli.py promote 
 3. 否则，查找跨项目候选本能，这些本能：
    * 出现在至少 2 个项目中
    * 满足置信度阈值
-4. 将提升后的本能写入 `~/.claude/homunculus/instincts/personal/`，并设置 `scope: global`
+4. 将提升后的本能写入 `~/.jk/homunculus/instincts/personal/`，并设置 `scope: global`

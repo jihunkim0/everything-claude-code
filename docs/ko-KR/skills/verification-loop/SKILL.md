@@ -1,12 +1,12 @@
 ---
 name: verification-loop
-description: "Claude Code 세션을 위한 포괄적인 검증 시스템."
-origin: ECC
+description: "JK 세션을 위한 포괄적인 검증 시스템."
+origin: JK
 ---
 
 # 검증 루프 스킬
 
-Claude Code 세션을 위한 포괄적인 검증 시스템.
+JK 세션을 위한 포괄적인 검증 시스템.
 
 ## 사용 시점
 

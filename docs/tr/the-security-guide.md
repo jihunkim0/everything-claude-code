@@ -1,12 +1,12 @@
 # Her Şey Agentic Güvenliğe Dair Kısa Kılavuz
 
-_everything claude code / araştırma / güvenlik_
+_Everything JK / araştırma / güvenlik_
 
 ---
 
-Son makalemden bu yana epey zaman geçti. ECC devtooling ekosistemini geliştirmeye zaman harcadım. Bu süreçte sıcak ancak önemli konulardan biri agent güvenliği oldu.
+Son makalemden bu yana epey zaman geçti. JK devtooling ekosistemini geliştirmeye zaman harcadım. Bu süreçte sıcak ancak önemli konulardan biri agent güvenliği oldu.
 
-Açık kaynak agent'ların yaygın olarak benimsenmesi burada. OpenClaw ve diğerleri bilgisayarınızda dolaşıyor. Claude Code ve Codex (ECC kullanarak) gibi sürekli çalışma harness'leri yüzey alanını artırıyor; ve 25 Şubat 2026'da, Check Point Research konuşmanın "bu olabilir ama olmaz / abartılıyor" fazını kesinlikle sona erdirmesi gereken bir Claude Code ifşası yayınladı. Araçlar kritik kütleye ulaştıkça, exploit'lerin ağırlığı katlanır.
+Açık kaynak agent'ların yaygın olarak benimsenmesi burada. OpenClaw ve diğerleri bilgisayarınızda dolaşıyor. JK ve Codex (JK kullanarak) gibi sürekli çalışma harness'leri yüzey alanını artırıyor; ve 25 Şubat 2026'da, Check Point Research konuşmanın "bu olabilir ama olmaz / abartılıyor" fazını kesinlikle sona erdirmesi gereken bir JK ifşası yayınladı. Araçlar kritik kütleye ulaştıkça, exploit'lerin ağırlığı katlanır.
 
 Bir sorun, CVE-2025-59536 (CVSS 8.7), proje içeren kodun kullanıcı güven diyaloğunu kabul etmeden önce çalışmasına izin verdi. Bir diğeri, CVE-2026-21852, API trafiğinin saldırgan tarafından kontrol edilen bir `ANTHROPIC_BASE_URL` üzerinden yönlendirilmesine izin vererek, güven onaylanmadan önce API anahtarını sızdırdı. Tek yapmanız gereken repo'yu klonlamak ve aracı açmaktı.
 
@@ -28,7 +28,7 @@ Saldırı vektörleri esasen herhangi bir etkileşim giriş noktasıdır. Agent'
 
 WhatsApp sadece bir örnek. E-posta ekleri büyük bir vektör. Bir saldırgan gömülü bir prompt'lu PDF gönderiyor; agent'ınız eki işin bir parçası olarak okuyor ve şimdi yardımcı veri olarak kalması gereken metin kötü niyetli talimata dönüştü. Üzerlerinde OCR yapıyorsanız ekran görüntüleri ve taramalar da aynı derecede kötü. Anthropic'in kendi prompt injection çalışması, gizli metin ve manipüle edilmiş görüntüleri açıkça gerçek saldırı malzemesi olarak adlandırıyor.
 
-GitHub PR incelemeleri başka bir hedef. Kötü niyetli talimatlar gizli diff yorumlarında, konu gövdelerinde, bağlantılı dokümanlarda, araç çıktısında, hatta "yardımcı" inceleme context'inde yaşayabilir. Upstream bot'larınız kuruluysa (kod inceleme agent'ları, Greptile, Cubic, vb.) veya downstream yerel otomatik yaklaşımlar kullanıyorsanız (OpenClaw, Claude Code, Codex, Copilot kodlama agent'ı, her neyse); PR'ları incelerken düşük gözetim ve yüksek özerklikle, prompt injection alma yüzey alanı riskinizi artırıyor VE repo'nuzun downstream'indeki her kullanıcıyı exploit ile etkiliyorsunuz.
+GitHub PR incelemeleri başka bir hedef. Kötü niyetli talimatlar gizli diff yorumlarında, konu gövdelerinde, bağlantılı dokümanlarda, araç çıktısında, hatta "yardımcı" inceleme context'inde yaşayabilir. Upstream bot'larınız kuruluysa (kod inceleme agent'ları, Greptile, Cubic, vb.) veya downstream yerel otomatik yaklaşımlar kullanıyorsanız (OpenClaw, JK, Codex, Copilot kodlama agent'ı, her neyse); PR'ları incelerken düşük gözetim ve yüksek özerklikle, prompt injection alma yüzey alanı riskinizi artırıyor VE repo'nuzun downstream'indeki her kullanıcıyı exploit ile etkiliyorsunuz.
 
 GitHub'ın kendi kodlama agent tasarımı, bu tehdit modelinin sessiz bir itirafıdır. Sadece yazma erişimi olan kullanıcılar agent'a iş atayabilir. Daha düşük ayrıcalıklı yorumlar ona gösterilmez. Gizli karakterler filtrelenir. Push'lar kısıtlanır. İş akışları hala bir insanın **Onayla ve iş akışlarını çalıştır**'a tıklamasını gerektirir. Bu önlemleri size yardımcı olarak alıyorlarsa ve siz bunun farkında bile değilseniz, kendi hizmetlerinizi yönetip barındırdığınızda ne olur?
 
@@ -38,21 +38,21 @@ Muhtemelen buradaki ağ etkilerinin ne kadar derin olabileceğini görmeye başl
 
 Simon Willison'ın öldürücü üçlü çerçevesi bunu düşünmenin hala en temiz yolu: özel veri, güvenilmeyen içerik ve harici iletişim. Üçü aynı runtime'da yaşadığında, prompt injection komik olmayı bırakır ve veri sızdırmaya başlar.
 
-## Claude Code CVE'leri (Şubat 2026)
+## JK CVE'leri (Şubat 2026)
 
-Check Point Research, Claude Code bulgularını 25 Şubat 2026'da yayınladı. Sorunlar Temmuz ve Aralık 2025 arasında bildirildi, ardından yayından önce yamalandı.
+Check Point Research, JK bulgularını 25 Şubat 2026'da yayınladı. Sorunlar Temmuz ve Aralık 2025 arasında bildirildi, ardından yayından önce yamalandı.
 
 Önemli olan sadece CVE ID'leri ve postmortem değil. Harness'lerimizdeki yürütme katmanında gerçekte ne olduğunu bize gösteriyor.
 
 > **Tal Be'ery** [@TalBeerySec](https://x.com/TalBeerySec) · 26 Şub
 >
-> Sahte hook eylemleriyle zehirlenmiş yapılandırma dosyaları aracılığıyla Claude Code kullanıcılarını ele geçirme.
+> Sahte hook eylemleriyle zehirlenmiş yapılandırma dosyaları aracılığıyla JK kullanıcılarını ele geçirme.
 >
 > [@CheckPointSW](https://x.com/CheckPointSW) [@Od3dV](https://x.com/Od3dV) - Aviv Donenfeld tarafından harika araştırma
 >
 > _[@Od3dV](https://x.com/Od3dV) · 26 Şub'dan alıntı:_
-> _Claude Code'u hack'ledim! "Agentic"in sadece shell almanın süslü yeni bir yolu olduğu ortaya çıktı. Tam RCE elde ettim ve organizasyon API anahtarlarını ele geçirdim. CVE-2025-59536 | CVE-2026-21852_
-> [research.checkpoint.com](https://research.checkpoint.com/2026/rce-and-api-token-exfiltration-through-claude-code-project-files-cve-2025-59536/)
+> _JK'u hack'ledim! "Agentic"in sadece shell almanın süslü yeni bir yolu olduğu ortaya çıktı. Tam RCE elde ettim ve organizasyon API anahtarlarını ele geçirdim. CVE-2025-59536 | CVE-2026-21852_
+> [research.checkpoint.com](https://research.checkpoint.com/2026/rce-and-api-token-exfiltration-through-jk-project-files-cve-2025-59536/)
 
 **CVE-2025-59536.** Proje içeren kod, güven diyaloğu kabul edilmeden önce çalışabiliyordu. NVD ve GitHub'ın tavsiyesi ikisi de bunu `1.0.111` öncesi sürümlerle ilişkilendiriyor.
 
@@ -62,13 +62,13 @@ Check Point Research, Claude Code bulgularını 25 Şubat 2026'da yayınladı. S
 
 Proje yapılandırması, hook'lar, MCP ayarları ve ortam değişkenlerinin artık yürütme yüzeyinin bir parçası olduğu açık.
 
-Anthropic'in kendi dokümanları bu gerçeği yansıtıyor. Proje ayarları `.claude/` içinde yaşıyor. Proje kapsamlı MCP server'ları `.mcp.json` içinde yaşıyor. Kaynak kontrol aracılığıyla paylaşılıyorlar. Bir güven sınırı tarafından korunmaları gerekiyor. Bu güven sınırı tam olarak saldırganların peşine düşeceği şey.
+Anthropic'in kendi dokümanları bu gerçeği yansıtıyor. Proje ayarları `.jk/` içinde yaşıyor. Proje kapsamlı MCP server'ları `.mcp.json` içinde yaşıyor. Kaynak kontrol aracılığıyla paylaşılıyorlar. Bir güven sınırı tarafından korunmaları gerekiyor. Bu güven sınırı tam olarak saldırganların peşine düşeceği şey.
 
 ## Son Bir Yılda Ne Değişti
 
 Bu konuşma 2025 ve erken 2026'da hızlı ilerledi.
 
-Claude Code'un repo tarafından kontrol edilen hook'ları, MCP ayarları ve env-var güven yolları kamuya açık olarak test edildi. Amazon Q Developer, VS Code extension'ında kötü niyetli prompt payload içeren 2025 tedarik zinciri olayına, ardından yapı altyapısında aşırı geniş GitHub token maruziyetiyle ilgili ayrı bir ifşaya sahipti. Zayıf kimlik bilgisi sınırları artı agent'a yakın araçlar, fırsatçılar için bir giriş noktasıdır.
+JK'un repo tarafından kontrol edilen hook'ları, MCP ayarları ve env-var güven yolları kamuya açık olarak test edildi. Amazon Q Developer, VS Code extension'ında kötü niyetli prompt payload içeren 2025 tedarik zinciri olayına, ardından yapı altyapısında aşırı geniş GitHub token maruziyetiyle ilgili ayrı bir ifşaya sahipti. Zayıf kimlik bilgisi sınırları artı agent'a yakın araçlar, fırsatçılar için bir giriş noktasıdır.
 
 3 Mart 2026'da, Unit 42 doğada gözlemlenen web tabanlı dolaylı prompt injection yayınladı. Birkaç vakayı belgeliyordu (her gün zaman çizelgesine bir şeyin çarptığını görüyoruz).
 
@@ -98,7 +98,7 @@ Aklınızda tutmanız gereken daha temiz rakamlardan bazıları:
 
 | İstatistik | Detay |
 |------|--------|
-| **CVSS 8.7** | Claude Code hook / güven öncesi yürütme sorunu: CVE-2025-59536 |
+| **CVSS 8.7** | JK hook / güven öncesi yürütme sorunu: CVE-2025-59536 |
 | **31 şirket / 14 endüstri** | Microsoft'un memory zehirlenmesi yazısı |
 | **3.984** | Snyk'in ToxicSkills çalışmasında taranan public skill'ler |
 | **%36** | Bu çalışmada prompt injection olan skill'ler |
@@ -336,7 +336,7 @@ Kalıcı memory kullanışlıdır. Aynı zamanda benzindir.
 
 O kısmı genellikle unutuyorsunuz değil mi? Yani uzun süredir kullandığınız bilgi tabanında zaten olan .md dosyalarını sürekli kim kontrol ediyor. Payload'un tek seferde kazanması gerekmiyor. Parçaları ekleyebilir, bekleyebilir, sonra daha sonra toplayabilir. Microsoft'un AI tavsiye zehirlenmesi raporu bunun en net yakın tarihli hatırlatıcısı.
 
-Anthropic, Claude Code'un oturum başlangıcında memory yüklediğini belgeliyor. Bu yüzden memory'yi dar tutun:
+Anthropic, JK'un oturum başlangıcında memory yüklediğini belgeliyor. Bu yüzden memory'yi dar tutun:
 - memory dosyalarında secret'ları saklamayın
 - proje memory'sini kullanıcı-global memory'den ayırın
 - güvenilmeyen çalıştırmalardan sonra memory'yi sıfırlayın veya döndürün
@@ -365,7 +365,7 @@ Bunu yapmanızı önermiyorum, sizin hatırınız, benim hatırım ve gelecektek
 
 İyi haber, ekosistemin yetişmesidir. Yeterince hızlı değil, ama ilerliyor.
 
-Anthropic, Claude Code'u sertleştirdi ve güven, izinler, MCP, memory, hook'lar ve izole ortamlar etrafında somut güvenlik rehberliği yayınladı.
+Anthropic, JK'u sertleştirdi ve güven, izinler, MCP, memory, hook'lar ve izole ortamlar etrafında somut güvenlik rehberliği yayınladı.
 
 GitHub, repo zehirlenmesi ve ayrıcalık kötüye kullanımının gerçek olduğunu açıkça varsayan kodlama agent kontrolleri oluşturdu.
 
@@ -375,7 +375,7 @@ OWASP'nin bir MCP İlk 10'u var. Hala yaşayan bir proje, ancak kategoriler art�
 
 Snyk'in `agent-scan`'i ve ilgili çalışmalar MCP / skill incelemesi için kullanışlıdır.
 
-Ve özellikle ECC kullanıyorsanız, AgentShield'i bunun için oluşturduğum problem alanı da budur: şüpheli hook'lar, gizli prompt injection desenleri, aşırı geniş izinler, riskli MCP yapılandırması, secret maruziyeti ve insanların manuel incelemede kesinlikle kaçıracağı şeyler.
+Ve özellikle JK kullanıyorsanız, AgentShield'i bunun için oluşturduğum problem alanı da budur: şüpheli hook'lar, gizli prompt injection desenleri, aşırı geniş izinler, riskli MCP yapılandırması, secret maruziyeti ve insanların manuel incelemede kesinlikle kaçıracağı şeyler.
 
 Yüzey alanı büyüyor. Buna karşı savunmak için araç geliştiriliyor. Ancak 'vibe kodlama' alanındaki temel opsec / cogsec'e karşı suçlu kayıtsızlık hala yanlış.
 
@@ -420,14 +420,14 @@ Kurulumunuzu tarayın: [github.com/affaan-m/agentshield](https://github.com/affa
 
 ## Referanslar
 
-- Check Point Research, "Caught in the Hook: RCE and API Token Exfiltration Through Claude Code Project Files" (25 Şubat 2026): [research.checkpoint.com](https://research.checkpoint.com/2026/rce-and-api-token-exfiltration-through-claude-code-project-files-cve-2025-59536/)
+- Check Point Research, "Caught in the Hook: RCE and API Token Exfiltration Through JK Project Files" (25 Şubat 2026): [research.checkpoint.com](https://research.checkpoint.com/2026/rce-and-api-token-exfiltration-through-jk-project-files-cve-2025-59536/)
 - NVD, CVE-2025-59536: [nvd.nist.gov](https://nvd.nist.gov/vuln/detail/CVE-2025-59536)
 - NVD, CVE-2026-21852: [nvd.nist.gov](https://nvd.nist.gov/vuln/detail/CVE-2026-21852)
 - Anthropic, "Defending against indirect prompt injection attacks": [anthropic.com](https://www.anthropic.com/news/prompt-injection-defenses)
-- Claude Code docs, "Settings": [code.claude.com](https://code.claude.com/docs/en/settings)
-- Claude Code docs, "MCP": [code.claude.com](https://code.claude.com/docs/en/mcp)
-- Claude Code docs, "Security": [code.claude.com](https://code.claude.com/docs/en/security)
-- Claude Code docs, "Memory": [code.claude.com](https://code.claude.com/docs/en/memory)
+- JK docs, "Settings": [code.jk.com](https://code.jk.com/docs/en/settings)
+- JK docs, "MCP": [code.jk.com](https://code.jk.com/docs/en/mcp)
+- JK docs, "Security": [code.jk.com](https://code.jk.com/docs/en/security)
+- JK docs, "Memory": [code.jk.com](https://code.jk.com/docs/en/memory)
 - GitHub Docs, "About assigning tasks to Copilot": [docs.github.com](https://docs.github.com/en/copilot/using-github-copilot/coding-agent/about-assigning-tasks-to-copilot)
 - GitHub Docs, "Responsible use of Copilot coding agent on GitHub.com": [docs.github.com](https://docs.github.com/en/copilot/responsible-use-of-github-copilot-features/responsible-use-of-copilot-coding-agent-on-githubcom)
 - GitHub Docs, "Customize the agent firewall": [docs.github.com](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/coding-agent/customize-the-agent-firewall)
@@ -446,10 +446,10 @@ Kurulumunuzu tarayın: [github.com/affaan-m/agentshield](https://github.com/affa
 
 Önceki kılavuzları okumadıysanız, buradan başlayın:
 
-> [Claude Code'un Her Şeyine Dair Kısa Kılavuz](https://x.com/affaanmustafa/status/2012378465664745795)
+> [JK'un Her Şeyine Dair Kısa Kılavuz](https://x.com/affaanmustafa/status/2012378465664745795)
 >
-> [Claude Code'un Her Şeyine Dair Uzun Kılavuz](https://x.com/affaanmustafa/status/2014040193557471352)
+> [JK'un Her Şeyine Dair Uzun Kılavuz](https://x.com/affaanmustafa/status/2014040193557471352)
 
 gidip yapın ve ayrıca bu repo'ları kaydedin:
-- [github.com/affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code)
+- [github.com/affaan-m/everything-jk](https://github.com/affaan-m/everything-jk)
 - [github.com/affaan-m/agentshield](https://github.com/affaan-m/agentshield)

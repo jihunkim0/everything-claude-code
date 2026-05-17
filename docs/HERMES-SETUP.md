@@ -1,12 +1,12 @@
-# Hermes x ECC Setup
+# Hermes x JK Setup
 
-Hermes is the operator shell. ECC is the reusable system behind it.
+Hermes is the operator shell. JK is the reusable system behind it.
 
 This guide is the public, sanitized version of the Hermes stack used to run content, outreach, research, sales ops, finance checks, and engineering workflows from one terminal-native surface.
 
 ## What Ships Publicly
 
-- ECC skills, agents, commands, hooks, and MCP configs from this repo
+- JK skills, agents, commands, hooks, and MCP configs from this repo
 - Hermes-generated workflow skills that are stable enough to reuse
 - a documented operator topology for chat, crons, workspace memory, and distribution flows
 - launch collateral for sharing the stack publicly
@@ -15,14 +15,14 @@ This guide does not include private secrets, live tokens, personal data, or a ra
 
 ## Architecture
 
-Use Hermes as the front door and ECC as the reusable workflow substrate.
+Use Hermes as the front door and JK as the reusable workflow substrate.
 
 ```text
 Telegram / CLI / TUI
         ↓
       Hermes
         ↓
- ECC skills + hooks + MCPs + generated workflow packs
+ JK skills + hooks + MCPs + generated workflow packs
         ↓
  Google Drive / GitHub / browser automation / research APIs / media tools / finance tools
 ```
@@ -35,8 +35,8 @@ Use this as the minimal surface to reproduce the setup without leaking private s
   - model routing
   - MCP server registration
   - plugin loading
-- `~/.hermes/skills/ecc-imports/`
-  - ECC skills copied in for Hermes-native use
+- `~/.hermes/skills/jk-imports/`
+  - JK skills copied in for Hermes-native use
 - `skills/hermes-generated/`
   - operator patterns distilled from repeated Hermes sessions
 - `~/.hermes/plugins/`
@@ -51,7 +51,7 @@ Use this as the minimal surface to reproduce the setup without leaking private s
 ### Core
 
 - Hermes for chat, cron, orchestration, and workspace state
-- ECC for skills, rules, prompts, and cross-harness conventions
+- JK for skills, rules, prompts, and cross-harness conventions
 - GitHub + Context7 + Exa + Firecrawl + Playwright as the baseline MCP layer
 
 ### Content
@@ -82,16 +82,16 @@ These stay local and should be configured per operator:
 
 ## Suggested Bring-Up Order
 
-0. Run `ecc migrate audit --source ~/.hermes` first to inventory the legacy workspace and see which parts already map onto ECC2.
+0. Run `ecc migrate audit --source ~/.hermes` first to inventory the legacy workspace and see which parts already map onto JK2.
 0.5. Generate and review artifacts with `ecc migrate plan` / `ecc migrate scaffold`, scaffold reusable legacy skills with `ecc migrate import-skills --output-dir migration-artifacts/skills`, scaffold legacy tool translation templates with `ecc migrate import-tools --output-dir migration-artifacts/tools`, scaffold legacy bridge plugins with `ecc migrate import-plugins --output-dir migration-artifacts/plugins`, preview recurring jobs with `ecc migrate import-schedules --dry-run`, preview gateway dispatch with `ecc migrate import-remote --dry-run`, preview safe env/service context with `ecc migrate import-env --dry-run`, then import sanitized workspace memory with `ecc migrate import-memory`.
-1. Install ECC and verify the baseline harness setup.
-2. Install Hermes and point it at ECC-imported skills.
+1. Install JK and verify the baseline harness setup.
+2. Install Hermes and point it at JK-imported skills.
 3. Register the MCP servers you actually use every day.
 4. Authenticate Google Drive first, then GitHub, then distribution channels.
 5. Start with a small cron surface: readiness check, content accountability, inbox triage, revenue monitor.
 6. Only then add heavier personal workflows like health, relationship graphing, or outbound sequencing.
 
-## Why Hermes x ECC
+## Why Hermes x JK
 
 This stack is useful when you want:
 
@@ -102,7 +102,7 @@ This stack is useful when you want:
 
 ## Public Release Candidate Scope
 
-ECC v2.0.0-rc.1 documents the Hermes surface and ships launch collateral now.
+JK v2.0.0-rc.1 documents the Hermes surface and ships launch collateral now.
 
 The remaining private pieces can be layered later:
 

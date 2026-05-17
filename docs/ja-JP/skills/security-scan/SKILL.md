@@ -1,18 +1,18 @@
 ---
 name: security-scan
-description: AgentShield を使用して、Claude Code の設定（.claude/ ディレクトリ）のセキュリティ脆弱性、設定ミス、インジェクションリスクをスキャンします。CLAUDE.md、settings.json、MCP サーバー、フック、エージェント定義をチェックします。
+description: AgentShield を使用して、JK の設定（.jk/ ディレクトリ）のセキュリティ脆弱性、設定ミス、インジェクションリスクをスキャンします。CLAUDE.md、settings.json、MCP サーバー、フック、エージェント定義をチェックします。
 ---
 
 # Security Scan Skill
 
-[AgentShield](https://github.com/affaan-m/agentshield) を使用して、Claude Code の設定のセキュリティ問題を監査します。
+[AgentShield](https://github.com/affaan-m/agentshield) を使用して、JK の設定のセキュリティ問題を監査します。
 
 ## 起動タイミング
 
-- 新しい Claude Code プロジェクトのセットアップ時
-- `.claude/settings.json`、`CLAUDE.md`、または MCP 設定の変更後
+- 新しい JK プロジェクトのセットアップ時
+- `.jk/settings.json`、`CLAUDE.md`、または MCP 設定の変更後
 - 設定変更をコミットする前
-- 既存の Claude Code 設定を持つ新しいリポジトリにオンボーディングする際
+- 既存の JK 設定を持つ新しいリポジトリにオンボーディングする際
 - 定期的なセキュリティ衛生チェック
 
 ## スキャン対象
@@ -31,46 +31,46 @@ AgentShield がインストールされている必要があります。確認�
 
 ```bash
 # インストール済みか確認
-npx ecc-agentshield --version
+npx jk-agentshield --version
 
 # グローバルにインストール（推奨）
-npm install -g ecc-agentshield
+npm install -g jk-agentshield
 
 # または npx 経由で直接実行（インストール不要）
-npx ecc-agentshield scan .
+npx jk-agentshield scan .
 ```
 
 ## 使用方法
 
 ### 基本スキャン
 
-現在のプロジェクトの `.claude/` ディレクトリに対して実行します：
+現在のプロジェクトの `.jk/` ディレクトリに対して実行します：
 
 ```bash
 # 現在のプロジェクトをスキャン
-npx ecc-agentshield scan
+npx jk-agentshield scan
 
 # 特定のパスをスキャン
-npx ecc-agentshield scan --path /path/to/.claude
+npx jk-agentshield scan --path /path/to/.jk
 
 # 最小深刻度フィルタでスキャン
-npx ecc-agentshield scan --min-severity medium
+npx jk-agentshield scan --min-severity medium
 ```
 
 ### 出力フォーマット
 
 ```bash
 # ターミナル出力（デフォルト） — グレード付きのカラーレポート
-npx ecc-agentshield scan
+npx jk-agentshield scan
 
 # JSON — CI/CD 統合用
-npx ecc-agentshield scan --format json
+npx jk-agentshield scan --format json
 
 # Markdown — ドキュメント用
-npx ecc-agentshield scan --format markdown
+npx jk-agentshield scan --format markdown
 
 # HTML — 自己完結型のダークテーマレポート
-npx ecc-agentshield scan --format html > security-report.html
+npx jk-agentshield scan --format html > security-report.html
 ```
 
 ### 自動修正
@@ -78,7 +78,7 @@ npx ecc-agentshield scan --format html > security-report.html
 安全な修正を自動的に適用します（自動修正可能とマークされた修正のみ）：
 
 ```bash
-npx ecc-agentshield scan --fix
+npx jk-agentshield scan --fix
 ```
 
 これにより以下が実行されます：
@@ -93,7 +93,7 @@ npx ecc-agentshield scan --fix
 ```bash
 # ANTHROPIC_API_KEY が必要
 export ANTHROPIC_API_KEY=your-key
-npx ecc-agentshield scan --opus --stream
+npx jk-agentshield scan --opus --stream
 ```
 
 これにより以下が実行されます：
@@ -103,10 +103,10 @@ npx ecc-agentshield scan --opus --stream
 
 ### 安全な設定の初期化
 
-新しい安全な `.claude/` 設定をゼロから構築します：
+新しい安全な `.jk/` 設定をゼロから構築します：
 
 ```bash
-npx ecc-agentshield init
+npx jk-agentshield init
 ```
 
 作成されるもの：
@@ -161,4 +161,4 @@ CI パイプラインに追加します：
 ## リンク
 
 - **GitHub**: [github.com/affaan-m/agentshield](https://github.com/affaan-m/agentshield)
-- **npm**: [npmjs.com/package/ecc-agentshield](https://www.npmjs.com/package/ecc-agentshield)
+- **npm**: [npmjs.com/package/jk-agentshield](https://www.npmjs.com/package/jk-agentshield)

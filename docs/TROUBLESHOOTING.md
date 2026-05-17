@@ -1,14 +1,14 @@
 # Troubleshooting
 
-Community-reported workarounds for current Claude Code bugs that can affect ECC users.
+Community-reported workarounds for current JK bugs that can affect JK users.
 
-These are upstream Claude Code behaviors, not ECC bugs. The entries below summarize the production-tested workarounds collected in [issue #644](https://github.com/affaan-m/everything-claude-code/issues/644) on Claude Code `v2.1.79` (macOS, heavy hook usage, MCP connectors enabled). Treat them as pragmatic stopgaps until upstream fixes land.
+These are upstream JK behaviors, not JK bugs. The entries below summarize the production-tested workarounds collected in [issue #644](https://github.com/affaan-m/everything-jk/issues/644) on JK `v2.1.79` (macOS, heavy hook usage, MCP connectors enabled). Treat them as pragmatic stopgaps until upstream fixes land.
 
-## Community Workarounds For Open Claude Code Bugs
+## Community Workarounds For Open JK Bugs
 
 ### False "Hook Error" labels on otherwise successful hooks
 
-**Symptoms:** Hook runs successfully, but Claude Code still shows `Hook Error` in the transcript.
+**Symptoms:** Hook runs successfully, but JK still shows `Hook Error` in the transcript.
 
 **What helps:**
 
@@ -26,15 +26,15 @@ echo "[BLOCKED] Reason here" >&2
 exit 2
 ```
 
-### Earlier-than-expected compaction with `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE`
+### Earlier-than-expected compaction with `JK_AUTOCOMPACT_PCT_OVERRIDE`
 
-**Symptoms:** Lowering `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` causes compaction to happen sooner, not later.
+**Symptoms:** Lowering `JK_AUTOCOMPACT_PCT_OVERRIDE` causes compaction to happen sooner, not later.
 
 **What helps:**
 
-- On some current Claude Code builds, lower values may reduce the compaction threshold instead of extending it.
-- If you want more working room, remove `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` and prefer manual `/compact` at logical task boundaries.
-- Use ECC's `strategic-compact` guidance instead of forcing a lower auto-compact threshold.
+- On some current JK builds, lower values may reduce the compaction threshold instead of extending it.
+- If you want more working room, remove `JK_AUTOCOMPACT_PCT_OVERRIDE` and prefer manual `/compact` at logical task boundaries.
+- Use JK's `strategic-compact` guidance instead of forcing a lower auto-compact threshold.
 
 ### MCP connectors look connected but fail after compaction
 
@@ -43,7 +43,7 @@ exit 2
 **What helps:**
 
 - Toggle the affected connector off and back on after compaction.
-- If your Claude Code build supports it, add a `PostCompact` reminder hook that warns you to re-check connector auth after compaction.
+- If your JK build supports it, add a `PostCompact` reminder hook that warns you to re-check connector auth after compaction.
 - Treat this as an auth-state recovery step, not a permanent fix.
 
 ### Hook edits do not hot-reload
@@ -52,24 +52,24 @@ exit 2
 
 **What helps:**
 
-- Restart the Claude Code session after changing hooks.
-- Advanced users sometimes script a local `/reload` command around `kill -HUP $PPID`, but ECC does not ship that because it is shell-dependent and not universally reliable.
+- Restart the JK session after changing hooks.
+- Advanced users sometimes script a local `/reload` command around `kill -HUP $PPID`, but JK does not ship that because it is shell-dependent and not universally reliable.
 
 ### Repeated `529 Overloaded` responses
 
-**Symptoms:** Claude Code starts failing under high hook/tool/context pressure.
+**Symptoms:** JK starts failing under high hook/tool/context pressure.
 
 **What helps:**
 
 - Reduce tool-definition pressure with `ENABLE_TOOL_SEARCH=auto:5` if your setup supports it.
 - Lower `MAX_THINKING_TOKENS` for routine work.
-- Route subagent work to a cheaper model such as `CLAUDE_CODE_SUBAGENT_MODEL=haiku` if your setup exposes that knob.
+- Route subagent work to a cheaper model such as `JK_CODE_SUBAGENT_MODEL=haiku` if your setup exposes that knob.
 - Disable unused MCP servers per project.
 - Compact manually at natural breakpoints instead of waiting for auto-compaction.
 
-## Related ECC Docs
+## Related JK Docs
 
 - [hook-bug-workarounds.md](./hook-bug-workarounds.md) for the shorter hook/compaction/MCP recovery checklist.
-- [hooks/README.md](../hooks/README.md) for ECC's documented hook lifecycle and exit-code behavior.
+- [hooks/README.md](../hooks/README.md) for JK's documented hook lifecycle and exit-code behavior.
 - [token-optimization.md](./token-optimization.md) for cost and context management settings.
-- [issue #644](https://github.com/affaan-m/everything-claude-code/issues/644) for the original report and tested environment.
+- [issue #644](https://github.com/affaan-m/everything-jk/issues/644) for the original report and tested environment.

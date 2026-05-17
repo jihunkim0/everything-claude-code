@@ -1,21 +1,21 @@
-# Claude Code'un Her Şeyine Dair Uzun Kılavuz
+# JK'un Her Şeyine Dair Uzun Kılavuz
 
-![Header: The Longform Guide to Everything Claude Code](../assets/images/longform/01-header.png)
+![Header: The Longform Guide to Everything JK](../assets/images/longform/01-header.png)
 
 ---
 
-> **Ön Koşul**: Bu kılavuz [Claude Code'un Her Şeyine Dair Kısa Kılavuz](./the-shortform-guide.md) üzerine kuruludur. Skill'leri, hook'ları, subagent'ları, MCP'leri ve plugin'leri henüz kurmadıysanız önce onu okuyun.
+> **Ön Koşul**: Bu kılavuz [JK'un Her Şeyine Dair Kısa Kılavuz](./the-shortform-guide.md) üzerine kuruludur. Skill'leri, hook'ları, subagent'ları, MCP'leri ve plugin'leri henüz kurmadıysanız önce onu okuyun.
 
 ![Reference to Shorthand Guide](../assets/images/longform/02-shortform-reference.png)
 *Kısa Kılavuz - önce onu okuyun*
 
-Kısa kılavuzda, temel kurulumu ele aldım: etkili bir Claude Code iş akışının omurgasını oluşturan skill'ler ve command'lar, hook'lar, subagent'lar, MCP'ler, plugin'ler ve yapılandırma desenleri. Bu kurulum kılavuzu ve temel altyapıydı.
+Kısa kılavuzda, temel kurulumu ele aldım: etkili bir JK iş akışının omurgasını oluşturan skill'ler ve command'lar, hook'lar, subagent'lar, MCP'ler, plugin'ler ve yapılandırma desenleri. Bu kurulum kılavuzu ve temel altyapıydı.
 
 Bu uzun kılavuz, verimli oturumları israf olanlardan ayıran tekniklere giriyor. Kısa kılavuzu okumadıysanız, geri dönün ve önce yapılandırmalarınızı kurun. Bundan sonra gelen, skill'lerin, agent'ların, hook'ların ve MCP'lerin zaten yapılandırılmış ve çalışır durumda olduğunu varsayar.
 
 Buradaki temalar: token ekonomisi, memory kalıcılığı, doğrulama desenleri, paralelleştirme stratejileri ve yeniden kullanılabilir iş akışları oluşturmanın bileşik etkileri. Bunlar, ilk saat içinde context çürümesiyle rahatsız edilme ile saatlerce üretken oturumları sürdürme arasındaki farkı yaratan, 10+ aylık günlük kullanımda geliştirdiğim desenlerdir.
 
-Kısa ve uzun kılavuzlarda ele alınan her şey GitHub'da mevcuttur: `github.com/affaan-m/everything-claude-code`
+Kısa ve uzun kılavuzlarda ele alınan her şey GitHub'da mevcuttur: `github.com/affaan-m/everything-jk`
 
 ---
 
@@ -37,10 +37,10 @@ Lazy loading ile, context window sorunu çoğunlukla çözülmüştür. Ancak to
 
 ### Context ve Memory Yönetimi
 
-Oturumlar arasında memory paylaşımı için, ilerlemeyi özetleyen ve kontrol eden, ardından `.claude` klasörünüzde bir `.tmp` dosyasına kaydeden ve oturumunuz sonuna kadar ona ekleyen bir skill veya command en iyi bahistir. Ertesi gün bunu context olarak kullanabilir ve kaldığı yerden devam edebilir, her oturum için yeni bir dosya oluşturun böylece eski context'i yeni işe kirletmezsiniz.
+Oturumlar arasında memory paylaşımı için, ilerlemeyi özetleyen ve kontrol eden, ardından `.jk` klasörünüzde bir `.tmp` dosyasına kaydeden ve oturumunuz sonuna kadar ona ekleyen bir skill veya command en iyi bahistir. Ertesi gün bunu context olarak kullanabilir ve kaldığı yerden devam edebilir, her oturum için yeni bir dosya oluşturun böylece eski context'i yeni işe kirletmezsiniz.
 
 ![Session Storage File Tree](../assets/images/longform/03-session-storage.png)
-*Oturum depolama örneği -> <https://github.com/affaan-m/everything-claude-code/tree/main/examples/sessions>*
+*Oturum depolama örneği -> <https://github.com/affaan-m/everything-jk/tree/main/examples/sessions>*
 
 Claude mevcut durumu özetleyen bir dosya oluşturur. İnceleyin, gerekirse düzenlemeler isteyin, ardından yeniden başlayın. Yeni konuşma için, sadece dosya yolunu sağlayın. Özellikle context limitlerini aşarken ve karmaşık işi sürdürmeniz gerektiğinde kullanışlıdır. Bu dosyalar şunları içermelidir:
 - Hangi yaklaşımların işe yaradığı (kanıtla doğrulanabilir)
@@ -49,11 +49,11 @@ Claude mevcut durumu özetleyen bir dosya oluşturur. İnceleyin, gerekirse düz
 
 **Context'i Stratejik Olarak Temizleme:**
 
-Planınız hazır ve context temizlendiğinde (artık Claude Code'da plan modunda varsayılan seçenek), plandan çalışabilirsiniz. Bu, yürütmeyle artık ilgili olmayan çok fazla keşif context'i biriktirdiğinizde kullanışlıdır. Stratejik sıkıştırma için, otomatik sıkıştırmayı devre dışı bırakın. Mantıksal aralıklarla manuel olarak sıkıştırın veya bunu sizin için yapan bir skill oluşturun.
+Planınız hazır ve context temizlendiğinde (artık JK'da plan modunda varsayılan seçenek), plandan çalışabilirsiniz. Bu, yürütmeyle artık ilgili olmayan çok fazla keşif context'i biriktirdiğinizde kullanışlıdır. Stratejik sıkıştırma için, otomatik sıkıştırmayı devre dışı bırakın. Mantıksal aralıklarla manuel olarak sıkıştırın veya bunu sizin için yapan bir skill oluşturun.
 
 **Gelişmiş: Dinamik System Prompt Enjeksiyonu**
 
-Aldığım bir desen: her oturumu yükleyen CLAUDE.md'ye (kullanıcı kapsamı) veya `.claude/rules/`'a (proje kapsamı) her şeyi sadece koymak yerine, context'i dinamik olarak enjekte etmek için CLI flag'lerini kullanın.
+Aldığım bir desen: her oturumu yükleyen CLAUDE.md'ye (kullanıcı kapsamı) veya `.jk/rules/`'a (proje kapsamı) her şeyi sadece koymak yerine, context'i dinamik olarak enjekte etmek için CLI flag'lerini kullanın.
 
 ```bash
 claude --system-prompt "$(cat memory.md)"
@@ -65,13 +65,13 @@ Bu, ne zaman hangi context'in yüklendiği konusunda daha hassas olmanızı sağ
 
 ```bash
 # Günlük geliştirme
-alias claude-dev='claude --system-prompt "$(cat ~/.claude/contexts/dev.md)"'
+alias claude-dev='claude --system-prompt "$(cat ~/.jk/contexts/dev.md)"'
 
 # PR inceleme modu
-alias claude-review='claude --system-prompt "$(cat ~/.claude/contexts/review.md)"'
+alias claude-review='claude --system-prompt "$(cat ~/.jk/contexts/review.md)"'
 
 # Araştırma/keşif modu
-alias claude-research='claude --system-prompt "$(cat ~/.claude/contexts/research.md)"'
+alias claude-research='claude --system-prompt "$(cat ~/.jk/contexts/research.md)"'
 ```
 
 **Gelişmiş: Memory Persistence Hook'ları**
@@ -82,7 +82,7 @@ alias claude-research='claude --system-prompt "$(cat ~/.claude/contexts/research
 - **Stop Hook (Oturum Sonu)**: Oturum sonunda, öğrenmeleri bir dosyaya kalıcı hale getirin
 - **SessionStart Hook**: Yeni oturumda, önceki context'i otomatik yükleyin
 
-Bu hook'ları oluşturdum ve repo'da `github.com/affaan-m/everything-claude-code/tree/main/hooks/memory-persistence` adresindeler
+Bu hook'ları oluşturdum ve repo'da `github.com/affaan-m/everything-jk/tree/main/hooks/memory-persistence` adresindeler
 
 ---
 
@@ -92,9 +92,9 @@ Bir prompt'u birden çok kez tekrarlamanız gerekti ve Claude aynı probleme tak
 
 **Problem:** Boşa giden token'lar, boşa giden context, boşa giden zaman.
 
-**Çözüm:** Claude Code önemsiz olmayan bir şey keşfettiğinde - bir hata ayıklama tekniği, bir geçici çözüm, projeye özgü bir desen - bu bilgiyi yeni bir skill olarak kaydeder. Benzer bir problem bir dahaki sefer ortaya çıktığında, skill otomatik olarak yüklenir.
+**Çözüm:** JK önemsiz olmayan bir şey keşfettiğinde - bir hata ayıklama tekniği, bir geçici çözüm, projeye özgü bir desen - bu bilgiyi yeni bir skill olarak kaydeder. Benzer bir problem bir dahaki sefer ortaya çıktığında, skill otomatik olarak yüklenir.
 
-Bunu yapan bir sürekli öğrenme skill'i oluşturdum: `github.com/affaan-m/everything-claude-code/tree/main/skills/continuous-learning`
+Bunu yapan bir sürekli öğrenme skill'i oluşturdum: `github.com/affaan-m/everything-jk/tree/main/skills/continuous-learning`
 
 **Neden Stop Hook (UserPromptSubmit Değil):**
 
@@ -129,14 +129,14 @@ Kodlama görevlerinin %90'ı için Sonnet'i varsayılan yapın. İlk deneme baş
 **Fiyatlandırma Referansı:**
 
 ![Claude Model Pricing](../assets/images/longform/05-pricing-table.png)
-*Kaynak: <https://platform.claude.com/docs/en/about-claude/pricing>*
+*Kaynak: <https://platform.jk.com/docs/en/about-claude/pricing>*
 
 **Araca Özgü Optimizasyonlar:**
 
 grep'i mgrep ile değiştirin - geleneksel grep veya ripgrep'e kıyasla ortalama ~%50 token azaltması:
 
 ![mgrep Benchmark](../assets/images/longform/06-mgrep-benchmark.png)
-*50 görevlik benchmark'ımızda, mgrep + Claude Code, grep tabanlı iş akışlarına kıyasla benzer veya daha iyi değerlendirilen kalitede ~2 kat daha az token kullandı. Kaynak: @mixedbread-ai tarafından mgrep*
+*50 görevlik benchmark'ımızda, mgrep + JK, grep tabanlı iş akışlarına kıyasla benzer veya daha iyi değerlendirilen kalitede ~2 kat daha az token kullandı. Kaynak: @mixedbread-ai tarafından mgrep*
 
 **Modüler Kod Tabanı Faydaları:**
 
@@ -207,7 +207,7 @@ Instance'larınızı ölçeklendirmeye başlıyorsanız VE birbirleriyle örtü�
 
 **Cascade Yöntemi:**
 
-Birden fazla Claude Code instance'ı çalıştırırken, "cascade" deseniyle organize edin:
+Birden fazla JK instance'ı çalıştırırken, "cascade" deseniyle organize edin:
 
 - Yeni görevleri sağdaki yeni sekmelerde açın
 - Soldan sağa süpürün, en eskiden en yeniye
@@ -292,11 +292,11 @@ Faz 5: DOĞRULAMA (gerekirse build-error-resolver kullan) → bitti veya geri d�
 
 `/statusline` kullanarak ayarlayabilirsiniz - ardından Claude birinin olmadığını söyleyecek ancak sizin için kurabilir ve içinde ne istediğinizi soracak.
 
-Ayrıca bakın: ccstatusline (özel Claude Code status line'ları için topluluk projesi)
+Ayrıca bakın: ccstatusline (özel JK status line'ları için topluluk projesi)
 
 ### Ses Transkripsiyon
 
-Claude Code ile sesinizle konuşun. Birçok insan için yazmaktan daha hızlı.
+JK ile sesinizle konuşun. Birçok insan için yazmaktan daha hızlı.
 
 - Mac'te superwhisper, MacWhisper
 - Transkripsiyon hataları olsa bile, Claude amacı anlar
@@ -343,7 +343,7 @@ alias q='cd ~/Desktop/projects'
 ## Referanslar
 
 - [Anthropic: AI agent'ları için eval'ların gizemini çözme](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
-- [YK: 32 Claude Code İpucu](https://agenticcoding.substack.com/p/32-claude-code-tips-from-basics-to)
+- [YK: 32 JK İpucu](https://agenticcoding.substack.com/p/32-jk-tips-from-basics-to)
 - [RLanceMartin: Oturum Yansıma Deseni](https://rlancemartin.github.io/2025/12/01/claude_diary/)
 - @PerceptualPeak: Sub-Agent Context Müzakeresi
 - @menhguin: Agent Soyutlamaları Seviye Listesi
@@ -351,4 +351,4 @@ alias q='cd ~/Desktop/projects'
 
 ---
 
-*Her iki kılavuzda ele alınan her şey GitHub'da [everything-claude-code](https://github.com/affaan-m/everything-claude-code) adresinde mevcuttur*
+*Her iki kılavuzda ele alınan her şey GitHub'da [everything-jk](https://github.com/affaan-m/everything-jk) adresinde mevcuttur*

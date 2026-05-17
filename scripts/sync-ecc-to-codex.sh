@@ -174,16 +174,16 @@ if [[ -f "$AGENTS_FILE" ]]; then
   run_or_echo cp "$AGENTS_FILE" "$BACKUP_DIR/AGENTS.md"
 fi
 
-ECC_BEGIN_MARKER="<!-- BEGIN ECC -->"
-ECC_END_MARKER="<!-- END ECC -->"
+JK_BEGIN_MARKER="<!-- BEGIN ECC -->"
+JK_END_MARKER="<!-- END ECC -->"
 
 compose_ecc_block() {
-  printf '%s\n' "$ECC_BEGIN_MARKER"
+  printf '%s\n' "$JK_BEGIN_MARKER"
   cat "$AGENTS_ROOT_SRC"
   printf '\n\n---\n\n'
   printf '# Codex Supplement (From ECC .codex/AGENTS.md)\n\n'
   cat "$AGENTS_CODEX_SUPP_SRC"
-  printf '\n%s\n' "$ECC_END_MARKER"
+  printf '\n%s\n' "$JK_END_MARKER"
 }
 
 log "Merging ECC AGENTS into $AGENTS_FILE (preserving user content)"
@@ -198,7 +198,7 @@ else
     local ecc_tmp
     ecc_tmp="$(mktemp)"
     compose_ecc_block > "$ecc_tmp"
-    awk -v begin="$ECC_BEGIN_MARKER" -v end="$ECC_END_MARKER" -v ecc="$ecc_tmp" '
+    awk -v begin="$JK_BEGIN_MARKER" -v end="$JK_END_MARKER" -v ecc="$ecc_tmp" '
       { gsub(/\r$/, "") }
       $0 == begin { skip = 1; while ((getline line < ecc) > 0) print line; close(ecc); next }
       $0 == end   { skip = 0; next }
@@ -212,7 +212,7 @@ else
   if [[ ! -f "$AGENTS_FILE" ]]; then
     # No existing file — create fresh with markers
     compose_ecc_block > "$AGENTS_FILE"
-  elif awk -v b="$ECC_BEGIN_MARKER" -v e="$ECC_END_MARKER" '
+  elif awk -v b="$JK_BEGIN_MARKER" -v e="$JK_END_MARKER" '
         { gsub(/\r$/, "") }
         $0 == b { bc++; if (!fb) fb = NR }
         $0 == e { ec++; if (!fe) fe = NR }
@@ -220,7 +220,7 @@ else
       ' "$AGENTS_FILE"; then
     # Exactly one BEGIN/END pair in correct order — replace only the ECC section
     replace_ecc_section
-  elif awk -v b="$ECC_BEGIN_MARKER" -v e="$ECC_END_MARKER" '
+  elif awk -v b="$JK_BEGIN_MARKER" -v e="$JK_END_MARKER" '
         { gsub(/\r$/, "") }
         $0 == b { bc++ } $0 == e { ec++ }
         END { exit !((bc + ec) > 0) }
@@ -230,7 +230,7 @@ else
     # fresh marked block. This preserves user content outside markers.
     log "WARNING: ECC markers found but not a clean pair — stripping markers and re-appending"
     _fix_tmp="$(mktemp)"
-    awk -v b="$ECC_BEGIN_MARKER" -v e="$ECC_END_MARKER" '
+    awk -v b="$JK_BEGIN_MARKER" -v e="$JK_END_MARKER" '
       { gsub(/\r$/, "") }
       $0 == b { skip = 1; next }
       $0 == e { skip = 0; next }
@@ -504,13 +504,13 @@ if [[ "$MODE" == "dry-run" ]]; then
   HOME="$HOME" \
   CODEX_HOME="$CODEX_HOME" \
   AGENTS_HOME="${AGENTS_HOME:-$HOME/.agents}" \
-  ECC_GLOBAL_HOOKS_DIR="${ECC_GLOBAL_HOOKS_DIR:-$CODEX_HOME/git-hooks}" \
+  JK_GLOBAL_HOOKS_DIR="${JK_GLOBAL_HOOKS_DIR:-$CODEX_HOME/git-hooks}" \
     "$HOOKS_INSTALLER" --dry-run
 else
   HOME="$HOME" \
   CODEX_HOME="$CODEX_HOME" \
   AGENTS_HOME="${AGENTS_HOME:-$HOME/.agents}" \
-  ECC_GLOBAL_HOOKS_DIR="${ECC_GLOBAL_HOOKS_DIR:-$CODEX_HOME/git-hooks}" \
+  JK_GLOBAL_HOOKS_DIR="${JK_GLOBAL_HOOKS_DIR:-$CODEX_HOME/git-hooks}" \
     "$HOOKS_INSTALLER"
 fi
 
@@ -521,7 +521,7 @@ else
   HOME="$HOME" \
   CODEX_HOME="$CODEX_HOME" \
   AGENTS_HOME="${AGENTS_HOME:-$HOME/.agents}" \
-  ECC_GLOBAL_HOOKS_DIR="${ECC_GLOBAL_HOOKS_DIR:-$CODEX_HOME/git-hooks}" \
+  JK_GLOBAL_HOOKS_DIR="${JK_GLOBAL_HOOKS_DIR:-$CODEX_HOME/git-hooks}" \
     "$SANITY_CHECKER"
 fi
 

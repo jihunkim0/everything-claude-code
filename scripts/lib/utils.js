@@ -1,5 +1,5 @@
 /**
- * Cross-platform utility functions for Claude Code hooks and scripts
+ * Cross-platform utility functions for JK hooks and scripts
  * Works on Windows, macOS, and Linux
  */
 
@@ -36,7 +36,7 @@ function getHomeDir() {
  * Get the Claude config directory
  */
 function getClaudeDir() {
-  return path.join(getHomeDir(), '.claude');
+  return path.join(getHomeDir(), '.jk');
 }
 
 /**
@@ -137,7 +137,7 @@ function getProjectName() {
  * Sanitize a string for use as a session filename segment.
  * Replaces invalid characters with hyphens, collapses runs, strips
  * leading/trailing hyphens, and removes leading dots so hidden-dir names
- * like ".claude" map cleanly to "claude".
+ * like ".jk" map cleanly to "claude".
  *
  * Pure non-ASCII inputs get a stable 8-char hash so distinct names do not
  * collapse to the same fallback session id. Mixed-script inputs retain their
@@ -169,11 +169,11 @@ function sanitizeSessionId(raw) {
 }
 
 /**
- * Get short session ID from CLAUDE_SESSION_ID environment variable
+ * Get short session ID from JK_SESSION_ID environment variable
  * Returns last 8 characters, falls back to a sanitized project name then 'default'.
  */
 function getSessionIdShort(fallback = 'default') {
-  const sessionId = process.env.CLAUDE_SESSION_ID;
+  const sessionId = process.env.JK_SESSION_ID;
   if (sessionId && sessionId.length > 0) {
     const sanitized = sanitizeSessionId(sessionId.slice(-8));
     if (sanitized) return sanitized;
@@ -322,7 +322,7 @@ async function readStdinJson(options = {}) {
 }
 
 /**
- * Log to stderr (visible to user in Claude Code)
+ * Log to stderr (visible to user in JK)
  */
 function log(message) {
   console.error(message);

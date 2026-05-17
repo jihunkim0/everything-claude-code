@@ -1,7 +1,7 @@
 ---
 name: deep-research
 description: 使用firecrawl和exa MCPs进行多源深度研究。搜索网络、综合发现并交付带有来源引用的报告。适用于用户希望对任何主题进行有证据和引用的彻底研究时。
-origin: ECC
+origin: JK
 ---
 
 # 深度研究
@@ -23,7 +23,7 @@ origin: ECC
 * **firecrawl** — `firecrawl_search`, `firecrawl_scrape`, `firecrawl_crawl`
 * **exa** — `web_search_exa`, `web_search_advanced_exa`, `crawling_exa`
 
-两者结合可提供最佳覆盖范围。在 `~/.claude.json` 或 `~/.codex/config.toml` 中配置。
+两者结合可提供最佳覆盖范围。在 `~/.jk.json` 或 `~/.codex/config.toml` 中配置。
 
 ## 工作流程
 
@@ -132,7 +132,7 @@ crawling_exa(url: "<url>", tokensNum: 5000)
 
 ## 使用子代理进行并行研究
 
-对于广泛的主题，使用 Claude Code 的 Task 工具进行并行处理：
+对于广泛的主题，使用 JK 的 Task 工具进行并行处理：
 
 ```
 并行启动3个研究代理：

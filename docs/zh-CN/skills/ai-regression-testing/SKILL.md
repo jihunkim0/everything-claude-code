@@ -1,7 +1,7 @@
 ---
 name: ai-regression-testing
 description: AI辅助开发的回归测试策略。沙盒模式API测试，无需依赖数据库，自动化的缺陷检查工作流程，以及捕捉AI盲点的模式，其中同一模型编写和审查代码。
-origin: ECC
+origin: JK
 ---
 
 # AI 回归测试
@@ -10,7 +10,7 @@ origin: ECC
 
 ## 何时激活
 
-* AI 代理（Claude Code、Cursor、Codex）已修改 API 路由或后端逻辑
+* AI 代理（JK、Cursor、Codex）已修改 API 路由或后端逻辑
 * 发现并修复了一个 bug——需要防止重新引入
 * 项目具有沙盒/模拟模式，可用于无需数据库的测试
 * 在代码更改后运行 `/bug-check` 或类似的审查命令
@@ -197,7 +197,7 @@ describe("GET /api/user/messages (conversation list)", () => {
 ### 自定义命令定义
 
 ```markdown
-<!-- .claude/commands/bug-check.md -->
+<!-- .jk/commands/bug-check.md -->
 # Bug 检查
 
 ## 步骤 1：自动化测试（强制，不可跳过）

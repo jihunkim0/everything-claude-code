@@ -1,11 +1,11 @@
-# Everything Claude Code
+# Everything JK
 
-[![Stars](https://img.shields.io/github/stars/affaan-m/everything-claude-code?style=flat)](https://github.com/affaan-m/everything-claude-code/stargazers)
-[![Forks](https://img.shields.io/github/forks/affaan-m/everything-claude-code?style=flat)](https://github.com/affaan-m/everything-claude-code/network/members)
-[![Contributors](https://img.shields.io/github/contributors/affaan-m/everything-claude-code?style=flat)](https://github.com/affaan-m/everything-claude-code/graphs/contributors)
-[![npm ecc-universal](https://img.shields.io/npm/dw/ecc-universal?label=ecc-universal%20haftalık%20indirme&logo=npm)](https://www.npmjs.com/package/ecc-universal)
-[![npm ecc-agentshield](https://img.shields.io/npm/dw/ecc-agentshield?label=ecc-agentshield%20haftalık%20indirme&logo=npm)](https://www.npmjs.com/package/ecc-agentshield)
-[![GitHub App Install](https://img.shields.io/badge/GitHub%20App-150%20kurulum-2ea44f?logo=github)](https://github.com/marketplace/ecc-tools)
+[![Stars](https://img.shields.io/github/stars/affaan-m/everything-jk?style=flat)](https://github.com/affaan-m/everything-jk/stargazers)
+[![Forks](https://img.shields.io/github/forks/affaan-m/everything-jk?style=flat)](https://github.com/affaan-m/everything-jk/network/members)
+[![Contributors](https://img.shields.io/github/contributors/affaan-m/everything-jk?style=flat)](https://github.com/affaan-m/everything-jk/graphs/contributors)
+[![npm jk-universal](https://img.shields.io/npm/dw/jk-universal?label=jk-universal%20haftalık%20indirme&logo=npm)](https://www.npmjs.com/package/jk-universal)
+[![npm jk-agentshield](https://img.shields.io/npm/dw/jk-agentshield?label=jk-agentshield%20haftalık%20indirme&logo=npm)](https://www.npmjs.com/package/jk-agentshield)
+[![GitHub App Install](https://img.shields.io/badge/GitHub%20App-150%20kurulum-2ea44f?logo=github)](https://github.com/marketplace/jk-tools)
 [![License](https://img.shields.io/badge/lisans-MIT-blue.svg)](../../LICENSE)
 ![Shell](https://img.shields.io/badge/-Shell-4EAA25?logo=gnu-bash&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/-TypeScript-3178C6?logo=typescript&logoColor=white)
@@ -33,7 +33,7 @@
 
 Sadece konfigürasyon dosyaları değil. Tam bir sistem: skill'ler, instinct'ler, memory optimizasyonu, sürekli öğrenme, güvenlik taraması ve araştırma odaklı geliştirme. 10+ ay boyunca gerçek ürünler inşa ederken yoğun günlük kullanımla evrimleşmiş production-ready agent'lar, hook'lar, command'lar, rule'lar ve MCP konfigürasyonları.
 
-**Claude Code**, **Codex**, **Cursor**, **OpenCode**, **Gemini** ve diğer AI agent harness'larında çalışır.
+**JK**, **Codex**, **Cursor**, **OpenCode**, **Gemini** ve diğer AI agent harness'larında çalışır.
 
 ---
 
@@ -45,12 +45,12 @@ Bu repository yalnızca ham kodu içerir. Rehberler her şeyi açıklıyor.
 <tr>
 <td width="33%">
 <a href="https://x.com/affaanmustafa/status/2012378465664745795">
-<img src="../../assets/images/guides/shorthand-guide.png" alt="Everything Claude Code Kısa Rehberi" />
+<img src="../../assets/images/guides/shorthand-guide.png" alt="Everything JK Kısa Rehberi" />
 </a>
 </td>
 <td width="33%">
 <a href="https://x.com/affaanmustafa/status/2014040193557471352">
-<img src="../../assets/images/guides/longform-guide.png" alt="Everything Claude Code Uzun Rehberi" />
+<img src="../../assets/images/guides/longform-guide.png" alt="Everything JK Uzun Rehberi" />
 </a>
 </td>
 <td width="33%">
@@ -79,14 +79,14 @@ Bu repository yalnızca ham kodu içerir. Rehberler her şeyi açıklıyor.
 
 ## Yenilikler
 
-### v2.0.0-rc.1 — Surface Sync, Operatör İş Akışları ve ECC 2.0 Alpha (Nis 2026)
+### v2.0.0-rc.1 — Surface Sync, Operatör İş Akışları ve JK 2.0 Alpha (Nis 2026)
 
 - **Public surface canlı repo ile senkronlandı** — metadata, katalog sayıları, plugin manifest'leri ve kurulum odaklı dokümanlar artık gerçek OSS yüzeyiyle eşleşiyor.
 - **Operatör ve dışa dönük iş akışları büyüdü** — `brand-voice`, `social-graph-ranker`, `customer-billing-ops`, `google-workspace-ops` ve ilgili operatör skill'leri aynı sistem içinde tamamlandı.
 - **Medya ve lansman araçları** — `manim-video`, `remotion-video-creation` ve sosyal yayın yüzeyleri teknik anlatım ve duyuru akışlarını aynı repo içine taşıdı.
-- **Framework ve ürün yüzeyi genişledi** — `nestjs-patterns`, daha zengin Codex/OpenCode kurulum yüzeyleri ve çapraz harness paketleme iyileştirmeleri repo'yu Claude Code dışına da taşıdı.
-- **ECC 2.0 alpha repoda** — `ecc2/` altındaki Rust kontrol katmanı artık yerelde derleniyor ve `dashboard`, `start`, `sessions`, `status`, `stop`, `resume` ve `daemon` komutlarını sunuyor.
-- **Ekosistem sağlamlaştırma** — AgentShield, ECC Tools maliyet kontrolleri, billing portal işleri ve web yüzeyi çekirdek plugin etrafında birlikte gelişmeye devam ediyor.
+- **Framework ve ürün yüzeyi genişledi** — `nestjs-patterns`, daha zengin Codex/OpenCode kurulum yüzeyleri ve çapraz harness paketleme iyileştirmeleri repo'yu JK dışına da taşıdı.
+- **JK 2.0 alpha repoda** — `ecc2/` altındaki Rust kontrol katmanı artık yerelde derleniyor ve `dashboard`, `start`, `sessions`, `status`, `stop`, `resume` ve `daemon` komutlarını sunuyor.
+- **Ekosistem sağlamlaştırma** — AgentShield, JK Tools maliyet kontrolleri, billing portal işleri ve web yüzeyi çekirdek plugin etrafında birlikte gelişmeye devam ediyor.
 
 ### v1.9.0 — Seçici Kurulum & Dil Genişlemesi (Mar 2026)
 
@@ -102,15 +102,15 @@ Bu repository yalnızca ham kodu içerir. Rehberler her şeyi açıklıyor.
 
 ### v1.8.0 — Harness Performans Sistemi (Mar 2026)
 
-- **Harness-first release** — ECC artık açıkça bir agent harness performans sistemi olarak çerçevelendi, sadece bir config paketi değil.
+- **Harness-first release** — JK artık açıkça bir agent harness performans sistemi olarak çerçevelendi, sadece bir config paketi değil.
 - **Hook güvenilirlik iyileştirmesi** — SessionStart root fallback, Stop-phase session özetleri ve kırılgan inline one-liner'lar yerine script-tabanlı hook'lar.
-- **Hook runtime kontrolleri** — `ECC_HOOK_PROFILE=minimal|standard|strict` ve `ECC_DISABLED_HOOKS=...` hook dosyalarını düzenlemeden runtime gating için.
+- **Hook runtime kontrolleri** — `JK_HOOK_PROFILE=minimal|standard|strict` ve `JK_DISABLED_HOOKS=...` hook dosyalarını düzenlemeden runtime gating için.
 - **Yeni harness command'ları** — `/harness-audit`, `/loop-start`, `/loop-status`, `/quality-gate`, `/model-route`.
 - **NanoClaw v2** — Model routing, skill hot-load, session branch/search/export/compact/metrics.
-- **Çapraz harness paritesi** — Claude Code, Cursor, OpenCode ve Codex app/CLI arasında davranış sıkılaştırıldı.
+- **Çapraz harness paritesi** — JK, Cursor, OpenCode ve Codex app/CLI arasında davranış sıkılaştırıldı.
 - **997 internal test geçiyor** — Hook/runtime refactor ve uyumluluk güncellemelerinden sonra tam suite yeşil.
 
-[Tam değişiklik günlüğü için Releases bölümüne bakın](https://github.com/affaan-m/everything-claude-code/releases).
+[Tam değişiklik günlüğü için Releases bölümüne bakın](https://github.com/affaan-m/everything-jk/releases).
 
 ---
 
@@ -122,20 +122,20 @@ Bu repository yalnızca ham kodu içerir. Rehberler her şeyi açıklıyor.
 
 ```bash
 # Marketplace ekle
-/plugin marketplace add https://github.com/affaan-m/everything-claude-code
+/plugin marketplace add https://github.com/affaan-m/everything-jk
 
 # Plugin'i kur
-/plugin install everything-claude-code
+/plugin install everything-jk
 ```
 
 ### Adım 2: Rule'ları Kurun (Gerekli)
 
-> WARNING: **Önemli:** Claude Code plugin'leri `rule`'ları otomatik olarak dağıtamaz. Manuel olarak kurmalısınız:
+> WARNING: **Önemli:** JK plugin'leri `rule`'ları otomatik olarak dağıtamaz. Manuel olarak kurmalısınız:
 
 ```bash
 # Önce repo'yu klonlayın
-git clone https://github.com/affaan-m/everything-claude-code.git
-cd everything-claude-code
+git clone https://github.com/affaan-m/everything-jk.git
+cd everything-jk
 
 # Bağımlılıkları kurun (paket yöneticinizi seçin)
 npm install        # veya: pnpm install | yarn install | bun install
@@ -155,7 +155,7 @@ npm install        # veya: pnpm install | yarn install | bun install
 # .\install.ps1 --target antigravity typescript
 
 # npm-installed uyumluluk entry point'i de çapraz platform çalışır
-npx ecc-install typescript
+npx jk-install typescript
 ```
 
 Manuel kurulum talimatları için `rules/` klasöründeki README'ye bakın.
@@ -170,7 +170,7 @@ Manuel kurulum talimatları için `rules/` klasöründeki README'ye bakın.
 # /plan "Kullanıcı kimlik doğrulaması ekle"
 
 # Mevcut command'ları kontrol edin
-/plugin list everything-claude-code@everything-claude-code
+/plugin list everything-jk@everything-jk
 ```
 
 **Bu kadar!** Artık 28 agent, 116 skill ve 59 command'a erişiminiz var.
@@ -185,18 +185,18 @@ Bu plugin artık **Windows, macOS ve Linux**'u tam olarak destekliyor, ana IDE'l
 
 Plugin, tercih ettiğiniz paket yöneticisini (npm, pnpm, yarn veya bun) otomatik olarak algılar, aşağıdaki öncelik sırasıyla:
 
-1. **Ortam değişkeni**: `CLAUDE_PACKAGE_MANAGER`
-2. **Proje config**: `.claude/package-manager.json`
+1. **Ortam değişkeni**: `JK_PACKAGE_MANAGER`
+2. **Proje config**: `.jk/package-manager.json`
 3. **package.json**: `packageManager` alanı
 4. **Lock dosyası**: package-lock.json, yarn.lock, pnpm-lock.yaml veya bun.lockb'den algılama
-5. **Global config**: `~/.claude/package-manager.json`
+5. **Global config**: `~/.jk/package-manager.json`
 6. **Fallback**: İlk mevcut paket yöneticisi
 
 Tercih ettiğiniz paket yöneticisini ayarlamak için:
 
 ```bash
 # Ortam değişkeni ile
-export CLAUDE_PACKAGE_MANAGER=pnpm
+export JK_PACKAGE_MANAGER=pnpm
 
 # Global config ile
 node scripts/setup-package-manager.js --global pnpm
@@ -208,7 +208,7 @@ node scripts/setup-package-manager.js --project bun
 node scripts/setup-package-manager.js --detect
 ```
 
-Veya Claude Code'da `/setup-pm` command'ını kullanın.
+Veya JK'da `/setup-pm` command'ını kullanın.
 
 ### Hook Runtime Kontrolleri
 
@@ -216,21 +216,21 @@ Sıkılığı ayarlamak veya belirli hook'ları geçici olarak devre dışı bı
 
 ```bash
 # Hook sıkılık profili (varsayılan: standard)
-export ECC_HOOK_PROFILE=standard
+export JK_HOOK_PROFILE=standard
 
 # Devre dışı bırakılacak hook ID'leri (virgülle ayrılmış)
-export ECC_DISABLED_HOOKS="pre:bash:tmux-reminder,post:edit:typecheck"
+export JK_DISABLED_HOOKS="pre:bash:tmux-reminder,post:edit:typecheck"
 ```
 
 ---
 
 ## İçindekiler
 
-Bu repo bir **Claude Code plugin'i** - doğrudan kurun veya component'leri manuel olarak kopyalayın.
+Bu repo bir **JK plugin'i** - doğrudan kurun veya component'leri manuel olarak kopyalayın.
 
 ```
-everything-claude-code/
-|-- .claude-plugin/   # Plugin ve marketplace manifest'leri
+everything-jk/
+|-- .jk-plugin/   # Plugin ve marketplace manifest'leri
 |   |-- plugin.json         # Plugin metadata ve component path'leri
 |   |-- marketplace.json    # /plugin marketplace add için marketplace kataloğu
 |
@@ -269,7 +269,7 @@ everything-claude-code/
 |   |-- build-fix.md        # /build-fix - Build hatalarını düzelt
 |   |-- ve 50+ daha fazla command...
 |
-|-- rules/            # Her zaman uyulması gereken kurallar (~/.claude/rules/ içine kopyalayın)
+|-- rules/            # Her zaman uyulması gereken kurallar (~/.jk/rules/ içine kopyalayın)
 |   |-- README.md            # Yapı genel bakışı ve kurulum rehberi
 |   |-- common/              # Dilden bağımsız prensipler
 |   |   |-- coding-style.md    # Immutability, dosya organizasyonu
@@ -352,7 +352,7 @@ Nereden başlayacağınızdan emin değil misiniz? Bu hızlı referansı kullan�
 <summary><b>Hangi agent/command'ların kurulu olduğunu nasıl kontrol ederim?</b></summary>
 
 ```bash
-/plugin list everything-claude-code@everything-claude-code
+/plugin list everything-jk@everything-jk
 ```
 
 Bu, plugin'den mevcut tüm agent'ları, command'ları ve skill'leri gösterir.
@@ -361,7 +361,7 @@ Bu, plugin'den mevcut tüm agent'ları, command'ları ve skill'leri gösterir.
 <details>
 <summary><b>Hook'larım çalışmıyor / "Duplicate hooks file" hatası alıyorum</b></summary>
 
-Bu en yaygın sorundur. `.claude-plugin/plugin.json`'a bir `"hooks"` alanı **EKLEMEYİN**. Claude Code v2.1+ kurulu plugin'lerden `hooks/hooks.json`'ı otomatik olarak yükler. Açıkça belirtmek duplicate algılama hatalarına neden olur. Bkz. [#29](https://github.com/affaan-m/everything-claude-code/issues/29), [#52](https://github.com/affaan-m/everything-claude-code/issues/52), [#103](https://github.com/affaan-m/everything-claude-code/issues/103).
+Bu en yaygın sorundur. `.jk-plugin/plugin.json`'a bir `"hooks"` alanı **EKLEMEYİN**. JK v2.1+ kurulu plugin'lerden `hooks/hooks.json`'ı otomatik olarak yükler. Açıkça belirtmek duplicate algılama hatalarına neden olur. Bkz. [#29](https://github.com/affaan-m/everything-jk/issues/29), [#52](https://github.com/affaan-m/everything-jk/issues/52), [#103](https://github.com/affaan-m/everything-jk/issues/103).
 </details>
 
 <details>
@@ -371,7 +371,7 @@ Bu en yaygın sorundur. `.claude-plugin/plugin.json`'a bir `"hooks"` alanı **EK
 
 **Düzeltme:** Kullanılmayan MCP'leri proje başına devre dışı bırakın:
 ```json
-// Projenizin .claude/settings.json dosyasında
+// Projenizin .jk/settings.json dosyasında
 {
   "disabledMcpServers": ["supabase", "railway", "vercel"]
 }
@@ -387,10 +387,10 @@ Evet. Seçenek 2'yi (manuel kurulum) kullanın ve yalnızca ihtiyacınız olanı
 
 ```bash
 # Sadece agent'lar
-cp everything-claude-code/agents/*.md ~/.claude/agents/
+cp everything-jk/agents/*.md ~/.jk/agents/
 
 # Sadece rule'lar
-cp -r everything-claude-code/rules/common/* ~/.claude/rules/
+cp -r everything-jk/rules/common/* ~/.jk/rules/
 ```
 
 Her component tamamen bağımsızdır.
@@ -399,12 +399,12 @@ Her component tamamen bağımsızdır.
 <details>
 <summary><b>Bu Cursor / OpenCode / Codex / Antigravity ile çalışır mı?</b></summary>
 
-Evet. ECC çapraz platformdur:
+Evet. JK çapraz platformdur:
 - **Cursor**: `.cursor/` içinde önceden çevrilmiş config'ler. [Cursor IDE Desteği](../../README.md#cursor-ide-support) bölümüne bakın.
 - **OpenCode**: `.opencode/` içinde tam plugin desteği. [OpenCode Desteği](../../README.md#opencode-support) bölümüne bakın.
-- **Codex**: macOS app ve CLI için birinci sınıf destek. PR [#257](https://github.com/affaan-m/everything-claude-code/pull/257)'ye bakın.
+- **Codex**: macOS app ve CLI için birinci sınıf destek. PR [#257](https://github.com/affaan-m/everything-jk/pull/257)'ye bakın.
 - **Antigravity**: İş akışları, skill'ler ve `.agent/` içinde düzleştirilmiş rule'lar için sıkı entegre kurulum.
-- **Claude Code**: Native — bu birincil hedeftir.
+- **JK**: Native — bu birincil hedeftir.
 </details>
 
 <details>

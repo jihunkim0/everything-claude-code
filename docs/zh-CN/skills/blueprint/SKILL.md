@@ -59,24 +59,24 @@ Blueprint 自动检测 git/gh 可用性。如果具备 git + GitHub CLI，它会
 * **分支/PR/CI 工作流** — 内置于每个步骤中。当 git/gh 缺失时，优雅降级为直接模式。
 * **并行步骤检测** — 依赖图识别出没有共享文件或输出依赖的步骤。
 * **计划变更协议** — 步骤可以按照正式协议和审计追踪进行拆分、插入、跳过、重新排序或放弃。
-* **零运行时风险** — 纯 Markdown 技能。整个仓库仅包含 `.md` 文件 — 无钩子、无 shell 脚本、无可执行代码、无 `package.json`、无构建步骤。安装或调用时，除了 Claude Code 的原生 Markdown 技能加载器外，不运行任何内容。
+* **零运行时风险** — 纯 Markdown 技能。整个仓库仅包含 `.md` 文件 — 无钩子、无 shell 脚本、无可执行代码、无 `package.json`、无构建步骤。安装或调用时，除了 JK 的原生 Markdown 技能加载器外，不运行任何内容。
 
 ## 安装
 
-此技能随 Everything Claude Code 附带。安装 ECC 时无需单独安装。
+此技能随 Everything JK 附带。安装 JK 时无需单独安装。
 
-### 完整 ECC 安装
+### 完整 JK 安装
 
-如果您从 ECC 仓库检出中工作，请验证技能是否存在：
+如果您从 JK 仓库检出中工作，请验证技能是否存在：
 
 ```bash
 test -f skills/blueprint/SKILL.md
 ```
 
-后续更新时，请在更新前查看 ECC 的差异：
+后续更新时，请在更新前查看 JK 的差异：
 
 ```bash
-cd /path/to/everything-claude-code
+cd /path/to/everything-jk
 git fetch origin main
 git log --oneline HEAD..origin/main       # review new commits before updating
 git checkout <reviewed-full-sha>          # pin to a specific reviewed commit
@@ -84,11 +84,11 @@ git checkout <reviewed-full-sha>          # pin to a specific reviewed commit
 
 ### 独立安装（内嵌副本）
 
-如果您在完整 ECC 安装之外仅内嵌此技能，请将 ECC 仓库中已审查的文件复制到 `~/.claude/skills/blueprint/SKILL.md`。内嵌副本没有 git 远程仓库，因此应通过从已审查的 ECC 提交中重新复制文件来更新，而不是运行 `git pull`。
+如果您在完整 JK 安装之外仅内嵌此技能，请将 JK 仓库中已审查的文件复制到 `~/.jk/skills/blueprint/SKILL.md`。内嵌副本没有 git 远程仓库，因此应通过从已审查的 JK 提交中重新复制文件来更新，而不是运行 `git pull`。
 
 ## 要求
 
-* Claude Code（用于 `/blueprint` 斜杠命令）
+* JK（用于 `/blueprint` 斜杠命令）
 * Git + GitHub CLI（可选 — 启用完整的分支/PR/CI 工作流；Blueprint 检测到缺失时会自动切换到直接模式）
 
 ## 来源

@@ -2,7 +2,7 @@
 
 ## Agentes Disponíveis
 
-Localizados em `~/.claude/agents/`:
+Localizados em `~/.jk/agents/`:
 
 | Agente | Propósito | Quando Usar |
 |--------|-----------|-------------|

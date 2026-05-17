@@ -3,7 +3,7 @@
  * Session Activity Tracker Hook
  *
  * PostToolUse hook that records sanitized per-tool activity to
- * ~/.claude/metrics/tool-usage.jsonl for ECC2 metric sync.
+ * ~/.jk/metrics/tool-usage.jsonl for JK2 metric sync.
  */
 
 'use strict';
@@ -561,13 +561,13 @@ function summarizeOutput(toolOutput) {
 }
 
 function buildActivityRow(input, env = process.env) {
-  const hookEvent = String(env.CLAUDE_HOOK_EVENT_NAME || '').trim();
+  const hookEvent = String(env.JK_HOOK_EVENT_NAME || '').trim();
   if (hookEvent && hookEvent !== 'PostToolUse') {
     return null;
   }
 
   const toolName = String(input?.tool_name || '').trim();
-  const sessionId = String(env.ECC_SESSION_ID || env.CLAUDE_SESSION_ID || '').trim();
+  const sessionId = String(env.JK_SESSION_ID || env.JK_SESSION_ID || '').trim();
   if (!toolName || !sessionId) {
     return null;
   }

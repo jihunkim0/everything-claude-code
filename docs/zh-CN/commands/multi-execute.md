@@ -23,7 +23,7 @@ $ARGUMENTS
 ```
 # 恢复会话调用（推荐）- 实现原型
 Bash({
-  command: "~/.claude/bin/codeagent-wrapper {{LITE_MODE_FLAG}}--backend <codex|gemini> {{GEMINI_MODEL_FLAG}}resume <SESSION_ID> - \"$PWD\" <<'EOF'
+  command: "~/.jk/bin/codeagent-wrapper {{LITE_MODE_FLAG}}--backend <codex|gemini> {{GEMINI_MODEL_FLAG}}resume <SESSION_ID> - \"$PWD\" <<'EOF'
 ROLE_FILE: <role prompt path>
 <TASK>
 Requirement: <task description>
@@ -38,7 +38,7 @@ EOF",
 
 # 新建会话调用 - 实现原型
 Bash({
-  command: "~/.claude/bin/codeagent-wrapper {{LITE_MODE_FLAG}}--backend <codex|gemini> {{GEMINI_MODEL_FLAG}}- \"$PWD\" <<'EOF'
+  command: "~/.jk/bin/codeagent-wrapper {{LITE_MODE_FLAG}}--backend <codex|gemini> {{GEMINI_MODEL_FLAG}}- \"$PWD\" <<'EOF'
 ROLE_FILE: <role prompt path>
 <TASK>
 Requirement: <task description>
@@ -56,7 +56,7 @@ EOF",
 
 ```
 Bash({
-  command: "~/.claude/bin/codeagent-wrapper {{LITE_MODE_FLAG}}--backend <codex|gemini> {{GEMINI_MODEL_FLAG}}resume <SESSION_ID> - \"$PWD\" <<'EOF'
+  command: "~/.jk/bin/codeagent-wrapper {{LITE_MODE_FLAG}}--backend <codex|gemini> {{GEMINI_MODEL_FLAG}}resume <SESSION_ID> - \"$PWD\" <<'EOF'
 ROLE_FILE: <role prompt path>
 <TASK>
 Scope: 审计最终的代码变更。
@@ -85,8 +85,8 @@ EOF",
 
 | 阶段 | Codex | Gemini |
 |-------|-------|--------|
-| 实施 | `~/.claude/.ccg/prompts/codex/architect.md` | `~/.claude/.ccg/prompts/gemini/frontend.md` |
-| 审查 | `~/.claude/.ccg/prompts/codex/reviewer.md` | `~/.claude/.ccg/prompts/gemini/reviewer.md` |
+| 实施 | `~/.jk/.ccg/prompts/codex/architect.md` | `~/.jk/.ccg/prompts/gemini/frontend.md` |
+| 审查 | `~/.jk/.ccg/prompts/codex/reviewer.md` | `~/.jk/.ccg/prompts/gemini/reviewer.md` |
 
 **会话重用**：如果 `/ccg:plan` 提供了 SESSION\_ID，使用 `resume <SESSION_ID>` 来重用上下文。
 
@@ -113,7 +113,7 @@ TaskOutput({ task_id: "<task_id>", block: true, timeout: 600000 })
 `[Mode: Prepare]`
 
 1. **识别输入类型**：
-   * 计划文件路径（例如 `.claude/plan/xxx.md`）
+   * 计划文件路径（例如 `.jk/plan/xxx.md`）
    * 直接任务描述
 
 2. **读取计划内容**：
@@ -155,7 +155,7 @@ mcp__ace-tool__search_context({
 * 构建语义查询，涵盖：入口文件、依赖模块、相关类型定义
 * 如果结果不足，添加 1-2 次递归检索
 
-**如果 ace-tool MCP 不可用**，使用 Claude Code 内置工具作为后备方案：
+**如果 ace-tool MCP 不可用**，使用 JK 内置工具作为后备方案：
 
 1. **Glob**：从计划的“关键文件”表中查找目标文件（例如，`Glob("src/components/**/*.tsx")`）
 2. **Grep**：在代码库中搜索关键符号、函数名、类型定义
@@ -180,7 +180,7 @@ mcp__ace-tool__search_context({
 
 **限制**：上下文 < 32k 令牌
 
-1. 调用 Gemini（使用 `~/.claude/.ccg/prompts/gemini/frontend.md`）
+1. 调用 Gemini（使用 `~/.jk/.ccg/prompts/gemini/frontend.md`）
 2. 输入：计划内容 + 检索到的上下文 + 目标文件
 3. 输出：`Unified Diff Patch ONLY. Strictly prohibit any actual modifications.`
 4. **Gemini 是前端设计权威，其 CSS/React/Vue 原型是最终的视觉基线**
@@ -189,7 +189,7 @@ mcp__ace-tool__search_context({
 
 #### 路由 B：后端/逻辑/算法 → Codex
 
-1. 调用 Codex（使用 `~/.claude/.ccg/prompts/codex/architect.md`）
+1. 调用 Codex（使用 `~/.jk/.ccg/prompts/codex/architect.md`）
 2. 输入：计划内容 + 检索到的上下文 + 目标文件
 3. 输出：`Unified Diff Patch ONLY. Strictly prohibit any actual modifications.`
 4. **Codex 是后端逻辑权威，利用其逻辑推理和调试能力**
@@ -250,12 +250,12 @@ mcp__ace-tool__search_context({
 **更改生效后，必须立即并行调用** Codex 和 Gemini 进行代码审查：
 
 1. **Codex 审查**（`run_in_background: true`）：
-   * ROLE\_FILE：`~/.claude/.ccg/prompts/codex/reviewer.md`
+   * ROLE\_FILE：`~/.jk/.ccg/prompts/codex/reviewer.md`
    * 输入：更改的差异 + 目标文件
    * 重点：安全性、性能、错误处理、逻辑正确性
 
 2. **Gemini 审查**（`run_in_background: true`）：
-   * ROLE\_FILE：`~/.claude/.ccg/prompts/gemini/reviewer.md`
+   * ROLE\_FILE：`~/.jk/.ccg/prompts/gemini/reviewer.md`
    * 输入：更改的差异 + 目标文件
    * 重点：可访问性、设计一致性、用户体验
 
@@ -306,7 +306,7 @@ mcp__ace-tool__search_context({
 
 ```bash
 # Execute plan file
-/ccg:execute .claude/plan/feature-name.md
+/ccg:execute .jk/plan/feature-name.md
 
 # Execute task directly (for plans already discussed in context)
 /ccg:execute implement user authentication based on previous plan

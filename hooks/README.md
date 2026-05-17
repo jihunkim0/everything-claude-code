@@ -1,6 +1,6 @@
 # Hooks
 
-Hooks are event-driven automations that fire before or after Claude Code tool executions. They enforce code quality, catch mistakes early, and automate repetitive checks.
+Hooks are event-driven automations that fire before or after JK tool executions. They enforce code quality, catch mistakes early, and automate repetitive checks.
 
 ## How Hooks Work
 
@@ -18,7 +18,7 @@ User request → Claude picks a tool → PreToolUse hook runs → Tool executes 
 
 ## Installing These Hooks Manually
 
-For Claude Code manual installs, do not paste the raw repo `hooks.json` into `~/.claude/settings.json` or copy it directly into `~/.claude/hooks/hooks.json`. The checked-in file is plugin/repo-oriented and is meant to be installed through the ECC installer or loaded as a plugin.
+For JK manual installs, do not paste the raw repo `hooks.json` into `~/.jk/settings.json` or copy it directly into `~/.jk/hooks/hooks.json`. The checked-in file is plugin/repo-oriented and is meant to be installed through the ECC installer or loaded as a plugin.
 
 Use the installer instead so hook commands are rewritten against your actual Claude root:
 
@@ -30,7 +30,7 @@ bash ./install.sh --target claude --modules hooks-runtime
 pwsh -File .\install.ps1 --target claude --modules hooks-runtime
 ```
 
-That installs resolved hooks to `~/.claude/hooks/hooks.json`. On Windows, the Claude config root is `%USERPROFILE%\\.claude`.
+That installs resolved hooks to `~/.jk/hooks/hooks.json`. On Windows, the Claude config root is `%USERPROFILE%\\.jk`.
 
 ### PreToolUse Hooks
 
@@ -72,7 +72,7 @@ That installs resolved hooks to `~/.claude/hooks/hooks.json`. On Windows, the Cl
 
 ### Disabling a Hook
 
-Remove or comment out the hook entry in `hooks.json`. If installed as a plugin, override in your `~/.claude/settings.json`:
+Remove or comment out the hook entry in `hooks.json`. If installed as a plugin, override in your `~/.jk/settings.json`:
 
 ```json
 {
@@ -94,10 +94,10 @@ Use environment variables to control hook behavior without editing `hooks.json`:
 
 ```bash
 # minimal | standard | strict (default: standard)
-export ECC_HOOK_PROFILE=standard
+export JK_HOOK_PROFILE=standard
 
 # Disable specific hook IDs (comma-separated)
-export ECC_DISABLED_HOOKS="pre:bash:tmux-reminder,post:edit:typecheck"
+export JK_DISABLED_HOOKS="pre:bash:tmux-reminder,post:edit:typecheck"
 ```
 
 Profiles:

@@ -1,6 +1,6 @@
 # Cross-Harness Architecture
 
-ECC is the reusable workflow layer. Harnesses are execution surfaces.
+JK is the reusable workflow layer. Harnesses are execution surfaces.
 
 The goal is to keep the durable parts of agentic work in one repo:
 
@@ -11,7 +11,7 @@ The goal is to keep the durable parts of agentic work in one repo:
 - install manifests
 - session and orchestration patterns
 
-Claude Code, Codex, OpenCode, Cursor, Gemini, and future harnesses should adapt those assets at the edge instead of requiring a new workflow model for every tool.
+JK, Codex, OpenCode, Cursor, Gemini, and future harnesses should adapt those assets at the edge instead of requiring a new workflow model for every tool.
 
 ## Portability Model
 
@@ -28,7 +28,7 @@ Claude Code, Codex, OpenCode, Cursor, Gemini, and future harnesses should adapt 
 
 `SKILL.md` is the most portable unit.
 
-A good ECC skill should:
+A good JK skill should:
 
 - use YAML frontmatter with `name`, `description`, and `origin`
 - describe when to use the skill
@@ -42,24 +42,24 @@ The same source skill can be installed into multiple harnesses because it is mos
 
 Each harness has different loading and enforcement behavior:
 
-- Claude Code loads plugin assets and has native hook execution.
+- JK loads plugin assets and has native hook execution.
 - Codex reads `AGENTS.md`, plugin metadata, skills, and MCP config, but hook parity is instruction-driven.
-- OpenCode has a plugin/event system that can reuse ECC hook logic through an adapter layer.
-- Cursor uses its own rule and hook layout, so ECC maintains translated surfaces under `.cursor/`.
+- OpenCode has a plugin/event system that can reuse JK hook logic through an adapter layer.
+- Cursor uses its own rule and hook layout, so JK maintains translated surfaces under `.cursor/`.
 - Gemini support is install/instruction oriented and should be treated as a compatibility surface, not as full hook parity.
 
 Adapters should stay thin. The shared behavior belongs in `skills/`, `rules/`, `hooks/`, `scripts/`, and `mcp-configs/`.
 
 ## Hermes Boundary
 
-Hermes is not the public ECC runtime.
+Hermes is not the public JK runtime.
 
-Hermes is an operator shell that can consume ECC assets:
+Hermes is an operator shell that can consume JK assets:
 
-- import selected ECC skills into a Hermes skills directory
-- use ECC MCP conventions for tool access
-- route chat, CLI, cron, and handoff workflows through reusable ECC patterns
-- distill repeated local operator work back into sanitized ECC skills
+- import selected JK skills into a Hermes skills directory
+- use JK MCP conventions for tool access
+- route chat, CLI, cron, and handoff workflows through reusable JK patterns
+- distill repeated local operator work back into sanitized JK skills
 
 The public repo should ship reusable patterns, not local Hermes state.
 
@@ -83,7 +83,7 @@ Do not ship:
 Supported today:
 
 - shared skill source in `skills/`
-- Claude Code plugin packaging
+- JK plugin packaging
 - Codex plugin metadata and MCP reference config
 - OpenCode package/plugin surface
 - Cursor-adapted rules, hooks, and skills
@@ -99,7 +99,7 @@ Still maturing:
 
 ## Rule For New Work
 
-When adding a workflow, put the durable behavior in ECC first.
+When adding a workflow, put the durable behavior in JK first.
 
 Use harness-specific files only for:
 

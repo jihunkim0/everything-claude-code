@@ -9,7 +9,7 @@ paths:
 
 ## PostToolUse Hooks
 
-`~/.claude/settings.json` içinde yapılandır:
+`~/.jk/settings.json` içinde yapılandır:
 
 - **black/ruff**: Edit'ten sonra `.py` dosyalarını otomatik formatla
 - **mypy/pyright**: `.py` dosyalarını düzenledikten sonra tip kontrolü çalıştır

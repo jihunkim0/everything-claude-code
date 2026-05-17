@@ -1,8 +1,8 @@
-# ECC Selective Install Design
+# JK Selective Install Design
 
 ## Purpose
 
-This document defines the user-facing selective-install design for ECC.
+This document defines the user-facing selective-install design for JK.
 
 It complements
 `docs/SELECTIVE-INSTALL-ARCHITECTURE.md`, which focuses on internal runtime
@@ -10,15 +10,15 @@ architecture and code boundaries.
 
 This document answers the product and operator questions first:
 
-- how users choose ECC components
+- how users choose JK components
 - what the CLI should feel like
 - what config file should exist
 - how installation should behave across harness targets
-- how the design maps onto the current ECC codebase without requiring a rewrite
+- how the design maps onto the current JK codebase without requiring a rewrite
 
 ## Problem
 
-Today ECC still feels like a large payload installer even though the repo now
+Today JK still feels like a large payload installer even though the repo now
 has first-pass manifest and lifecycle support.
 
 Users need a simpler mental model:
@@ -28,7 +28,7 @@ Users need a simpler mental model:
 - add the framework configs they actually want
 - add optional capability packs like security, research, or orchestration
 
-The selective-install system should make ECC feel composable instead of
+The selective-install system should make JK feel composable instead of
 all-or-nothing.
 
 In the current substrate, user-facing components are still an alias layer over
@@ -38,7 +38,7 @@ until the underlying module graph is split more finely.
 
 ## Goals
 
-1. Let users install a small default ECC footprint quickly.
+1. Let users install a small default JK footprint quickly.
 2. Let users compose installs from reusable component families:
    - core rules
    - language packs
@@ -48,12 +48,12 @@ until the underlying module graph is split more finely.
 3. Keep one consistent UX across Claude, Cursor, Antigravity, Codex, and
    OpenCode.
 4. Keep installs inspectable, repairable, and uninstallable.
-5. Preserve backward compatibility with the current `ecc-install typescript`
+5. Preserve backward compatibility with the current `jk-install typescript`
    style during rollout.
 
 ## Non-Goals
 
-- packaging ECC into multiple npm packages in the first phase
+- packaging JK into multiple npm packages in the first phase
 - building a remote marketplace
 - full control-plane UI in the same phase
 - solving every skill-classification problem before selective install ships
@@ -62,7 +62,7 @@ until the underlying module graph is split more finely.
 
 ### 1. Start Small
 
-A user should be able to get a useful ECC install with one command:
+A user should be able to get a useful JK install with one command:
 
 ```bash
 ecc install --target claude --profile core
@@ -103,7 +103,7 @@ The plan should clearly show:
 Teams should be able to commit a project-level install config and use:
 
 ```bash
-ecc install --config ecc-install.json
+ecc install --config jk-install.json
 ```
 
 That allows deterministic installs across contributors and CI.
@@ -121,7 +121,7 @@ module granularity in later phases.
 
 ### 1. Baseline
 
-These are the default ECC building blocks:
+These are the default JK building blocks:
 
 - core rules
 - baseline agents
@@ -172,7 +172,7 @@ primitives where appropriate.
 
 ### 4. Capability Packs
 
-Capability packs are cross-cutting ECC feature bundles.
+Capability packs are cross-cutting JK feature bundles.
 
 Examples:
 
@@ -192,7 +192,7 @@ Profiles remain the fastest on-ramp.
 Recommended user-facing profiles:
 
 - `core`
-  minimal baseline, safe default for most users trying ECC
+  minimal baseline, safe default for most users trying JK
 - `developer`
   best default for active software engineering work
 - `security`
@@ -238,7 +238,7 @@ Examples:
 ecc install --target claude --profile core
 ecc install --target cursor --profile developer --with lang:typescript --with framework:nextjs
 ecc install --target antigravity --with capability:security --with lang:python
-ecc install --config ecc-install.json
+ecc install --config jk-install.json
 ```
 
 ### Plan CLI
@@ -275,8 +275,8 @@ Purpose:
 These legacy flows should still work during migration:
 
 ```bash
-ecc-install typescript
-ecc-install --target cursor typescript
+jk-install typescript
+jk-install --target cursor typescript
 ecc typescript
 ```
 
@@ -289,7 +289,7 @@ install-state the same way as modern installs.
 
 Recommended default:
 
-- `ecc-install.json`
+- `jk-install.json`
 
 Optional future support:
 
@@ -299,7 +299,7 @@ Optional future support:
 
 ```json
 {
-  "$schema": "./schemas/ecc-install-config.schema.json",
+  "$schema": "./schemas/jk-install-config.schema.json",
   "version": 1,
   "target": "cursor",
   "profile": "developer",
@@ -363,7 +363,7 @@ The important UX property is that the exact same flow powers:
 - `repair`
 - `uninstall`
 
-The commands differ in action, not in how ECC understands the selected install.
+The commands differ in action, not in how JK understands the selected install.
 
 ## Target Behavior
 
@@ -374,7 +374,7 @@ targets, while letting target adapters decide how content lands.
 
 Best fit for:
 
-- home-scoped ECC baseline
+- home-scoped JK baseline
 - commands, agents, rules, hooks, platform config, orchestration
 
 ### Cursor
@@ -414,7 +414,7 @@ the current substrate into a cleaner user-facing component model.
 ### Feasible In Phase 1
 
 - profile + include/exclude selection
-- `ecc-install.json` config file parsing
+- `jk-install.json` config file parsing
 - catalog/discovery command
 - alias mapping from user-facing component IDs to internal module sets
 - dry-run and JSON planning
@@ -431,7 +431,7 @@ the current substrate into a cleaner user-facing component model.
 - generated slim bundles
 - remote component fetch
 
-## Mapping To Current ECC Manifests
+## Mapping To Current JK Manifests
 
 The current manifests do not yet expose a true user-facing `lang:*` /
 `framework:*` / `capability:*` taxonomy. That should be introduced as a
@@ -485,5 +485,5 @@ It should be:
 3. add `include` / `exclude` selection and catalog discovery
 4. let the existing planner and lifecycle stack consume that model
 
-That is the shortest path from the current ECC codebase to a real selective
-install experience that feels like ECC 2.0 instead of a large legacy installer.
+That is the shortest path from the current JK codebase to a real selective
+install experience that feels like JK 2.0 instead of a large legacy installer.

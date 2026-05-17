@@ -154,7 +154,7 @@ Eş zamanlı çalıştır:
 
 Ayrı git worktree'leri olan harici tmux-pane worker'ları için, `node scripts/orchestrate-worktrees.js plan.json --execute` kullan. Built-in orkestrasyon pattern'i in-process kalır; helper uzun süren veya cross-harness session'lar için.
 
-Worker'ların ana checkout'tan kirli veya izlenmeyen yerel dosyaları görmesi gerektiğinde, plan dosyasına `seedPaths` ekle. ECC sadece seçilen bu yolları `git worktree add`'den sonra her worker worktree'sine overlay eder; bu branch'ı izole tutarken devam eden yerel script'leri, planları veya dokümanları gösterir.
+Worker'ların ana checkout'tan kirli veya izlenmeyen yerel dosyaları görmesi gerektiğinde, plan dosyasına `seedPaths` ekle. JK sadece seçilen bu yolları `git worktree add`'den sonra her worker worktree'sine overlay eder; bu branch'ı izole tutarken devam eden yerel script'leri, planları veya dokümanları gösterir.
 
 ```json
 {
@@ -162,7 +162,7 @@ Worker'ların ana checkout'tan kirli veya izlenmeyen yerel dosyaları görmesi g
   "seedPaths": [
     "scripts/orchestrate-worktrees.js",
     "scripts/lib/tmux-worktree-orchestrator.js",
-    ".claude/plan/workflow-e2e-test.json"
+    ".jk/plan/workflow-e2e-test.json"
   ],
   "workers": [
     { "name": "docs", "task": "Orkestrasyon dokümanlarını güncelle." }
@@ -173,7 +173,7 @@ Worker'ların ana checkout'tan kirli veya izlenmeyen yerel dosyaları görmesi g
 Canlı bir tmux/worktree session için kontrol düzlemi snapshot'ı dışa aktarmak için şunu çalıştır:
 
 ```bash
-node scripts/orchestration-status.js .claude/plan/workflow-visual-proof.json
+node scripts/orchestration-status.js .jk/plan/workflow-visual-proof.json
 ```
 
 Snapshot session aktivitesi, tmux pane metadata'sı, worker state'leri, hedefleri, seed overlay'leri ve son handoff özetlerini JSON formatında içerir.

@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "BeforeTool": [
+      {
+        "matcher": "run_shell_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node scripts/hooks/pre-bash-dispatcher.js",
+            "timeout": 30000
+          }
+        ]
+      }
+    ]
+  }
+}

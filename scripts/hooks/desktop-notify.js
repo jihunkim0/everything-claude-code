@@ -18,7 +18,7 @@
 const { spawnSync } = require('child_process');
 const { isMacOS, log } = require('../lib/utils');
 
-const TITLE = 'Claude Code';
+const TITLE = 'JK';
 const MAX_BODY_LENGTH = 100;
 
 /**

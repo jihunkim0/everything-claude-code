@@ -1,10 +1,10 @@
-# Claude Code 简明指南
+# JK 简明指南
 
-![标题：Anthropic 黑客马拉松获胜者 - Claude Code 技巧与窍门](../../assets/images/shortform/00-header.png)
+![标题：Anthropic 黑客马拉松获胜者 - JK 技巧与窍门](../../assets/images/shortform/00-header.png)
 
 ***
 
-**自 2 月实验性推出以来，我一直是 Claude Code 的忠实用户，并凭借 [zenith.chat](https://zenith.chat) 与 [@DRodriguezFX](https://x.com/DRodriguezFX) 一起赢得了 Anthropic x Forum Ventures 的黑客马拉松——完全使用 Claude Code。**
+**自 2 月实验性推出以来，我一直是 JK 的忠实用户，并凭借 [zenith.chat](https://zenith.chat) 与 [@DRodriguezFX](https://x.com/DRodriguezFX) 一起赢得了 Anthropic x Forum Ventures 的黑客马拉松——完全使用 JK。**
 
 经过 10 个月的日常使用，以下是我的完整设置：技能、钩子、子代理、MCP、插件以及实际有效的方法。
 
@@ -21,12 +21,12 @@
 
 命令是通过斜杠命令执行的技能。它们有重叠但存储方式不同：
 
-* **技能**: `~/.claude/skills/` - 更广泛的工作流定义
-* **命令**: `~/.claude/commands/` - 快速可执行的提示词
+* **技能**: `~/.jk/skills/` - 更广泛的工作流定义
+* **命令**: `~/.jk/commands/` - 快速可执行的提示词
 
 ```bash
 # Example skill structure
-~/.claude/skills/
+~/.jk/skills/
   pmx-guidelines.md      # Project-specific patterns
   coding-standards.md    # Language best practices
   tdd-workflow/          # Multi-file skill with README.md
@@ -67,7 +67,7 @@
 ```
 
 ![PostToolUse 钩子反馈](../../assets/images/shortform/03-posttooluse-hook.png)
-*在 Claude Code 中运行 PostToolUse 钩子时获得的反馈示例*
+*在 JK 中运行 PostToolUse 钩子时获得的反馈示例*
 
 **专业提示：** 使用 `hookify` 插件以对话方式创建钩子，而不是手动编写 JSON。运行 `/hookify` 并描述你想要什么。
 
@@ -81,7 +81,7 @@
 
 ```bash
 # Example subagent structure
-~/.claude/agents/
+~/.jk/agents/
   planner.md           # Feature implementation planning
   architect.md         # System design decisions
   tdd-guide.md         # Test-driven development
@@ -104,7 +104,7 @@
 2. **规则文件夹** - 按关注点分组的模块化 `.md` 文件
 
 ```bash
-~/.claude/rules/
+~/.jk/rules/
   security.md      # No hardcoded secrets, validate inputs
   coding-style.md  # Immutability, file organization
   testing.md       # TDD workflow, 80% coverage
@@ -149,7 +149,7 @@ MCP 将 Claude 直接连接到外部服务。它不是 API 的替代品——而
 # Check enabled MCPs
 /mcp
 
-# Disable unused ones in ~/.claude.json under projects.disabledMcpServers
+# Disable unused ones in ~/.jk.json under projects.disabledMcpServers
 ```
 
 ***
@@ -171,7 +171,7 @@ claude plugin marketplace add https://github.com/mixedbread-ai/mgrep
 ![显示 mgrep 的市场选项卡](../../assets/images/shortform/06-marketplaces-mgrep.jpeg)
 *显示新安装的 Mixedbread-Grep 市场*
 
-**LSP 插件** 如果你经常在编辑器之外运行 Claude Code，则特别有用。语言服务器协议为 Claude 提供实时类型检查、跳转到定义和智能补全，而无需打开 IDE。
+**LSP 插件** 如果你经常在编辑器之外运行 JK，则特别有用。语言服务器协议为 Claude 提供实时类型检查、跳转到定义和智能补全，而无需打开 IDE。
 
 ```bash
 # Enabled plugins example
@@ -250,13 +250,13 @@ mgrep --web "Next.js 15 app router changes"  # Web search
 
 ## 关于编辑器
 
-你的编辑器选择显著影响 Claude Code 的工作流。虽然 Claude Code 可以在任何终端中工作，但将其与功能强大的编辑器配对可以解锁实时文件跟踪、快速导航和集成命令执行。
+你的编辑器选择显著影响 JK 的工作流。虽然 JK 可以在任何终端中工作，但将其与功能强大的编辑器配对可以解锁实时文件跟踪、快速导航和集成命令执行。
 
 ### Zed（我的偏好）
 
 我使用 [Zed](https://zed.dev) —— 用 Rust 编写，所以它真的很快。立即打开，轻松处理大型代码库，几乎不占用系统资源。
 
-**为什么 Zed + Claude Code 是绝佳组合：**
+**为什么 Zed + JK 是绝佳组合：**
 
 * **速度** - 基于 Rust 的性能意味着当 Claude 快速编辑文件时没有延迟。你的编辑器能跟上
 * **代理面板集成** - Zed 的 Claude 集成允许你在 Claude 编辑时实时跟踪文件变化。无需离开编辑器即可跳转到 Claude 引用的文件
@@ -269,7 +269,7 @@ mgrep --web "Next.js 15 app router changes"  # Web search
 
 **编辑器无关提示：**
 
-1. **分割你的屏幕** - 一侧是带 Claude Code 的终端，另一侧是编辑器
+1. **分割你的屏幕** - 一侧是带 JK 的终端，另一侧是编辑器
 2. **Ctrl + G** - 在 Zed 中快速打开 Claude 当前正在处理的文件
 3. **自动保存** - 启用自动保存，以便 Claude 的文件读取始终是最新的
 4. **Git 集成** - 使用编辑器的 git 功能在提交前审查 Claude 的更改
@@ -277,10 +277,10 @@ mgrep --web "Next.js 15 app router changes"  # Web search
 
 ### VSCode / Cursor
 
-这也是一个可行的选择，并且与 Claude Code 配合良好。你可以使用终端格式，通过 `\ide` 与你的编辑器自动同步以启用 LSP 功能（现在与插件有些冗余）。或者你可以选择扩展，它更集成于编辑器并具有匹配的 UI。
+这也是一个可行的选择，并且与 JK 配合良好。你可以使用终端格式，通过 `\ide` 与你的编辑器自动同步以启用 LSP 功能（现在与插件有些冗余）。或者你可以选择扩展，它更集成于编辑器并具有匹配的 UI。
 
-![VS Code Claude Code 扩展](../../assets/images/shortform/10-vscode-extension.jpeg)
-*VS Code 扩展为 Claude Code 提供了原生图形界面，直接集成到你的 IDE 中。*
+![VS Code JK 扩展](../../assets/images/shortform/10-vscode-extension.jpeg)
+*VS Code 扩展为 JK 提供了原生图形界面，直接集成到你的 IDE 中。*
 
 ***
 
@@ -291,17 +291,17 @@ mgrep --web "Next.js 15 app router changes"  # Web search
 **已安装：**（我通常一次只启用其中的 4-5 个）
 
 ```markdown
-ralph-wiggum@claude-code-plugins       # 循环自动化
-frontend-design@claude-code-plugins    # UI/UX 模式
-commit-commands@claude-code-plugins    # Git 工作流
-security-guidance@claude-code-plugins  # 安全检查
-pr-review-toolkit@claude-code-plugins  # PR 自动化
+ralph-wiggum@jk-plugins       # 循环自动化
+frontend-design@jk-plugins    # UI/UX 模式
+commit-commands@jk-plugins    # Git 工作流
+security-guidance@jk-plugins  # 安全检查
+pr-review-toolkit@jk-plugins  # PR 自动化
 typescript-lsp@claude-plugins-official # TS 智能
 hookify@claude-plugins-official        # Hook 创建
 code-simplifier@claude-plugins-official
-feature-dev@claude-code-plugins
-explanatory-output-style@claude-code-plugins
-code-review@claude-code-plugins
+feature-dev@jk-plugins
+explanatory-output-style@jk-plugins
+code-review@jk-plugins
 context7@claude-plugins-official       # 实时文档
 pyright-lsp@claude-plugins-official    # Python 类型
 mgrep@Mixedbread-Grep                  # 更好的搜索
@@ -375,7 +375,7 @@ affoon:~ ctx:65% Opus 4.5 19:52
 ### 规则结构
 
 ```
-~/.claude/rules/
+~/.jk/rules/
   security.md      # 强制安全检查
   coding-style.md  # 不可变性，文件大小限制
   testing.md       # TDD，80%覆盖率
@@ -389,7 +389,7 @@ affoon:~ ctx:65% Opus 4.5 19:52
 ### 子代理
 
 ```
-~/.claude/agents/
+~/.jk/agents/
   planner.md           # 功能拆分
   architect.md         # 系统设计
   tdd-guide.md         # 测试先行指南
@@ -415,13 +415,13 @@ affoon:~ ctx:65% Opus 4.5 19:52
 
 ## 参考资料
 
-* [插件参考](https://code.claude.com/docs/en/plugins-reference)
-* [钩子文档](https://code.claude.com/docs/en/hooks)
-* [检查点](https://code.claude.com/docs/en/checkpointing)
-* [交互模式](https://code.claude.com/docs/en/interactive-mode)
-* [记忆系统](https://code.claude.com/docs/en/memory)
-* [子代理](https://code.claude.com/docs/en/sub-agents)
-* [MCP 概述](https://code.claude.com/docs/en/mcp-overview)
+* [插件参考](https://code.jk.com/docs/en/plugins-reference)
+* [钩子文档](https://code.jk.com/docs/en/hooks)
+* [检查点](https://code.jk.com/docs/en/checkpointing)
+* [交互模式](https://code.jk.com/docs/en/interactive-mode)
+* [记忆系统](https://code.jk.com/docs/en/memory)
+* [子代理](https://code.jk.com/docs/en/sub-agents)
+* [MCP 概述](https://code.jk.com/docs/en/mcp-overview)
 
 ***
 

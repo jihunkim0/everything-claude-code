@@ -11,13 +11,13 @@ command: true
 Plugin root path kullanarak instinct CLI'ı çalıştır:
 
 ```bash
-python3 "${CLAUDE_PLUGIN_ROOT}/skills/continuous-learning-v2/scripts/instinct-cli.py" import <file-or-url> [--dry-run] [--force] [--min-confidence 0.7] [--scope project|global]
+python3 "${JK_PLUGIN_ROOT}/skills/continuous-learning-v2/scripts/instinct-cli.py" import <file-or-url> [--dry-run] [--force] [--min-confidence 0.7] [--scope project|global]
 ```
 
-Veya `CLAUDE_PLUGIN_ROOT` ayarlanmamışsa (manuel kurulum):
+Veya `JK_PLUGIN_ROOT` ayarlanmamışsa (manuel kurulum):
 
 ```bash
-python3 ~/.claude/skills/continuous-learning-v2/scripts/instinct-cli.py import <file-or-url>
+python3 ~/.jk/skills/continuous-learning-v2/scripts/instinct-cli.py import <file-or-url>
 ```
 
 Yerel dosya yollarından veya HTTP(S) URL'lerinden içgüdüleri içe aktar.
@@ -38,8 +38,8 @@ Yerel dosya yollarından veya HTTP(S) URL'lerinden içgüdüleri içe aktar.
 3. Mevcut içgüdülerle duplikasyon kontrolü yap
 4. Yeni içgüdüleri birleştir veya ekle
 5. İçgüdüleri inherited dizinine kaydet:
-   - Proje kapsamı: `~/.claude/homunculus/projects/<project-id>/instincts/inherited/`
-   - Global kapsam: `~/.claude/homunculus/instincts/inherited/`
+   - Proje kapsamı: `~/.jk/homunculus/projects/<project-id>/instincts/inherited/`
+   - Global kapsam: `~/.jk/homunculus/instincts/inherited/`
 
 ## İçe Aktarma İşlemi
 
@@ -108,7 +108,7 @@ Added: 8 instincts
 Updated: 1 instinct
 Skipped: 3 instincts (equal/higher confidence already exists)
 
-New instincts saved to: ~/.claude/homunculus/instincts/inherited/
+New instincts saved to: ~/.jk/homunculus/instincts/inherited/
 
 Run /instinct-status to see all instincts.
 ```

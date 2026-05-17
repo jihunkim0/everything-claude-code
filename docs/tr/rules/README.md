@@ -1,6 +1,6 @@
 # Kurallar (Rules)
 
-Claude Code için kodlama kuralları ve en iyi uygulamalar.
+JK için kodlama kuralları ve en iyi uygulamalar.
 
 ## Dizin Yapısı
 
@@ -50,7 +50,7 @@ Go projeleri için özel kurallar:
 
 ## Kullanım
 
-Bu kurallar Claude Code tarafından otomatik olarak yüklenir ve uygulanır. Kurallar:
+Bu kurallar JK tarafından otomatik olarak yüklenir ve uygulanır. Kurallar:
 
 1. **Dile bağımsız** - `common/` dizinindeki kurallar tüm projeler için geçerlidir
 2. **Dile özgü** - İlgili dil dizinindeki kurallar (typescript/, python/, golang/) common kuralları genişletir

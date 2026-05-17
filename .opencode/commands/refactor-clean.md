@@ -1,6 +1,6 @@
 ---
 description: Remove dead code and consolidate duplicates
-agent: everything-claude-code:refactor-cleaner
+agent: everything-jk:refactor-cleaner
 subtask: true
 ---
 

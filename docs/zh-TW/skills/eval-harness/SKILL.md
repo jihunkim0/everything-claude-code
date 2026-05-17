@@ -1,12 +1,12 @@
 ---
 name: eval-harness
-description: Formal evaluation framework for Claude Code sessions implementing eval-driven development (EDD) principles
+description: Formal evaluation framework for JK sessions implementing eval-driven development (EDD) principles
 tools: Read, Write, Edit, Bash, Grep, Glob
 ---
 
 # Eval Harness 技能
 
-Claude Code 工作階段的正式評估框架，實作 eval 驅動開發（EDD）原則。
+JK 工作階段的正式評估框架，實作 eval 驅動開發（EDD）原則。
 
 ## 理念
 
@@ -159,7 +159,7 @@ EVAL 報告：feature-xyz
 ```
 /eval define feature-name
 ```
-在 `.claude/evals/feature-name.md` 建立 eval 定義檔案
+在 `.jk/evals/feature-name.md` 建立 eval 定義檔案
 
 ### 實作期間
 ```
@@ -177,7 +177,7 @@ EVAL 報告：feature-xyz
 
 在專案中儲存 evals：
 ```
-.claude/
+.jk/
   evals/
     feature-xyz.md      # Eval 定義
     feature-xyz.log     # Eval 執行歷史

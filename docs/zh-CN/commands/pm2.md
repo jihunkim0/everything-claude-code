@@ -36,7 +36,7 @@
 project/
 ├── ecosystem.config.cjs              # PM2 配置文件
 ├── {backend}/start.cjs               # Python 包装器（如适用）
-└── .claude/
+└── .jk/
     ├── commands/
     │   ├── pm2-all.md                # 启动所有 + 监控
     │   ├── pm2-all-stop.md           # 停止所有
@@ -212,8 +212,8 @@ pm2 monit
 1. 扫描项目服务
 2. 生成 `ecosystem.config.cjs`
 3. 为 Python 服务生成 `{backend}/start.cjs`（如果适用）
-4. 在 `.claude/commands/` 中生成命令文件
-5. 在 `.claude/scripts/` 中生成脚本文件
+4. 在 `.jk/commands/` 中生成命令文件
+5. 在 `.jk/scripts/` 中生成脚本文件
 6. **更新项目 CLAUDE.md**，添加 PM2 信息（见下文）
 7. **显示完成摘要**，包含终端命令
 

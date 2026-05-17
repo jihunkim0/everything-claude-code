@@ -8,7 +8,7 @@ origin: community
 
 ## 使用时机
 
-当需要调度多个 Claude Code 智能体并行处理编码任务时使用此技能。每个智能体在独立的 git worktree 中运行，并配备全套工具。
+当需要调度多个 JK 智能体并行处理编码任务时使用此技能。每个智能体在独立的 git worktree 中运行，并配备全套工具。
 
 需要连接一个通过 MCP 运行的 Claude DevFleet 实例：
 

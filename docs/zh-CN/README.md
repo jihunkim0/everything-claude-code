@@ -1,13 +1,13 @@
 **语言：** [English](../../README.md) | [Português (Brasil)](../pt-BR/README.md) | [简体中文](../../README.zh-CN.md) | [繁體中文](../zh-TW/README.md) | [日本語](../ja-JP/README.md) | [한국어](../ko-KR/README.md) | [Türkçe](../tr/README.md)
 
-# Everything Claude Code
+# Everything JK
 
-[![Stars](https://img.shields.io/github/stars/affaan-m/everything-claude-code?style=flat)](https://github.com/affaan-m/everything-claude-code/stargazers)
-[![Forks](https://img.shields.io/github/forks/affaan-m/everything-claude-code?style=flat)](https://github.com/affaan-m/everything-claude-code/network/members)
-[![Contributors](https://img.shields.io/github/contributors/affaan-m/everything-claude-code?style=flat)](https://github.com/affaan-m/everything-claude-code/graphs/contributors)
-[![npm ecc-universal](https://img.shields.io/npm/dw/ecc-universal?label=ecc-universal%20weekly%20downloads\&logo=npm)](https://www.npmjs.com/package/ecc-universal)
-[![npm ecc-agentshield](https://img.shields.io/npm/dw/ecc-agentshield?label=ecc-agentshield%20weekly%20downloads\&logo=npm)](https://www.npmjs.com/package/ecc-agentshield)
-[![GitHub App Install](https://img.shields.io/badge/GitHub%20App-150%20installs-2ea44f?logo=github)](https://github.com/marketplace/ecc-tools)
+[![Stars](https://img.shields.io/github/stars/affaan-m/everything-jk?style=flat)](https://github.com/affaan-m/everything-jk/stargazers)
+[![Forks](https://img.shields.io/github/forks/affaan-m/everything-jk?style=flat)](https://github.com/affaan-m/everything-jk/network/members)
+[![Contributors](https://img.shields.io/github/contributors/affaan-m/everything-jk?style=flat)](https://github.com/affaan-m/everything-jk/graphs/contributors)
+[![npm jk-universal](https://img.shields.io/npm/dw/jk-universal?label=jk-universal%20weekly%20downloads\&logo=npm)](https://www.npmjs.com/package/jk-universal)
+[![npm jk-agentshield](https://img.shields.io/npm/dw/jk-agentshield?label=jk-agentshield%20weekly%20downloads\&logo=npm)](https://www.npmjs.com/package/jk-agentshield)
+[![GitHub App Install](https://img.shields.io/badge/GitHub%20App-150%20installs-2ea44f?logo=github)](https://github.com/marketplace/jk-tools)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Shell](https://img.shields.io/badge/-Shell-4EAA25?logo=gnu-bash\&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/-TypeScript-3178C6?logo=typescript\&logoColor=white)
@@ -35,7 +35,7 @@
 
 不仅仅是配置。一个完整的系统：技能、本能、内存优化、持续学习、安全扫描以及研究优先的开发。经过 10 多个月的密集日常使用和构建真实产品的经验，演进出生产就绪的智能体、钩子、命令、规则和 MCP 配置。
 
-适用于 **Claude Code**、**Codex**、**Cursor**、**OpenCode**、**Gemini** 以及其他 AI 智能体平台。
+适用于 **JK**、**Codex**、**Cursor**、**OpenCode**、**Gemini** 以及其他 AI 智能体平台。
 
 ***
 
@@ -95,12 +95,12 @@
 
 ### v1.8.0 — 平台性能系统（2026 年 3 月）
 
-* **平台优先发布** — ECC 现在被明确构建为一个智能体平台性能系统，而不仅仅是一个配置包。
+* **平台优先发布** — JK 现在被明确构建为一个智能体平台性能系统，而不仅仅是一个配置包。
 * **钩子可靠性大修** — SessionStart 根回退、Stop 阶段会话摘要，以及用基于脚本的钩子替换脆弱的单行内联钩子。
-* **钩子运行时控制** — `ECC_HOOK_PROFILE=minimal|standard|strict` 和 `ECC_DISABLED_HOOKS=...` 用于运行时门控，无需编辑钩子文件。
+* **钩子运行时控制** — `JK_HOOK_PROFILE=minimal|standard|strict` 和 `JK_DISABLED_HOOKS=...` 用于运行时门控，无需编辑钩子文件。
 * **新平台命令** — `/harness-audit`、`/loop-start`、`/loop-status`、`/quality-gate`、`/model-route`。
 * **NanoClaw v2** — 模型路由、技能热加载、会话分支/搜索/导出/压缩/指标。
-* **跨平台一致性** — 在 Claude Code、Cursor、OpenCode 和 Codex 应用/CLI 中行为更加统一。
+* **跨平台一致性** — 在 JK、Cursor、OpenCode 和 Codex 应用/CLI 中行为更加统一。
 * **997 项内部测试通过** — 钩子/运行时重构和兼容性更新后，完整套件全部通过。
 
 ### v1.7.0 — 跨平台扩展与演示文稿生成器（2026年2月）
@@ -115,14 +115,14 @@
 
 * **Codex CLI 支持** — 新的 `/codex-setup` 命令生成 `codex.md` 以实现 OpenAI Codex CLI 兼容性
 * **7个新技能** — `search-first`、`swift-actor-persistence`、`swift-protocol-di-testing`、`regex-vs-llm-structured-text`、`content-hash-cache-pattern`、`cost-aware-llm-pipeline`、`skill-stocktake`
-* **AgentShield 集成** — `/security-scan` 技能直接从 Claude Code 运行 AgentShield；1282 项测试，102 条规则
-* **GitHub 市场** — ECC Tools GitHub 应用已在 [github.com/marketplace/ecc-tools](https://github.com/marketplace/ecc-tools) 上线，提供免费/专业/企业版
+* **AgentShield 集成** — `/security-scan` 技能直接从 JK 运行 AgentShield；1282 项测试，102 条规则
+* **GitHub 市场** — JK Tools GitHub 应用已在 [github.com/marketplace/jk-tools](https://github.com/marketplace/jk-tools) 上线，提供免费/专业/企业版
 * **合并了 30+ 个社区 PR** — 来自 6 种语言的 30 位贡献者的贡献
 * **978项内部测试** — 在代理、技能、命令、钩子和规则方面扩展了验证套件
 
 ### v1.4.1 — 错误修复 (2026年2月)
 
-* **修复了直觉导入内容丢失问题** — `parse_instinct_file()` 在 `/instinct-import` 期间会静默丢弃 frontmatter 之后的所有内容（Action, Evidence, Examples 部分）。已由社区贡献者 @ericcai0814 修复 ([#148](https://github.com/affaan-m/everything-claude-code/issues/148), [#161](https://github.com/affaan-m/everything-claude-code/pull/161))
+* **修复了直觉导入内容丢失问题** — `parse_instinct_file()` 在 `/instinct-import` 期间会静默丢弃 frontmatter 之后的所有内容（Action, Evidence, Examples 部分）。已由社区贡献者 @ericcai0814 修复 ([#148](https://github.com/affaan-m/everything-jk/issues/148), [#161](https://github.com/affaan-m/everything-jk/pull/161))
 
 ### v1.4.0 — 多语言规则、安装向导 & PM2 (2026年2月)
 
@@ -146,7 +146,7 @@
 * **会话管理** — `/sessions` 命令用于查看会话历史
 * **持续学习 v2** — 基于直觉的学习，带有置信度评分、导入/导出、进化
 
-完整的更新日志请参见 [Releases](https://github.com/affaan-m/everything-claude-code/releases)。
+完整的更新日志请参见 [Releases](https://github.com/affaan-m/everything-jk/releases)。
 
 ***
 
@@ -158,46 +158,46 @@
 
 ```bash
 # Add marketplace
-/plugin marketplace add https://github.com/affaan-m/everything-claude-code
+/plugin marketplace add https://github.com/affaan-m/everything-jk
 
 # Install plugin
-/plugin install everything-claude-code@everything-claude-code
+/plugin install everything-jk@everything-jk
 ```
 
 ### 步骤 2：安装规则（必需）
 
-> WARNING: **重要提示：** Claude Code 插件无法自动分发 `rules`。
+> WARNING: **重要提示：** JK 插件无法自动分发 `rules`。
 >
-> 如果你已经通过 `/plugin install` 安装了 ECC，**不要再运行 `./install.sh --profile full`、`.\install.ps1 --profile full` 或 `npx ecc-install --profile full`**。插件已经会自动加载 ECC 的技能、命令和 hooks；此时再执行完整安装，会把同一批内容再次复制到用户目录，导致技能重复以及运行时行为重复。
+> 如果你已经通过 `/plugin install` 安装了 JK，**不要再运行 `./install.sh --profile full`、`.\install.ps1 --profile full` 或 `npx jk-install --profile full`**。插件已经会自动加载 JK 的技能、命令和 hooks；此时再执行完整安装，会把同一批内容再次复制到用户目录，导致技能重复以及运行时行为重复。
 >
-> 对于插件安装路径，请只手动复制你需要的 `rules/` 目录。只有在你完全不走插件安装、而是选择“纯手动安装 ECC”时，才应该使用完整安装器。
+> 对于插件安装路径，请只手动复制你需要的 `rules/` 目录。只有在你完全不走插件安装、而是选择“纯手动安装 JK”时，才应该使用完整安装器。
 
 ```bash
 # Clone the repo first
-git clone https://github.com/affaan-m/everything-claude-code.git
-cd everything-claude-code
+git clone https://github.com/affaan-m/everything-jk.git
+cd everything-jk
 
 # Install dependencies (pick your package manager)
 npm install        # or: pnpm install | yarn install | bun install
 
 # Plugin install path: copy rules only
-mkdir -p ~/.claude/rules
-cp -R rules/common ~/.claude/rules/
-cp -R rules/typescript ~/.claude/rules/
+mkdir -p ~/.jk/rules
+cp -R rules/common ~/.jk/rules/
+cp -R rules/typescript ~/.jk/rules/
 
-# Fully manual ECC install path (do this instead of /plugin install)
+# Fully manual JK install path (do this instead of /plugin install)
 # ./install.sh --profile full
 ```
 
 ```powershell
 # Windows PowerShell
-New-Item -ItemType Directory -Force -Path "$HOME/.claude/rules" | Out-Null
-Copy-Item -Recurse rules/common "$HOME/.claude/rules/"
-Copy-Item -Recurse rules/typescript "$HOME/.claude/rules/"
+New-Item -ItemType Directory -Force -Path "$HOME/.jk/rules" | Out-Null
+Copy-Item -Recurse rules/common "$HOME/.jk/rules/"
+Copy-Item -Recurse rules/typescript "$HOME/.jk/rules/"
 
-# Fully manual ECC install path (do this instead of /plugin install)
+# Fully manual JK install path (do this instead of /plugin install)
 # .\install.ps1 --profile full
-# npx ecc-install --profile full
+# npx jk-install --profile full
 ```
 
 手动安装说明请参阅 `rules/` 文件夹中的 README。
@@ -212,7 +212,7 @@ Copy-Item -Recurse rules/typescript "$HOME/.claude/rules/"
 # /plan "Add user authentication"
 
 # Check available commands
-/plugin list everything-claude-code@everything-claude-code
+/plugin list everything-jk@everything-jk
 ```
 
 **搞定！** 你现在可以使用 48 个智能体、184 项技能和 79 个命令了。
@@ -227,18 +227,18 @@ Copy-Item -Recurse rules/typescript "$HOME/.claude/rules/"
 
 插件会自动检测您首选的包管理器（npm、pnpm、yarn 或 bun），优先级如下：
 
-1. **环境变量**：`CLAUDE_PACKAGE_MANAGER`
-2. **项目配置**：`.claude/package-manager.json`
+1. **环境变量**：`JK_PACKAGE_MANAGER`
+2. **项目配置**：`.jk/package-manager.json`
 3. **package.json**：`packageManager` 字段
 4. **锁文件**：从 package-lock.json、yarn.lock、pnpm-lock.yaml 或 bun.lockb 检测
-5. **全局配置**：`~/.claude/package-manager.json`
+5. **全局配置**：`~/.jk/package-manager.json`
 6. **回退方案**：第一个可用的包管理器
 
 要设置您首选的包管理器：
 
 ```bash
 # Via environment variable
-export CLAUDE_PACKAGE_MANAGER=pnpm
+export JK_PACKAGE_MANAGER=pnpm
 
 # Via global config
 node scripts/setup-package-manager.js --global pnpm
@@ -250,7 +250,7 @@ node scripts/setup-package-manager.js --project bun
 node scripts/setup-package-manager.js --detect
 ```
 
-或者在 Claude Code 中使用 `/setup-pm` 命令。
+或者在 JK 中使用 `/setup-pm` 命令。
 
 ### 钩子运行时控制
 
@@ -258,21 +258,21 @@ node scripts/setup-package-manager.js --detect
 
 ```bash
 # Hook strictness profile (default: standard)
-export ECC_HOOK_PROFILE=standard
+export JK_HOOK_PROFILE=standard
 
 # Comma-separated hook IDs to disable
-export ECC_DISABLED_HOOKS="pre:bash:tmux-reminder,post:edit:typecheck"
+export JK_DISABLED_HOOKS="pre:bash:tmux-reminder,post:edit:typecheck"
 ```
 
 ***
 
 ## 包含内容
 
-此仓库是一个 **Claude Code 插件** - 可以直接安装或手动复制组件。
+此仓库是一个 **JK 插件** - 可以直接安装或手动复制组件。
 
 ```
-everything-claude-code/
-|-- .claude-plugin/   # 插件和市场清单
+everything-jk/
+|-- .jk-plugin/   # 插件和市场清单
 |   |-- plugin.json         # 插件元数据和组件路径
 |   |-- marketplace.json    # 用于 /plugin marketplace add 的市场目录
 |
@@ -405,7 +405,7 @@ everything-claude-code/
 |   |-- update-codemaps.md  # /update-codemaps - 更新代码映射
 |   |-- python-review.md    # /python-review - Python 代码审查（新增）
 |
-|-- rules/            # 必须遵循的规则（复制到 ~/.claude/rules/）
+|-- rules/            # 必须遵循的规则（复制到 ~/.jk/rules/）
 |   |-- README.md            # 结构说明与安装指南
 |   |-- common/              # 与语言无关的原则
 |   |   |-- coding-style.md    # 不可变性与文件组织
@@ -471,7 +471,7 @@ everything-claude-code/
 
 ### 技能创建器
 
-从您的仓库生成 Claude Code 技能的两种方式：
+从您的仓库生成 JK 技能的两种方式：
 
 #### 选项 A：本地分析（内置）
 
@@ -499,28 +499,28 @@ everything-claude-code/
 
 两种选项都会创建：
 
-* **SKILL.md 文件** - 可供 Claude Code 使用的即用型技能
+* **SKILL.md 文件** - 可供 JK 使用的即用型技能
 * **Instinct 集合** - 用于 continuous-learning-v2
 * **模式提取** - 从您的提交历史中学习
 
 ### AgentShield — 安全审计器
 
-> 在 Claude Code 黑客马拉松（Cerebral Valley x Anthropic，2026年2月）上构建。1282 项测试，98% 覆盖率，102 条静态分析规则。
+> 在 JK 黑客马拉松（Cerebral Valley x Anthropic，2026年2月）上构建。1282 项测试，98% 覆盖率，102 条静态分析规则。
 
-扫描您的 Claude Code 配置，查找漏洞、错误配置和注入风险。
+扫描您的 JK 配置，查找漏洞、错误配置和注入风险。
 
 ```bash
 # Quick scan (no install needed)
-npx ecc-agentshield scan
+npx jk-agentshield scan
 
 # Auto-fix safe issues
-npx ecc-agentshield scan --fix
+npx jk-agentshield scan --fix
 
 # Deep analysis with three Opus 4.6 agents
-npx ecc-agentshield scan --opus --stream
+npx jk-agentshield scan --opus --stream
 
 # Generate secure config from scratch
-npx ecc-agentshield init
+npx jk-agentshield init
 ```
 
 **它扫描什么：** CLAUDE.md、settings.json、MCP 配置、钩子、代理定义以及 5 个类别的技能 —— 密钥检测（14 种模式）、权限审计、钩子注入分析、MCP 服务器风险剖析和代理配置审查。
@@ -529,9 +529,9 @@ npx ecc-agentshield init
 
 **输出格式：** 终端（按颜色分级的 A-F）、JSON（CI 管道）、Markdown、HTML。在关键发现时退出代码 2，用于构建门控。
 
-在 Claude Code 中使用 `/security-scan` 来运行它，或者通过 [GitHub Action](https://github.com/affaan-m/agentshield) 添加到 CI。
+在 JK 中使用 `/security-scan` 来运行它，或者通过 [GitHub Action](https://github.com/affaan-m/agentshield) 添加到 CI。
 
-[GitHub](https://github.com/affaan-m/agentshield) | [npm](https://www.npmjs.com/package/ecc-agentshield)
+[GitHub](https://github.com/affaan-m/agentshield) | [npm](https://www.npmjs.com/package/jk-agentshield)
 
 ### Plankton — 编写时代码质量强制执行
 
@@ -554,11 +554,11 @@ Plankton（致谢：@alxfazio）是用于编写时代码质量强制执行的推
 
 ## 要求
 
-### Claude Code CLI 版本
+### JK CLI 版本
 
 **最低版本：v2.1.0 或更高版本**
 
-此插件需要 Claude Code CLI v2.1.0+，因为插件系统处理钩子的方式发生了变化。
+此插件需要 JK CLI v2.1.0+，因为插件系统处理钩子的方式发生了变化。
 
 检查您的版本：
 
@@ -568,15 +568,15 @@ claude --version
 
 ### 重要提示：钩子自动加载行为
 
-> WARNING: **对于贡献者：** 请勿向 `.claude-plugin/plugin.json` 添加 `"hooks"` 字段。这由回归测试强制执行。
+> WARNING: **对于贡献者：** 请勿向 `.jk-plugin/plugin.json` 添加 `"hooks"` 字段。这由回归测试强制执行。
 
-Claude Code v2.1+ **会自动加载** 任何已安装插件中的 `hooks/hooks.json`（按约定）。在 `plugin.json` 中显式声明会导致重复检测错误：
+JK v2.1+ **会自动加载** 任何已安装插件中的 `hooks/hooks.json`（按约定）。在 `plugin.json` 中显式声明会导致重复检测错误：
 
 ```
 重复的钩子文件检测到：./hooks/hooks.json 解析到已加载的文件
 ```
 
-**历史背景：** 这已导致此仓库中多次修复/还原循环（[#29](https://github.com/affaan-m/everything-claude-code/issues/29), [#52](https://github.com/affaan-m/everything-claude-code/issues/52), [#103](https://github.com/affaan-m/everything-claude-code/issues/103)）。Claude Code 版本之间的行为发生了变化，导致了混淆。我们现在有一个回归测试来防止这种情况再次发生。
+**历史背景：** 这已导致此仓库中多次修复/还原循环（[#29](https://github.com/affaan-m/everything-jk/issues/29), [#52](https://github.com/affaan-m/everything-jk/issues/52), [#103](https://github.com/affaan-m/everything-jk/issues/103)）。JK 版本之间的行为发生了变化，导致了混淆。我们现在有一个回归测试来防止这种情况再次发生。
 
 ***
 
@@ -584,17 +584,17 @@ Claude Code v2.1+ **会自动加载** 任何已安装插件中的 `hooks/hooks.j
 
 ### 选项 1：作为插件安装（推荐）
 
-使用此仓库的最简单方式 - 作为 Claude Code 插件安装：
+使用此仓库的最简单方式 - 作为 JK 插件安装：
 
 ```bash
 # Add this repo as a marketplace
-/plugin marketplace add https://github.com/affaan-m/everything-claude-code
+/plugin marketplace add https://github.com/affaan-m/everything-jk
 
 # Install the plugin
-/plugin install everything-claude-code
+/plugin install everything-jk
 ```
 
-或者直接添加到您的 `~/.claude/settings.json`：
+或者直接添加到您的 `~/.jk/settings.json`：
 
 ```json
 {
@@ -602,36 +602,36 @@ Claude Code v2.1+ **会自动加载** 任何已安装插件中的 `hooks/hooks.j
     "ecc": {
       "source": {
         "source": "github",
-        "repo": "affaan-m/everything-claude-code"
+        "repo": "affaan-m/everything-jk"
       }
     }
   },
   "enabledPlugins": {
-    "everything-claude-code@everything-claude-code": true
+    "everything-jk@everything-jk": true
   }
 }
 ```
 
 这将使您能够立即访问所有命令、代理、技能和钩子。
 
-> **注意：** Claude Code 插件系统不支持通过插件分发 `rules` ([上游限制](https://code.claude.com/docs/en/plugins-reference))。您需要手动安装规则：
+> **注意：** JK 插件系统不支持通过插件分发 `rules` ([上游限制](https://code.jk.com/docs/en/plugins-reference))。您需要手动安装规则：
 >
 > ```bash
 > # 首先克隆仓库
-> git clone https://github.com/affaan-m/everything-claude-code.git
+> git clone https://github.com/affaan-m/everything-jk.git
 >
 > # 选项 A：用户级规则（适用于所有项目）
-> mkdir -p ~/.claude/rules
-> cp -r everything-claude-code/rules/common/* ~/.claude/rules/
-> cp -r everything-claude-code/rules/typescript/* ~/.claude/rules/   # 选择您的技术栈
-> cp -r everything-claude-code/rules/python/* ~/.claude/rules/
-> cp -r everything-claude-code/rules/golang/* ~/.claude/rules/
-> cp -r everything-claude-code/rules/php/* ~/.claude/rules/
+> mkdir -p ~/.jk/rules
+> cp -r everything-jk/rules/common/* ~/.jk/rules/
+> cp -r everything-jk/rules/typescript/* ~/.jk/rules/   # 选择您的技术栈
+> cp -r everything-jk/rules/python/* ~/.jk/rules/
+> cp -r everything-jk/rules/golang/* ~/.jk/rules/
+> cp -r everything-jk/rules/php/* ~/.jk/rules/
 >
 > # 选项 B：项目级规则（仅适用于当前项目）
-> mkdir -p .claude/rules
-> cp -r everything-claude-code/rules/common/* .claude/rules/
-> cp -r everything-claude-code/rules/typescript/* .claude/rules/     # 选择您的技术栈
+> mkdir -p .jk/rules
+> cp -r everything-jk/rules/common/* .jk/rules/
+> cp -r everything-jk/rules/typescript/* .jk/rules/     # 选择您的技术栈
 > ```
 
 ***
@@ -642,39 +642,39 @@ Claude Code v2.1+ **会自动加载** 任何已安装插件中的 `hooks/hooks.j
 
 ```bash
 # Clone the repo
-git clone https://github.com/affaan-m/everything-claude-code.git
+git clone https://github.com/affaan-m/everything-jk.git
 
 # Copy agents to your Claude config
-cp everything-claude-code/agents/*.md ~/.claude/agents/
+cp everything-jk/agents/*.md ~/.jk/agents/
 
 # Copy rules (common + language-specific)
-cp -r everything-claude-code/rules/common/* ~/.claude/rules/
-cp -r everything-claude-code/rules/typescript/* ~/.claude/rules/   # pick your stack
-cp -r everything-claude-code/rules/python/* ~/.claude/rules/
-cp -r everything-claude-code/rules/golang/* ~/.claude/rules/
-cp -r everything-claude-code/rules/php/* ~/.claude/rules/
+cp -r everything-jk/rules/common/* ~/.jk/rules/
+cp -r everything-jk/rules/typescript/* ~/.jk/rules/   # pick your stack
+cp -r everything-jk/rules/python/* ~/.jk/rules/
+cp -r everything-jk/rules/golang/* ~/.jk/rules/
+cp -r everything-jk/rules/php/* ~/.jk/rules/
 
 # Copy commands
-cp everything-claude-code/commands/*.md ~/.claude/commands/
+cp everything-jk/commands/*.md ~/.jk/commands/
 
 # Copy skills (core vs niche)
 # Recommended (new users): core/general skills only
-cp -r everything-claude-code/.agents/skills/* ~/.claude/skills/
-cp -r everything-claude-code/skills/search-first ~/.claude/skills/
+cp -r everything-jk/.agents/skills/* ~/.jk/skills/
+cp -r everything-jk/skills/search-first ~/.jk/skills/
 
 # Optional: add niche/framework-specific skills only when needed
 # for s in django-patterns django-tdd laravel-patterns springboot-patterns; do
-# cp -r everything-claude-code/skills/$s ~/.claude/skills/
+# cp -r everything-jk/skills/$s ~/.jk/skills/
 # done
 ```
 
 #### 将钩子添加到 settings.json
 
-将 `hooks/hooks.json` 中的钩子复制到你的 `~/.claude/settings.json`。
+将 `hooks/hooks.json` 中的钩子复制到你的 `~/.jk/settings.json`。
 
 #### 配置 MCPs
 
-将 `mcp-configs/mcp-servers.json` 中所需的 MCP 服务器复制到你的 `~/.claude.json`。
+将 `mcp-configs/mcp-servers.json` 中所需的 MCP 服务器复制到你的 `~/.jk.json`。
 
 **重要：** 将 `YOUR_*_HERE` 占位符替换为你实际的 API 密钥。
 
@@ -799,7 +799,7 @@ rules/
 <summary><b>如何检查已安装的代理/命令？</b></summary>
 
 ```bash
-/plugin list everything-claude-code@everything-claude-code
+/plugin list everything-jk@everything-jk
 ```
 
 这会显示插件中所有可用的代理、命令和技能。
@@ -809,18 +809,18 @@ rules/
 <details>
 <summary><b>我的钩子不工作 / 我看到“重复钩子文件”错误</b></summary>
 
-这是最常见的问题。**不要在 `.claude-plugin/plugin.json` 中添加 `"hooks"` 字段。** Claude Code v2.1+ 会自动从已安装的插件加载 `hooks/hooks.json`。显式声明它会导致重复检测错误。参见 [#29](https://github.com/affaan-m/everything-claude-code/issues/29), [#52](https://github.com/affaan-m/everything-claude-code/issues/52), [#103](https://github.com/affaan-m/everything-claude-code/issues/103)。
+这是最常见的问题。**不要在 `.jk-plugin/plugin.json` 中添加 `"hooks"` 字段。** JK v2.1+ 会自动从已安装的插件加载 `hooks/hooks.json`。显式声明它会导致重复检测错误。参见 [#29](https://github.com/affaan-m/everything-jk/issues/29), [#52](https://github.com/affaan-m/everything-jk/issues/52), [#103](https://github.com/affaan-m/everything-jk/issues/103)。
 
 </details>
 
 <details>
-<summary><b>我能否在自定义API端点或模型网关上使用ECC与Claude Code？</b></summary>
+<summary><b>我能否在自定义API端点或模型网关上使用JK与JK？</b></summary>
 
-是的。ECC 不会硬编码 Anthropic 托管的传输设置。它通过 Claude Code 正常的 CLI/插件接口在本地运行，因此可以与以下系统配合工作：
+是的。JK 不会硬编码 Anthropic 托管的传输设置。它通过 JK 正常的 CLI/插件接口在本地运行，因此可以与以下系统配合工作：
 
-* Anthropic 托管的 Claude Code
-* 使用 `ANTHROPIC_BASE_URL` 和 `ANTHROPIC_AUTH_TOKEN` 的官方 Claude Code 网关设置
-* 兼容的自定义端点，这些端点能理解 Anthropic API 并符合 Claude Code 的预期
+* Anthropic 托管的 JK
+* 使用 `ANTHROPIC_BASE_URL` 和 `ANTHROPIC_AUTH_TOKEN` 的官方 JK 网关设置
+* 兼容的自定义端点，这些端点能理解 Anthropic API 并符合 JK 的预期
 
 最小示例：
 
@@ -830,12 +830,12 @@ export ANTHROPIC_AUTH_TOKEN=your-token
 claude
 ```
 
-如果您的网关重新映射模型名称，请在 Claude Code 中配置，而不是在 ECC 中。一旦 `claude` CLI 已经正常工作，ECC 的钩子、技能、命令和规则就与模型提供商无关。
+如果您的网关重新映射模型名称，请在 JK 中配置，而不是在 JK 中。一旦 `claude` CLI 已经正常工作，JK 的钩子、技能、命令和规则就与模型提供商无关。
 
 官方参考资料：
 
-* [Claude Code LLM 网关文档](https://docs.anthropic.com/en/docs/claude-code/llm-gateway)
-* [Claude Code 模型配置文档](https://docs.anthropic.com/en/docs/claude-code/model-config)
+* [JK LLM 网关文档](https://docs.anthropic.com/en/docs/jk/llm-gateway)
+* [JK 模型配置文档](https://docs.anthropic.com/en/docs/jk/model-config)
 
 </details>
 
@@ -847,7 +847,7 @@ claude
 **修复：** 按项目禁用未使用的 MCP：
 
 ```json
-// In your project's .claude/settings.json
+// In your project's .jk/settings.json
 {
   "disabledMcpServers": ["supabase", "railway", "vercel"]
 }
@@ -864,10 +864,10 @@ claude
 
 ```bash
 # Just agents
-cp everything-claude-code/agents/*.md ~/.claude/agents/
+cp everything-jk/agents/*.md ~/.jk/agents/
 
 # Just rules
-cp -r everything-claude-code/rules/common/* ~/.claude/rules/
+cp -r everything-jk/rules/common/* ~/.jk/rules/
 ```
 
 每个组件都是完全独立的。
@@ -877,13 +877,13 @@ cp -r everything-claude-code/rules/common/* ~/.claude/rules/
 <details>
 <summary><b>这能与 Cursor / OpenCode / Codex / Antigravity 一起使用吗？</b></summary>
 
-是的。ECC 是跨平台的：
+是的。JK 是跨平台的：
 
 * **Cursor**: 预翻译的配置位于 `.cursor/`。参见 [Cursor IDE 支持](#cursor-ide-支持)。
 * **OpenCode**: `.opencode/` 中的完整插件支持。参见 [OpenCode 支持](#opencode-支持)。
-* **Codex**: 对 macOS 应用和 CLI 的一流支持，带有适配器漂移防护和 SessionStart 回退。参见 PR [#257](https://github.com/affaan-m/everything-claude-code/pull/257)。
+* **Codex**: 对 macOS 应用和 CLI 的一流支持，带有适配器漂移防护和 SessionStart 回退。参见 PR [#257](https://github.com/affaan-m/everything-jk/pull/257)。
 * **Antigravity**: 为工作流、技能和扁平化规则紧密集成的设置，位于 `.agent/`。参见 [Antigravity 指南](../ANTIGRAVITY-GUIDE.md)。
-* **Claude Code**: 原生支持 — 这是主要目标。
+* **JK**: 原生支持 — 这是主要目标。
 
 </details>
 
@@ -942,7 +942,7 @@ node tests/hooks/hooks.test.js
 
 ## Cursor IDE 支持
 
-ECC 提供**完整的 Cursor IDE 支持**，包括为 Cursor 原生格式适配的钩子、规则、代理、技能、命令和 MCP 配置。
+JK 提供**完整的 Cursor IDE 支持**，包括为 Cursor 原生格式适配的钩子、规则、代理、技能、命令和 MCP 配置。
 
 ### 快速开始 (Cursor)
 
@@ -972,11 +972,11 @@ ECC 提供**完整的 Cursor IDE 支持**，包括为 Cursor 原生格式适配�
 
 ### 钩子架构（DRY 适配器模式）
 
-Cursor 的**钩子事件比 Claude Code 多**（20 对 8）。`.cursor/hooks/adapter.js` 模块将 Cursor 的 stdin JSON 转换为 Claude Code 的格式，允许重用现有的 `scripts/hooks/*.js` 而无需重复。
+Cursor 的**钩子事件比 JK 多**（20 对 8）。`.cursor/hooks/adapter.js` 模块将 Cursor 的 stdin JSON 转换为 JK 的格式，允许重用现有的 `scripts/hooks/*.js` 而无需重复。
 
 ```
 Cursor stdin JSON → adapter.js → transforms → scripts/hooks/*.js
-                                              (与 Claude Code 共享)
+                                              (与 JK 共享)
 ```
 
 关键钩子：
@@ -1003,7 +1003,7 @@ alwaysApply: false
 
 ## Codex macOS 应用 + CLI 支持
 
-ECC 为 macOS 应用和 CLI 提供 **一流的 Codex 支持**，包括参考配置、Codex 特定的 AGENTS.md 补充文档以及共享技能。
+JK 为 macOS 应用和 CLI 提供 **一流的 Codex 支持**，包括参考配置、Codex 特定的 AGENTS.md 补充文档以及共享技能。
 
 ### 快速开始（Codex 应用 + CLI）
 
@@ -1059,7 +1059,7 @@ Codex macOS 应用：
 
 ### 关键限制
 
-Codex **尚未提供与 Claude 风格同等的钩子执行功能**。ECC 在该平台上的强制执行是通过 `AGENTS.md`、可选的 `model_instructions_file` 覆盖以及沙箱/批准设置以指令方式实现的。
+Codex **尚未提供与 Claude 风格同等的钩子执行功能**。JK 在该平台上的强制执行是通过 `AGENTS.md`、可选的 `model_instructions_file` 覆盖以及沙箱/批准设置以指令方式实现的。
 
 ### 多代理支持
 
@@ -1070,7 +1070,7 @@ Codex **尚未提供与 Claude 风格同等的钩子执行功能**。ECC 在该�
 * 将每个角色指向 `.codex/agents/` 下的一个文件
 * 在 CLI 中使用 `/agent` 来检查或引导子代理
 
-ECC 附带了三个示例角色配置：
+JK 附带了三个示例角色配置：
 
 | 角色 | 目的 |
 |------|---------|
@@ -1082,7 +1082,7 @@ ECC 附带了三个示例角色配置：
 
 ## OpenCode 支持
 
-ECC 提供 **完整的 OpenCode 支持**，包括插件和钩子。
+JK 提供 **完整的 OpenCode 支持**，包括插件和钩子。
 
 ### 快速开始
 
@@ -1098,21 +1098,21 @@ opencode
 
 ### 功能对等
 
-| 功能特性 | Claude Code | OpenCode | 状态 |
+| 功能特性 | JK | OpenCode | 状态 |
 |---------|-------------|----------|--------|
-| 智能体 | PASS: 48 个 | PASS: 12 个 | **Claude Code 领先** |
-| 命令 | PASS: 79 个 | PASS: 31 个 | **Claude Code 领先** |
-| 技能 | PASS: 184 项 | PASS: 37 项 | **Claude Code 领先** |
+| 智能体 | PASS: 48 个 | PASS: 12 个 | **JK 领先** |
+| 命令 | PASS: 79 个 | PASS: 31 个 | **JK 领先** |
+| 技能 | PASS: 184 项 | PASS: 37 项 | **JK 领先** |
 | 钩子 | PASS: 8 种事件类型 | PASS: 11 种事件 | **OpenCode 更多！** |
-| 规则 | PASS: 29 条 | PASS: 13 条指令 | **Claude Code 领先** |
+| 规则 | PASS: 29 条 | PASS: 13 条指令 | **JK 领先** |
 | MCP 服务器 | PASS: 14 个 | PASS: 完整 | **完全对等** |
 | 自定义工具 | PASS: 通过钩子 | PASS: 6 个原生工具 | **OpenCode 更优** |
 
 ### 通过插件实现的钩子支持
 
-OpenCode 的插件系统比 Claude Code 更复杂，有 20 多种事件类型：
+OpenCode 的插件系统比 JK 更复杂，有 20 多种事件类型：
 
-| Claude Code 钩子 | OpenCode 插件事件 |
+| JK 钩子 | OpenCode 插件事件 |
 |-----------------|----------------------|
 | PreToolUse | `tool.execute.before` |
 | PostToolUse | `tool.execute.after` |
@@ -1171,28 +1171,28 @@ OpenCode 的插件系统比 Claude Code 更复杂，有 20 多种事件类型：
 **选项 1：直接使用**
 
 ```bash
-cd everything-claude-code
+cd everything-jk
 opencode
 ```
 
 **选项 2：作为 npm 包安装**
 
 ```bash
-npm install ecc-universal
+npm install jk-universal
 ```
 
 然后添加到您的 `opencode.json`：
 
 ```json
 {
-  "plugin": ["ecc-universal"]
+  "plugin": ["jk-universal"]
 }
 ```
 
-该 npm 插件条目启用了 ECC 发布的 OpenCode 插件模块（钩子/事件和插件工具）。
-它**不会**自动将 ECC 的完整命令/代理/指令目录添加到您的项目配置中。
+该 npm 插件条目启用了 JK 发布的 OpenCode 插件模块（钩子/事件和插件工具）。
+它**不会**自动将 JK 的完整命令/代理/指令目录添加到您的项目配置中。
 
-要获得完整的 ECC OpenCode 设置，您可以：
+要获得完整的 JK OpenCode 设置，您可以：
 
 * 在此仓库内运行 OpenCode，或者
 * 将捆绑的 `.opencode/` 配置资源复制到您的项目中，并在 `opencode.json` 中连接 `instructions`、`agent` 和 `command` 条目
@@ -1208,9 +1208,9 @@ npm install ecc-universal
 
 ## 跨工具功能对等
 
-ECC 是**第一个最大化利用每个主要 AI 编码工具的插件**。以下是每个平台的比较：
+JK 是**第一个最大化利用每个主要 AI 编码工具的插件**。以下是每个平台的比较：
 
-| 功能特性 | Claude Code | Cursor IDE | Codex CLI | OpenCode |
+| 功能特性 | JK | Cursor IDE | Codex CLI | OpenCode |
 |---------|------------|------------|-----------|----------|
 | **智能体** | 48 | 共享 (AGENTS.md) | 共享 (AGENTS.md) | 12 |
 | **命令** | 79 | 共享 | 基于指令 | 31 |
@@ -1229,15 +1229,15 @@ ECC 是**第一个最大化利用每个主要 AI 编码工具的插件**。以�
 **关键架构决策：**
 
 * **AGENTS.md** 在根目录是通用的跨工具文件（所有 4 个工具都能读取）
-* **DRY 适配器模式** 让 Cursor 可以重用 Claude Code 的钩子脚本而无需重复
-* **技能格式**（带有 YAML 前言的 SKILL.md）在 Claude Code、Codex 和 OpenCode 中都能工作
+* **DRY 适配器模式** 让 Cursor 可以重用 JK 的钩子脚本而无需重复
+* **技能格式**（带有 YAML 前言的 SKILL.md）在 JK、Codex 和 OpenCode 中都能工作
 * Codex 缺少钩子功能，通过 `AGENTS.md`、可选的 `model_instructions_file` 覆盖以及沙箱权限来弥补
 
 ***
 
 ## 背景
 
-我从实验性推出以来就一直在使用 Claude Code。在 2025 年 9 月，与 [@DRodriguezFX](https://x.com/DRodriguezFX) 一起使用 Claude Code 构建 [zenith.chat](https://zenith.chat)，赢得了 Anthropic x Forum Ventures 黑客马拉松。
+我从实验性推出以来就一直在使用 JK。在 2025 年 9 月，与 [@DRodriguezFX](https://x.com/DRodriguezFX) 一起使用 JK 构建 [zenith.chat](https://zenith.chat)，赢得了 Anthropic x Forum Ventures 黑客马拉松。
 
 这些配置已在多个生产应用程序中经过实战测试。
 
@@ -1250,18 +1250,18 @@ ECC 是**第一个最大化利用每个主要 AI 编码工具的插件**。以�
 
 ## 令牌优化
 
-如果不管理令牌消耗，使用 Claude Code 可能会很昂贵。这些设置能在不牺牲质量的情况下显著降低成本。
+如果不管理令牌消耗，使用 JK 可能会很昂贵。这些设置能在不牺牲质量的情况下显著降低成本。
 
 ### 推荐设置
 
-添加到 `~/.claude/settings.json`：
+添加到 `~/.jk/settings.json`：
 
 ```json
 {
   "model": "sonnet",
   "env": {
     "MAX_THINKING_TOKENS": "10000",
-    "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "50"
+    "JK_AUTOCOMPACT_PCT_OVERRIDE": "50"
   }
 }
 ```
@@ -1270,7 +1270,7 @@ ECC 是**第一个最大化利用每个主要 AI 编码工具的插件**。以�
 |---------|---------|-------------|--------|
 | `model` | opus | **sonnet** | 约 60% 的成本降低；处理 80%+ 的编码任务 |
 | `MAX_THINKING_TOKENS` | 31,999 | **10,000** | 每个请求的隐藏思考成本降低约 70% |
-| `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` | 95 | **50** | 更早压缩 —— 在长会话中质量更好 |
+| `JK_AUTOCOMPACT_PCT_OVERRIDE` | 95 | **50** | 更早压缩 —— 在长会话中质量更好 |
 
 仅在需要深度架构推理时切换到 Opus：
 
@@ -1326,13 +1326,13 @@ ECC 是**第一个最大化利用每个主要 AI 编码工具的插件**。以�
 快速见效的方法：
 
 ```json
-// ~/.claude/settings.json
+// ~/.jk/settings.json
 {
   "model": "sonnet",
   "env": {
     "MAX_THINKING_TOKENS": "10000",
-    "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "50",
-    "CLAUDE_CODE_SUBAGENT_MODEL": "haiku"
+    "JK_AUTOCOMPACT_PCT_OVERRIDE": "50",
+    "JK_CODE_SUBAGENT_MODEL": "haiku"
   }
 }
 ```
@@ -1360,14 +1360,14 @@ ECC 是**第一个最大化利用每个主要 AI 编码工具的插件**。以�
 
 ## Star 历史
 
-[![Star History Chart](https://api.star-history.com/svg?repos=affaan-m/everything-claude-code\&type=Date)](https://star-history.com/#affaan-m/everything-claude-code\&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=affaan-m/everything-jk\&type=Date)](https://star-history.com/#affaan-m/everything-jk\&Date)
 
 ***
 
 ## 链接
 
-* **速查指南（从这里开始）：** [Claude Code 速查指南](https://x.com/affaanmustafa/status/2012378465664745795)
-* **详细指南（进阶）：** [Claude Code 详细指南](https://x.com/affaanmustafa/status/2014040193557471352)
+* **速查指南（从这里开始）：** [JK 速查指南](https://x.com/affaanmustafa/status/2012378465664745795)
+* **详细指南（进阶）：** [JK 详细指南](https://x.com/affaanmustafa/status/2014040193557471352)
 * **关注：** [@affaanmustafa](https://x.com/affaanmustafa)
 * **zenith.chat：** [zenith.chat](https://zenith.chat)
 * **技能目录：** awesome-agent-skills（社区维护的智能体技能目录）

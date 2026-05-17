@@ -1,6 +1,6 @@
-# Everything Claude Code'a Katkıda Bulunma
+# Everything JK'a Katkıda Bulunma
 
-Katkıda bulunmak istediğiniz için teşekkürler! Bu repo, Claude Code kullanıcıları için bir topluluk kaynağıdır.
+Katkıda bulunmak istediğiniz için teşekkürler! Bu repo, JK kullanıcıları için bir topluluk kaynağıdır.
 
 ## İçindekiler
 
@@ -51,8 +51,8 @@ Faydalı workflow'ları çağıran slash command'lar:
 
 ```bash
 # 1. Fork ve clone
-gh repo fork affaan-m/everything-claude-code --clone
-cd everything-claude-code
+gh repo fork affaan-m/everything-jk --clone
+cd everything-jk
 
 # 2. Branch oluştur
 git checkout -b feat/my-contribution
@@ -60,8 +60,8 @@ git checkout -b feat/my-contribution
 # 3. Katkınızı ekleyin (aşağıdaki bölümlere bakın)
 
 # 4. Yerel olarak test edin
-cp -r skills/my-skill ~/.claude/skills/  # skill'ler için
-# Ardından Claude Code ile test edin
+cp -r skills/my-skill ~/.jk/skills/  # skill'ler için
+# Ardından JK ile test edin
 
 # 5. PR gönderin
 git add . && git commit -m "feat: add my-skill" && git push -u origin feat/my-contribution
@@ -71,7 +71,7 @@ git add . && git commit -m "feat: add my-skill" && git push -u origin feat/my-co
 
 ## Skill'lere Katkıda Bulunma
 
-Skill'ler, Claude Code'un bağlama göre yüklediği bilgi modülleridir.
+Skill'ler, JK'un bağlama göre yüklediği bilgi modülleridir.
 
 ### Dizin Yapısı
 
@@ -87,7 +87,7 @@ skills/
 ---
 name: your-skill-name
 description: Skill listesinde gösterilen kısa açıklama
-origin: ECC
+origin: JK
 ---
 
 # Skill Başlığınız
@@ -124,7 +124,7 @@ Bu skill'in uygulandığı senaryoları açıklayın.
 - [ ] Pratik kod örnekleri içeriyor
 - [ ] 500 satırın altında
 - [ ] Net bölüm başlıkları kullanıyor
-- [ ] Claude Code ile test edilmiş
+- [ ] JK ile test edilmiş
 
 ### Örnek Skill'ler
 
@@ -210,7 +210,7 @@ Eylem: [yaptığınız]
 
 ## Hook'lara Katkıda Bulunma
 
-Hook'lar, Claude Code olayları tarafından tetiklenen otomatik davranışlardır.
+Hook'lar, JK olayları tarafından tetiklenen otomatik davranışlardır.
 
 ### Dosya Konumu
 
@@ -357,7 +357,7 @@ Skill'ler ve agent'lar, sadece eğitim verilerine güvenmek yerine güncel veril
 - **Context7**, `resolve-library-id` ve `query-docs`'u açığa çıkaran bir MCP server'ıdır. Kullanıcı kütüphaneler, framework'ler veya API'ler hakkında sorduğunda, cevapların güncel dokümantasyonu ve kod örneklerini yansıtması için kullanın.
 - Canlı dokümantasyona bağlı **skill'lere** katkıda bulunurken (örn. kurulum, API kullanımı), ilgili MCP tool'larının nasıl kullanılacağını açıklayın (örn. kütüphane ID'sini çözümle, ardından dokümantasyonu sorgula) ve pattern olarak `documentation-lookup` skill'ine veya Context7'ye işaret edin.
 - Dokümantasyon/API sorularını yanıtlayan **agent'lara** katkıda bulunurken, agent'ın tool'larına Context7 MCP tool isimlerini ekleyin (örn. `mcp__context7__resolve-library-id`, `mcp__context7__query-docs`) ve çözümle → sorgula workflow'unu belgeleyin.
-- **mcp-configs/mcp-servers.json** bir Context7 girişi içerir; kullanıcılar `documentation-lookup` skill'ini (`skills/documentation-lookup/` içinde) ve `/docs` command'ını kullanmak için bunu harness'lerinde (örn. Claude Code, Cursor) etkinleştirir.
+- **mcp-configs/mcp-servers.json** bir Context7 girişi içerir; kullanıcılar `documentation-lookup` skill'ini (`skills/documentation-lookup/` içinde) ve `/docs` command'ını kullanmak için bunu harness'lerinde (örn. JK, Cursor) etkinleştirir.
 
 ---
 
@@ -365,7 +365,7 @@ Skill'ler ve agent'lar, sadece eğitim verilerine güvenmek yerine güncel veril
 
 ### Skill alt kümeleri (Codex ve Cursor)
 
-ECC, diğer harness'ler için skill alt kümeleri içerir:
+JK, diğer harness'ler için skill alt kümeleri içerir:
 
 - **Codex:** `.agents/skills/` — `agents/openai.yaml` içinde listelenen skill'ler Codex tarafından yüklenir.
 - **Cursor:** `.cursor/skills/` — Cursor için bir skill alt kümesi paketlenmiştir.
@@ -413,7 +413,7 @@ Bunu nasıl test ettiniz.
 
 ## Kontrol Listesi
 - [ ] Format yönergelerini takip ediyor
-- [ ] Claude Code ile test edildi
+- [ ] JK ile test edildi
 - [ ] Hassas bilgi yok (API anahtarları, yollar)
 - [ ] Net açıklamalar
 ```
@@ -453,7 +453,7 @@ Bunu nasıl test ettiniz.
 
 ## Sorularınız mı var?
 
-- **Issue'lar:** [github.com/affaan-m/everything-claude-code/issues](https://github.com/affaan-m/everything-claude-code/issues)
+- **Issue'lar:** [github.com/affaan-m/everything-jk/issues](https://github.com/affaan-m/everything-jk/issues)
 - **X/Twitter:** [@affaanmustafa](https://x.com/affaanmustafa)
 
 ---

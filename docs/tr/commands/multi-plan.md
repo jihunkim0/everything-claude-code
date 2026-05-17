@@ -12,7 +12,7 @@ $ARGUMENTS
 - **Zorunlu Parallel**: Codex/Gemini çağrıları `run_in_background: true` kullanmalı (ana thread'i bloke etmemek için tek model çağrılarında bile)
 - **Kod Egemenliği**: Harici modellerin **sıfır dosya sistemi yazma erişimi**, tüm değişiklikler Claude tarafından
 - **Stop-Loss Mekanizması**: Mevcut faz çıktısı doğrulanana kadar bir sonraki faza geçme
-- **Sadece Planlama**: Bu komut context okumaya ve `.claude/plan/*` plan dosyalarına yazmaya izin verir, ancak **ASLA production kodu değiştirmez**
+- **Sadece Planlama**: Bu komut context okumaya ve `.jk/plan/*` plan dosyalarına yazmaya izin verir, ancak **ASLA production kodu değiştirmez**
 
 ---
 
@@ -22,7 +22,7 @@ $ARGUMENTS
 
 ```
 Bash({
-  command: "~/.claude/bin/codeagent-wrapper {{LITE_MODE_FLAG}}--backend <codex|gemini> {{GEMINI_MODEL_FLAG}}- \"$PWD\" <<'EOF'
+  command: "~/.jk/bin/codeagent-wrapper {{LITE_MODE_FLAG}}--backend <codex|gemini> {{GEMINI_MODEL_FLAG}}- \"$PWD\" <<'EOF'
 ROLE_FILE: <role prompt path>
 <TASK>
 Requirement: <enhanced requirement>
@@ -43,8 +43,8 @@ EOF",
 
 | Phase | Codex | Gemini |
 |-------|-------|--------|
-| Analysis | `~/.claude/.ccg/prompts/codex/analyzer.md` | `~/.claude/.ccg/prompts/gemini/analyzer.md` |
-| Planning | `~/.claude/.ccg/prompts/codex/architect.md` | `~/.claude/.ccg/prompts/gemini/architect.md` |
+| Analysis | `~/.jk/.ccg/prompts/codex/analyzer.md` | `~/.jk/.ccg/prompts/gemini/analyzer.md` |
+| Planning | `~/.jk/.ccg/prompts/codex/architect.md` | `~/.jk/.ccg/prompts/gemini/architect.md` |
 
 **Session Reuse**: Her çağrı `SESSION_ID: xxx` döndürür (genellikle wrapper tarafından çıktılanır), sonraki `/ccg:execute` kullanımı için **MUTLAKA kaydet**.
 
@@ -99,7 +99,7 @@ mcp__ace-tool__search_context({
 - Doğal dil kullanarak semantik sorgu oluştur (Where/What/How)
 - **ASLA varsayımlara dayalı cevap verme**
 
-**ace-tool MCP mevcut DEĞİLSE**, fallback olarak Claude Code built-in tool'ları kullan:
+**ace-tool MCP mevcut DEĞİLSE**, fallback olarak JK built-in tool'ları kullan:
 1. **Glob**: Pattern'e göre ilgili dosyaları bul (örn., `Glob("**/*.ts")`, `Glob("src/**/*.py")`)
 2. **Grep**: Anahtar semboller, fonksiyon adları, sınıf tanımlarını ara (örn., `Grep("className|functionName")`)
 3. **Read**: Tam context toplamak için keşfedilen dosyaları oku
@@ -127,12 +127,12 @@ mcp__ace-tool__search_context({
 **Orijinal requirement**'ı (önceden belirlenmiş görüşler olmadan) her iki modele dağıt:
 
 1. **Codex Backend Analysis**:
-   - ROLE_FILE: `~/.claude/.ccg/prompts/codex/analyzer.md`
+   - ROLE_FILE: `~/.jk/.ccg/prompts/codex/analyzer.md`
    - Odak: Teknik fizibilite, mimari etki, performans değerlendirmeleri, potansiyel riskler
    - OUTPUT: Çok perspektifli çözümler + artı/eksi analizi
 
 2. **Gemini Frontend Analysis**:
-   - ROLE_FILE: `~/.claude/.ccg/prompts/gemini/analyzer.md`
+   - ROLE_FILE: `~/.jk/.ccg/prompts/gemini/analyzer.md`
    - Odak: UI/UX etkisi, kullanıcı deneyimi, görsel tasarım
    - OUTPUT: Çok perspektifli çözümler + artı/eksi analizi
 
@@ -152,11 +152,11 @@ Perspektifleri entegre et ve optimizasyon için iterate et:
 Claude'un sentezlenmiş planındaki eksiklik riskini azaltmak için, her iki modelin de "plan taslakları" çıktılamasını parallel yaptır (yine **dosya değiştirmesine izin verilmez**):
 
 1. **Codex Plan Draft** (Backend otoritesi):
-   - ROLE_FILE: `~/.claude/.ccg/prompts/codex/architect.md`
+   - ROLE_FILE: `~/.jk/.ccg/prompts/codex/architect.md`
    - OUTPUT: Adım adım plan + pseudo-code (odak: data flow/edge cases/error handling/test strategy)
 
 2. **Gemini Plan Draft** (Frontend otoritesi):
-   - ROLE_FILE: `~/.claude/.ccg/prompts/gemini/architect.md`
+   - ROLE_FILE: `~/.jk/.ccg/prompts/gemini/architect.md`
    - OUTPUT: Adım adım plan + pseudo-code (odak: information architecture/interaction/accessibility/visual consistency)
 
 `TaskOutput` ile her iki modelin tam sonuçlarını bekle, önerilerindeki anahtar farkları kaydet.
@@ -200,18 +200,18 @@ Her iki analizi sentezle, **Adım Adım Implementation Planı** oluştur:
 **`/ccg:plan` sorumlulukları burada biter, MUTLAKA şu aksiyonları çalıştır**:
 
 1. Tam implementation planını kullanıcıya sun (pseudo-code dahil)
-2. Planı `.claude/plan/<feature-name>.md`'ye kaydet (requirement'tan feature adını çıkar, örn., `user-auth`, `payment-module`)
+2. Planı `.jk/plan/<feature-name>.md`'ye kaydet (requirement'tan feature adını çıkar, örn., `user-auth`, `payment-module`)
 3. **Kalın metinle** prompt çıktıla (MUTLAKA gerçek kaydedilen dosya yolunu kullan):
 
    ---
-**Plan oluşturuldu ve `.claude/plan/actual-feature-name.md` dosyasına kaydedildi**
+**Plan oluşturuldu ve `.jk/plan/actual-feature-name.md` dosyasına kaydedildi**
 
 **Lütfen yukarıdaki planı inceleyin. Şunları yapabilirsiniz:**
 - **Planı değiştir**: Neyin ayarlanması gerektiğini söyleyin, planı güncelleyeceğim
 - **Planı çalıştır**: Aşağıdaki komutu yeni bir oturuma kopyalayın
 
    ```
-   /ccg:execute .claude/plan/actual-feature-name.md
+   /ccg:execute .jk/plan/actual-feature-name.md
    ```
    ---
 
@@ -231,8 +231,8 @@ Her iki analizi sentezle, **Adım Adım Implementation Planı** oluştur:
 
 Planlama tamamlandıktan sonra, planı şuraya kaydet:
 
-- **İlk planlama**: `.claude/plan/<feature-name>.md`
-- **İterasyon versiyonları**: `.claude/plan/<feature-name>-v2.md`, `.claude/plan/<feature-name>-v3.md`...
+- **İlk planlama**: `.jk/plan/<feature-name>.md`
+- **İterasyon versiyonları**: `.jk/plan/<feature-name>-v2.md`, `.jk/plan/<feature-name>-v3.md`...
 
 Plan dosyası yazma, planı kullanıcıya sunmadan önce tamamlanmalı.
 
@@ -243,7 +243,7 @@ Plan dosyası yazma, planı kullanıcıya sunmadan önce tamamlanmalı.
 Kullanıcı plan değişikliği talep ederse:
 
 1. Kullanıcı geri bildirimine göre plan içeriğini ayarla
-2. `.claude/plan/<feature-name>.md` dosyasını güncelle
+2. `.jk/plan/<feature-name>.md` dosyasını güncelle
 3. Değiştirilmiş planı yeniden sun
 4. Kullanıcıyı tekrar gözden geçirmeye veya çalıştırmaya davet et
 
@@ -254,7 +254,7 @@ Kullanıcı plan değişikliği talep ederse:
 Kullanıcı onayladıktan sonra, **manuel** olarak çalıştır:
 
 ```bash
-/ccg:execute .claude/plan/<feature-name>.md
+/ccg:execute .jk/plan/<feature-name>.md
 ```
 
 ---

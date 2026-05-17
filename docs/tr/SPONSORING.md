@@ -1,6 +1,6 @@
-# ECC'ye Sponsor Olma
+# JK'ye Sponsor Olma
 
-ECC, Claude Code, Cursor, OpenCode ve Codex app/CLI genelinde açık kaynaklı bir ajan performans sistemi olarak sürdürülmektedir.
+JK, JK, Cursor, OpenCode ve Codex app/CLI genelinde açık kaynaklı bir ajan performans sistemi olarak sürdürülmektedir.
 
 ## Neden Sponsor Olmalı
 
@@ -17,14 +17,14 @@ Bunlar pratik başlangıç noktalarıdır ve ortaklık kapsamına göre ayarlana
 | Seviye | Fiyat | En Uygun Olduğu | İçerikler |
 |------|-------|----------|----------|
 | Pilot Partner | $200/ay | İlk sponsor katılımı | Aylık metrik güncelleme, yol haritası önizlemesi, öncelikli bakımcı geri bildirimi |
-| Growth Partner | $500/ay | ECC'yi aktif olarak benimseyen ekipler | Pilot avantajları + aylık ofis saatleri senkronizasyonu + iş akışı entegrasyon rehberliği |
+| Growth Partner | $500/ay | JK'yi aktif olarak benimseyen ekipler | Pilot avantajları + aylık ofis saatleri senkronizasyonu + iş akışı entegrasyon rehberliği |
 | Strategic Partner | $1,000+/ay | Platform/ekosistem ortaklıkları | Growth avantajları + koordineli başlatma desteği + daha derin bakımcı işbirliği |
 
 ## Sponsor Raporlaması
 
 Aylık paylaşılan metrikler şunları içerebilir:
 
-- npm indirmeleri (`ecc-universal`, `ecc-agentshield`)
+- npm indirmeleri (`jk-universal`, `jk-agentshield`)
 - Repository benimseme (yıldızlar, fork'lar, katkıda bulunanlar)
 - GitHub App kurulum trendi
 - Sürüm ritmi ve güvenilirlik kilometre taşları

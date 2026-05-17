@@ -72,7 +72,9 @@
         "claude",
         "cursor",
         "opencode",
-        "codebuddy"
+        "codebuddy",
+        "pi",
+        "gemini"
       ],
       "dependencies": [],
       "defaultInstall": true,
@@ -84,7 +86,7 @@
       "kind": "platform",
       "description": "Baseline platform configs, package-manager setup, and MCP catalog.",
       "paths": [
-        ".claude-plugin",
+        ".jk-plugin",
         ".codex",
         ".cursor",
         ".gemini",
@@ -333,7 +335,7 @@
         "skills/connections-optimizer",
         "skills/customer-billing-ops",
         "skills/dashboard-builder",
-        "skills/ecc-tools-cost-audit",
+        "skills/jk-tools-cost-audit",
         "skills/email-ops",
         "skills/finance-billing-ops",
         "skills/github-ops",

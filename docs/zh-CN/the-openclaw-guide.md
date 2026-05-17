@@ -4,7 +4,7 @@
 
 ***
 
-> **这是《Everything Claude Code 指南系列》的第 3 部分。** 第 1 部分是 [速成指南](the-shortform-guide.md)（设置和配置）。第 2 部分是 [长篇指南](the-longform-guide.md)（高级模式和工作流程）。本指南是关于安全性的——具体来说，当递归智能体基础设施将其视为次要问题时会发生什么。
+> **这是《Everything JK 指南系列》的第 3 部分。** 第 1 部分是 [速成指南](the-shortform-guide.md)（设置和配置）。第 2 部分是 [长篇指南](the-longform-guide.md)（高级模式和工作流程）。本指南是关于安全性的——具体来说，当递归智能体基础设施将其视为次要问题时会发生什么。
 
 我使用 OpenClaw 一周。以下是我的发现。
 
@@ -15,7 +15,7 @@
 
 ## 使用 OpenClaw 一周
 
-我想先说明我的观点。我构建 AI 编码工具。我的 everything-claude-code 仓库有 5 万多个星标。我创建了 AgentShield。我大部分工作时间都在思考智能体应如何与系统交互，以及这些交互可能出错的方式。
+我想先说明我的观点。我构建 AI 编码工具。我的 everything-jk 仓库有 5 万多个星标。我创建了 AgentShield。我大部分工作时间都在思考智能体应如何与系统交互，以及这些交互可能出错的方式。
 
 因此，当 OpenClaw 开始获得关注时，我像对待所有新工具一样：安装它，连接到几个频道，然后开始探测。不是为了破坏它。而是为了理解其安全模型。
 
@@ -116,15 +116,15 @@ Discord 和 WhatsApp 频道中也存在相同的访问点。如果你的 ClawdBo
 你已经知道如何：
 
 * 从手机 SSH 到服务器（Termius、Blink、Prompt——或者直接通过 mosh 连接到你的服务器，它可以进行相同的操作）
-* 在 tmux 会话中运行 Claude Code，该会话在断开连接后仍能持久运行
+* 在 tmux 会话中运行 JK，该会话在断开连接后仍能持久运行
 * 通过 `crontab` 或 cron-job.org 设置 cron 作业
-* 直接使用 AI 工具——Claude Code、Cursor、Codex——无需编排包装器
+* 直接使用 AI 工具——JK、Cursor、Codex——无需编排包装器
 * 使用技能、钩子和命令编写自己的自动化程序
 * 通过 Playwright 或适当的 API 配置浏览器自动化
 
 你不需要一个多频道编排仪表板。你无论如何都会绕过它（而且仪表板也建议你这样做）。在这个过程中，你避免了多频道架构引入的整类攻击向量。
 
-让我困惑的是：你可以从手机上通过 mosh 连接到你的服务器，它的操作方式是一样的。持久连接、移动端友好、能优雅处理网络变化。当你意识到 iOS 上的 Termius 让你同样能访问运行着 Claude Code 的 tmux 会话时——而且没有那七个额外的攻击向量——那种“我需要 OpenClaw 以便从手机上管理我的代理”的论点就站不住脚了。
+让我困惑的是：你可以从手机上通过 mosh 连接到你的服务器，它的操作方式是一样的。持久连接、移动端友好、能优雅处理网络变化。当你意识到 iOS 上的 Termius 让你同样能访问运行着 JK 的 tmux 会话时——而且没有那七个额外的攻击向量——那种“我需要 OpenClaw 以便从手机上管理我的代理”的论点就站不住脚了。
 
 技术用户会以无头模式使用 OpenClaw。其仪表板本身就建议对任何复杂操作进行原始编辑。如果产品自身的 UI 都建议绕过 UI，那么这个 UI 并没有为能够安全使用它的目标用户解决真正的问题。
 
@@ -302,7 +302,7 @@ Mac Mini (headless, 24/7)
 ├── SSH access only (ed25519 key auth, no passwords)
 ├── Tailscale mesh (no exposed ports to public internet)
 ├── tmux session (persistent, survives disconnects)
-├── Claude Code with ECC configuration
+├── JK with JK configuration
 │   ├── Sanitized skills (every skill manually reviewed)
 │   ├── Hooks for quality gates (not for external channel access)
 │   └── Agents with scoped permissions (read-only by default)
@@ -335,8 +335,8 @@ OpenClaw 提供的所有功能都可以用技能和工具来复制——我在 [
 
 有时无聊反而更好。
 
-> **\[SCREENSHOT: Author's actual terminal — tmux session with Claude Code running on Mac Mini over SSH. Clean, minimal, no dashboard. Annotations: "SSH only", "No exposed ports", "Scoped permissions".]**
-> *我的实际设置。没有多渠道仪表盘。只有一个终端、SSH 和 Claude Code。*
+> **\[SCREENSHOT: Author's actual terminal — tmux session with JK running on Mac Mini over SSH. Clean, minimal, no dashboard. Annotations: "SSH only", "No exposed ports", "Scoped permissions".]**
+> *我的实际设置。没有多渠道仪表盘。只有一个终端、SSH 和 JK。*
 
 ### 便利的代价
 
@@ -401,7 +401,7 @@ OpenClaw 可以演变成这样。基础已经存在。社区积极参与。团�
 
 ### 如果你正在考虑使用 OpenClaw：
 
-诚实地问问自己：你是需要多频道编排，还是需要一个能执行任务的 AI 智能体？这是两件不同的事情。智能体功能可以通过 Claude Code、Cursor、Codex 和其他工具链获得——而无需承担多频道攻击面。
+诚实地问问自己：你是需要多频道编排，还是需要一个能执行任务的 AI 智能体？这是两件不同的事情。智能体功能可以通过 JK、Cursor、Codex 和其他工具链获得——而无需承担多频道攻击面。
 
 如果你确定多频道编排对你的工作流程确实必要，那么请睁大眼睛进入。了解你正在连接什么。了解频道被攻陷意味着什么。安装前阅读每一项技能。在专用机器上运行它，而不是你的个人笔记本电脑。
 
@@ -457,15 +457,15 @@ OpenClaw 可以演变成这样。基础已经存在。社区积极参与。团�
 * [Adversa AI：OpenClaw 安全指南 2026](https://adversa.ai/blog/openclaw-security-101-vulnerabilities-hardening-2026/)
 * [思科：像 OpenClaw 这样的个人 AI 智能体是安全噩梦](https://blogs.cisco.com/ai/personal-ai-agents-like-openclaw-are-a-security-nightmare)
 * [保护你的智能体简明指南](the-security-guide.md) — 实用防御指南
-* [AgentShield on npm](https://www.npmjs.com/package/ecc-agentshield) — 零安装智能体安全扫描
+* [AgentShield on npm](https://www.npmjs.com/package/jk-agentshield) — 零安装智能体安全扫描
 
 > **系列导航：**
 >
-> * 第 1 部分：[关于 Claude Code 的一切简明指南](the-shortform-guide.md) — 设置与配置
-> * 第 2 部分：[关于 Claude Code 的一切长篇指南](the-longform-guide.md) — 高级模式与工作流程
+> * 第 1 部分：[关于 JK 的一切简明指南](the-shortform-guide.md) — 设置与配置
+> * 第 2 部分：[关于 JK 的一切长篇指南](the-longform-guide.md) — 高级模式与工作流程
 > * 第 3 部分：OpenClaw 的隐藏危险（本文） — 来自智能体前沿的安全教训
 > * 第 4 部分：[保护你的智能体简明指南](the-security-guide.md) — 实用的智能体安全
 
 ***
 
-*Affaan Mustafa ([@affaanmustafa](https://x.com/affaanmustafa)) 构建 AI 编程工具并撰写关于 AI 基础设施安全的文章。他的 everything-claude-code 仓库在 GitHub 上拥有 5 万多个星标。他创建了 AgentShield 并凭借构建 [zenith.chat](https://zenith.chat) 赢得了 Anthropic x Forum Ventures 黑客松。*
+*Affaan Mustafa ([@affaanmustafa](https://x.com/affaanmustafa)) 构建 AI 编程工具并撰写关于 AI 基础设施安全的文章。他的 everything-jk 仓库在 GitHub 上拥有 5 万多个星标。他创建了 AgentShield 并凭借构建 [zenith.chat](https://zenith.chat) 赢得了 Anthropic x Forum Ventures 黑客松。*

@@ -12,7 +12,7 @@ paths:
 
 ## PostToolUse 钩子
 
-在 `~/.claude/settings.json` 中配置：
+在 `~/.jk/settings.json` 中配置：
 
 * **google-java-format**：编辑后自动格式化 `.java` 文件
 * **checkstyle**：编辑Java文件后运行样式检查

@@ -33,7 +33,7 @@
 * `ai-regression-testing` — AI 回归测试工作流 (#433)
 * `claude-devfleet` — 多代理编排 (#505)
 * `blueprint` — 多会话构建规划
-* `everything-claude-code` — 自引用 ECC 技能 (#335)
+* `everything-jk` — 自引用 JK 技能 (#335)
 * `prompt-optimizer` — 提示优化技能 (#418)
 * 8 个 Evos 操作领域技能 (#290)
 * 3 个 Laravel 技能 (#420)
@@ -132,7 +132,7 @@
 * 将会话摘要持久化移至 `Stop`，此处可获得转录负载。
 * 增加了质量门和成本追踪钩子。
 * 用专门的脚本文件替换了脆弱的单行内联钩子。
-* 增加了 `ECC_HOOK_PROFILE` 和 `ECC_DISABLED_HOOKS` 控制。
+* 增加了 `JK_HOOK_PROFILE` 和 `JK_DISABLED_HOOKS` 控制。
 
 ### 跨平台
 

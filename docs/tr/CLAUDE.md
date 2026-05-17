@@ -1,10 +1,10 @@
 # CLAUDE.md
 
-Bu dosya, bu depodaki kodlarla çalışırken Claude Code'a (claude.ai/code) rehberlik sağlar.
+Bu dosya, bu depodaki kodlarla çalışırken JK'a (claude.ai/code) rehberlik sağlar.
 
 ## Projeye Genel Bakış
 
-Bu bir **Claude Code plugin**'idir - üretime hazır agent'lar, skill'ler, hook'lar, komutlar, kurallar ve MCP konfigürasyonlarından oluşan bir koleksiyondur. Proje, Claude Code kullanarak yazılım geliştirme için test edilmiş iş akışları sağlar.
+Bu bir **JK plugin**'idir - üretime hazır agent'lar, skill'ler, hook'lar, komutlar, kurallar ve MCP konfigürasyonlarından oluşan bir koleksiyondur. Proje, JK kullanarak yazılım geliştirme için test edilmiş iş akışları sağlar.
 
 ## Testleri Çalıştırma
 
@@ -43,7 +43,7 @@ Proje, birkaç temel bileşen halinde organize edilmiştir:
 
 ## Geliştirme Notları
 
-- Package manager algılama: npm, pnpm, yarn, bun (`CLAUDE_PACKAGE_MANAGER` env var veya proje config ile yapılandırılabilir)
+- Package manager algılama: npm, pnpm, yarn, bun (`JK_PACKAGE_MANAGER` env var veya proje config ile yapılandırılabilir)
 - Platformlar arası: Node.js script'leri aracılığıyla Windows, macOS, Linux desteği
 - Agent formatı: YAML frontmatter ile Markdown (name, description, tools, model)
 - Skill formatı: Ne zaman kullanılır, nasıl çalışır, örnekler için açık bölümler içeren Markdown

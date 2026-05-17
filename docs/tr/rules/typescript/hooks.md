@@ -11,7 +11,7 @@ paths:
 
 ## PostToolUse Hooks
 
-`~/.claude/settings.json` içinde yapılandır:
+`~/.jk/settings.json` içinde yapılandır:
 
 - **Prettier**: Edit'ten sonra JS/TS dosyalarını otomatik formatla
 - **TypeScript check**: `.ts`/`.tsx` dosyalarını düzenledikten sonra `tsc` çalıştır

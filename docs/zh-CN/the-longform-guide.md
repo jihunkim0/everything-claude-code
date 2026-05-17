@@ -1,21 +1,21 @@
-# 关于 Claude Code 的完整长篇指南
+# 关于 JK 的完整长篇指南
 
-![Header: The Longform Guide to Everything Claude Code](../../assets/images/longform/01-header.png)
+![Header: The Longform Guide to Everything JK](../../assets/images/longform/01-header.png)
 
 ***
 
-> **前提**：本指南建立在 [关于 Claude Code 的简明指南](the-shortform-guide.md) 之上。如果你还没有设置技能、钩子、子代理、MCP 和插件，请先阅读该指南。
+> **前提**：本指南建立在 [关于 JK 的简明指南](the-shortform-guide.md) 之上。如果你还没有设置技能、钩子、子代理、MCP 和插件，请先阅读该指南。
 
 ![Reference to Shorthand Guide](../../assets/images/longform/02-shortform-reference.png)
 *速记指南 - 请先阅读此指南*
 
-在简明指南中，我介绍了基础设置：技能和命令、钩子、子代理、MCP、插件，以及构成有效 Claude Code 工作流骨干的配置模式。那是设置指南和基础架构。
+在简明指南中，我介绍了基础设置：技能和命令、钩子、子代理、MCP、插件，以及构成有效 JK 工作流骨干的配置模式。那是设置指南和基础架构。
 
 这篇长篇指南深入探讨了区分高效会话与浪费会话的技巧。如果你还没有阅读简明指南，请先返回并设置好你的配置。以下内容假定你已经配置好技能、代理、钩子和 MCP，并且它们正在工作。
 
 这里的主题是：令牌经济、记忆持久性、验证模式、并行化策略，以及构建可重用工作流的复合效应。这些是我在超过 10 个月的日常使用中提炼出的模式，它们决定了你是在第一个小时内就饱受上下文腐化之苦，还是能够保持数小时的高效会话。
 
-简明指南和长篇指南中涵盖的所有内容都可以在 GitHub 上找到：`github.com/affaan-m/everything-claude-code`
+简明指南和长篇指南中涵盖的所有内容都可以在 GitHub 上找到：`github.com/affaan-m/everything-jk`
 
 ***
 
@@ -37,10 +37,10 @@
 
 ### 上下文与记忆管理
 
-要在会话间共享记忆，最好的方法是使用一个技能或命令来总结和检查进度，然后保存到 `.claude` 文件夹中的一个 `.tmp` 文件中，并在会话结束前不断追加内容。第二天，它可以将其用作上下文，并从中断处继续。为每个会话创建一个新文件，这样你就不会将旧的上下文污染到新的工作中。
+要在会话间共享记忆，最好的方法是使用一个技能或命令来总结和检查进度，然后保存到 `.jk` 文件夹中的一个 `.tmp` 文件中，并在会话结束前不断追加内容。第二天，它可以将其用作上下文，并从中断处继续。为每个会话创建一个新文件，这样你就不会将旧的上下文污染到新的工作中。
 
 ![Session Storage File Tree](../../assets/images/longform/03-session-storage.png)
-*会话存储示例 -> <https://github.com/affaan-m/everything-claude-code/tree/main/examples/sessions>*
+*会话存储示例 -> <https://github.com/affaan-m/everything-jk/tree/main/examples/sessions>*
 
 Claude 创建一个总结当前状态的文件。审阅它，如果需要则要求编辑，然后重新开始。对于新的对话，只需提供文件路径。当你达到上下文限制并需要继续复杂工作时，这尤其有用。这些文件应包含：
 
@@ -50,11 +50,11 @@ Claude 创建一个总结当前状态的文件。审阅它，如果需要则要�
 
 **策略性地清除上下文：**
 
-一旦你制定了计划并清除了上下文（Claude Code 中计划模式的默认选项），你就可以根据计划工作。当你积累了大量与执行不再相关的探索性上下文时，这很有用。对于策略性压缩，请禁用自动压缩。在逻辑间隔手动压缩，或创建一个为你执行此操作的技能。
+一旦你制定了计划并清除了上下文（JK 中计划模式的默认选项），你就可以根据计划工作。当你积累了大量与执行不再相关的探索性上下文时，这很有用。对于策略性压缩，请禁用自动压缩。在逻辑间隔手动压缩，或创建一个为你执行此操作的技能。
 
 **高级：动态系统提示注入**
 
-我学到的一个模式是：与其将所有内容都放在 CLAUDE.md（用户作用域）或 `.claude/rules/`（项目作用域）中，让它们每次会话都加载，不如使用 CLI 标志动态注入上下文。
+我学到的一个模式是：与其将所有内容都放在 CLAUDE.md（用户作用域）或 `.jk/rules/`（项目作用域）中，让它们每次会话都加载，不如使用 CLI 标志动态注入上下文。
 
 ```bash
 claude --system-prompt "$(cat memory.md)"
@@ -66,13 +66,13 @@ claude --system-prompt "$(cat memory.md)"
 
 ```bash
 # Daily development
-alias claude-dev='claude --system-prompt "$(cat ~/.claude/contexts/dev.md)"'
+alias claude-dev='claude --system-prompt "$(cat ~/.jk/contexts/dev.md)"'
 
 # PR review mode
-alias claude-review='claude --system-prompt "$(cat ~/.claude/contexts/review.md)"'
+alias claude-review='claude --system-prompt "$(cat ~/.jk/contexts/review.md)"'
 
 # Research/exploration mode
-alias claude-research='claude --system-prompt "$(cat ~/.claude/contexts/research.md)"'
+alias claude-research='claude --system-prompt "$(cat ~/.jk/contexts/research.md)"'
 ```
 
 **高级：记忆持久化钩子**
@@ -83,7 +83,7 @@ alias claude-research='claude --system-prompt "$(cat ~/.claude/contexts/research
 * **Stop 钩子（会话结束）**：在会话结束时，将学习成果持久化到文件
 * **SessionStart 钩子**：在新会话开始时，自动加载之前的上下文
 
-我已经构建了这些钩子，它们位于仓库的 `github.com/affaan-m/everything-claude-code/tree/main/hooks/memory-persistence`
+我已经构建了这些钩子，它们位于仓库的 `github.com/affaan-m/everything-jk/tree/main/hooks/memory-persistence`
 
 ***
 
@@ -93,9 +93,9 @@ alias claude-research='claude --system-prompt "$(cat ~/.claude/contexts/research
 
 **问题：** 浪费令牌，浪费上下文，浪费时间。
 
-**解决方案：** 当 Claude Code 发现一些不平凡的事情时——调试技巧、变通方法、某些项目特定的模式——它会将该知识保存为一个新技能。下次出现类似问题时，该技能会自动加载。
+**解决方案：** 当 JK 发现一些不平凡的事情时——调试技巧、变通方法、某些项目特定的模式——它会将该知识保存为一个新技能。下次出现类似问题时，该技能会自动加载。
 
-我构建了一个实现此功能的持续学习技能：`github.com/affaan-m/everything-claude-code/tree/main/skills/continuous-learning`
+我构建了一个实现此功能的持续学习技能：`github.com/affaan-m/everything-jk/tree/main/skills/continuous-learning`
 
 **为什么用 Stop 钩子（而不是 UserPromptSubmit）：**
 
@@ -130,14 +130,14 @@ alias claude-research='claude --system-prompt "$(cat ~/.claude/contexts/research
 **定价参考：**
 
 ![Claude Model Pricing](../../assets/images/longform/05-pricing-table.png)
-*来源: <https://platform.claude.com/docs/en/about-claude/pricing>*
+*来源: <https://platform.jk.com/docs/en/about-claude/pricing>*
 
 **工具特定优化：**
 
 用 mgrep 替换 grep——与传统 grep 或 ripgrep 相比，平均减少约 50% 的令牌：
 
 ![mgrep 基准测试](../../assets/images/longform/06-mgrep-benchmark.png)
-*在我们的 50 个任务基准测试中，mgrep + Claude Code 在相似或更好的判断质量下，使用的 token 数比基于 grep 的工作流少约 2 倍。来源：@mixedbread-ai 的 mgrep*
+*在我们的 50 个任务基准测试中，mgrep + JK 在相似或更好的判断质量下，使用的 token 数比基于 grep 的工作流少约 2 倍。来源：@mixedbread-ai 的 mgrep*
 
 **模块化代码库的好处：**
 
@@ -208,7 +208,7 @@ cd ../project-feature-a && claude
 
 **级联方法：**
 
-当运行多个 Claude Code 实例时，使用“级联”模式进行组织：
+当运行多个 JK 实例时，使用“级联”模式进行组织：
 
 * 在右侧的新标签页中打开新任务
 * 从左到右、从旧到新进行扫描
@@ -296,11 +296,11 @@ cd ../project-feature-a && claude
 
 你可以使用 `/statusline` 来设置它 - 然后 Claude 会说你没有状态栏，但可以为你设置，并询问你想要在里面放什么。
 
-另请参阅：ccstatusline（用于自定义 Claude Code 状态行的社区项目）
+另请参阅：ccstatusline（用于自定义 JK 状态行的社区项目）
 
 ### 语音转录
 
-用你的声音与 Claude Code 对话。对很多人来说比打字更快。
+用你的声音与 JK 对话。对很多人来说比打字更快。
 
 * Mac 上的 superwhisper、MacWhisper
 * 即使转录有误，Claude 也能理解意图
@@ -347,7 +347,7 @@ alias q='cd ~/Desktop/projects'
 ## 参考资料
 
 * [Anthropic: 解密 AI 智能体的评估](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
-* [YK: 32 个 Claude Code 技巧](https://agenticcoding.substack.com/p/32-claude-code-tips-from-basics-to)
+* [YK: 32 个 JK 技巧](https://agenticcoding.substack.com/p/32-jk-tips-from-basics-to)
 * [RLanceMartin: 会话反思模式](https://rlancemartin.github.io/2025/12/01/claude_diary/)
 * @PerceptualPeak: 子智能体上下文协商
 * @menhguin: 智能体抽象层分级
@@ -355,4 +355,4 @@ alias q='cd ~/Desktop/projects'
 
 ***
 
-*两份指南中涵盖的所有内容都可以在 GitHub 上的 [everything-claude-code](https://github.com/affaan-m/everything-claude-code) 找到*
+*两份指南中涵盖的所有内容都可以在 GitHub 上的 [everything-jk](https://github.com/affaan-m/everything-jk) 找到*

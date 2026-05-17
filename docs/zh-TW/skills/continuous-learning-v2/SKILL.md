@@ -6,7 +6,7 @@ version: 2.0.0
 
 # 持續學習 v2 - 基於本能的架構
 
-進階學習系統，透過原子「本能」（帶信心評分的小型學習行為）將你的 Claude Code 工作階段轉化為可重用知識。
+進階學習系統，透過原子「本能」（帶信心評分的小型學習行為）將你的 JK 工作階段轉化為可重用知識。
 
 ## v2 的新功能
 
@@ -94,11 +94,11 @@ source: "session-observation"
 
 **如果作為外掛安裝**（建議）：
 
-不需要在 `~/.claude/settings.json` 中額外加入 hook。Claude Code v2.1+ 會自動載入外掛的 `hooks/hooks.json`，其中已經註冊了 `observe.sh`。
+不需要在 `~/.jk/settings.json` 中額外加入 hook。JK v2.1+ 會自動載入外掛的 `hooks/hooks.json`，其中已經註冊了 `observe.sh`。
 
-如果你之前把 `observe.sh` 複製到 `~/.claude/settings.json`，請移除重複的 `PreToolUse` / `PostToolUse` 區塊。重複註冊會造成重複執行，並觸發 `${CLAUDE_PLUGIN_ROOT}` 解析錯誤；這個變數只會在外掛自己的 `hooks/hooks.json` 中展開。
+如果你之前把 `observe.sh` 複製到 `~/.jk/settings.json`，請移除重複的 `PreToolUse` / `PostToolUse` 區塊。重複註冊會造成重複執行，並觸發 `${JK_PLUGIN_ROOT}` 解析錯誤；這個變數只會在外掛自己的 `hooks/hooks.json` 中展開。
 
-**如果手動安裝到 `~/.claude/skills`**，新增到你的 `~/.claude/settings.json`：
+**如果手動安裝到 `~/.jk/skills`**，新增到你的 `~/.jk/settings.json`：
 
 ```json
 {
@@ -107,14 +107,14 @@ source: "session-observation"
       "matcher": "*",
       "hooks": [{
         "type": "command",
-        "command": "~/.claude/skills/continuous-learning-v2/hooks/observe.sh"
+        "command": "~/.jk/skills/continuous-learning-v2/hooks/observe.sh"
       }]
     }],
     "PostToolUse": [{
       "matcher": "*",
       "hooks": [{
         "type": "command",
-        "command": "~/.claude/skills/continuous-learning-v2/hooks/observe.sh"
+        "command": "~/.jk/skills/continuous-learning-v2/hooks/observe.sh"
       }]
     }]
   }
@@ -124,8 +124,8 @@ source: "session-observation"
 ### 2. 初始化目錄結構
 
 ```bash
-mkdir -p ~/.claude/homunculus/{instincts/{personal,inherited},evolved/{agents,skills,commands}}
-touch ~/.claude/homunculus/observations.jsonl
+mkdir -p ~/.jk/homunculus/{instincts/{personal,inherited},evolved/{agents,skills,commands}}
+touch ~/.jk/homunculus/observations.jsonl
 ```
 
 ### 3. 執行 Observer Agent（可選）
@@ -134,7 +134,7 @@ touch ~/.claude/homunculus/observations.jsonl
 
 ```bash
 # 啟動背景觀察者
-~/.claude/skills/continuous-learning-v2/agents/start-observer.sh
+~/.jk/skills/continuous-learning-v2/agents/start-observer.sh
 ```
 
 ## 指令
@@ -155,13 +155,13 @@ touch ~/.claude/homunculus/observations.jsonl
   "version": "2.0",
   "observation": {
     "enabled": true,
-    "store_path": "~/.claude/homunculus/observations.jsonl",
+    "store_path": "~/.jk/homunculus/observations.jsonl",
     "max_file_size_mb": 10,
     "archive_after_days": 7
   },
   "instincts": {
-    "personal_path": "~/.claude/homunculus/instincts/personal/",
-    "inherited_path": "~/.claude/homunculus/instincts/inherited/",
+    "personal_path": "~/.jk/homunculus/instincts/personal/",
+    "inherited_path": "~/.jk/homunculus/instincts/inherited/",
     "min_confidence": 0.3,
     "auto_approve_threshold": 0.7,
     "confidence_decay_rate": 0.05
@@ -179,7 +179,7 @@ touch ~/.claude/homunculus/observations.jsonl
   },
   "evolution": {
     "cluster_threshold": 3,
-    "evolved_path": "~/.claude/homunculus/evolved/"
+    "evolved_path": "~/.jk/homunculus/evolved/"
   }
 }
 ```
@@ -187,7 +187,7 @@ touch ~/.claude/homunculus/observations.jsonl
 ## 檔案結構
 
 ```
-~/.claude/homunculus/
+~/.jk/homunculus/
 ├── identity.json           # 你的個人資料、技術水平
 ├── observations.jsonl      # 當前工作階段觀察
 ├── observations.archive/   # 已處理觀察
@@ -241,7 +241,7 @@ Hooks **100% 的時間**確定性地觸發。這意味著：
 ## 向後相容性
 
 v2 完全相容 v1：
-- 現有 `~/.claude/skills/learned/` 技能仍可運作
+- 現有 `~/.jk/skills/learned/` 技能仍可運作
 - Stop hook 仍執行（但現在也餵入 v2）
 - 漸進遷移路徑：兩者並行執行
 

@@ -1,6 +1,6 @@
-# Everything Claude Code에 기여하기
+# Everything JK에 기여하기
 
-기여에 관심을 가져주셔서 감사합니다! 이 저장소는 Claude Code 사용자를 위한 커뮤니티 리소스입니다.
+기여에 관심을 가져주셔서 감사합니다! 이 저장소는 JK 사용자를 위한 커뮤니티 리소스입니다.
 
 ## 목차
 
@@ -49,8 +49,8 @@
 
 ```bash
 # 1. 포크 및 클론
-gh repo fork affaan-m/everything-claude-code --clone
-cd everything-claude-code
+gh repo fork affaan-m/everything-jk --clone
+cd everything-jk
 
 # 2. 브랜치 생성
 git checkout -b feat/my-contribution
@@ -58,8 +58,8 @@ git checkout -b feat/my-contribution
 # 3. 기여 항목 추가 (아래 섹션 참고)
 
 # 4. 로컬 테스트
-cp -r skills/my-skill ~/.claude/skills/  # 스킬의 경우
-# 그런 다음 Claude Code로 테스트
+cp -r skills/my-skill ~/.jk/skills/  # 스킬의 경우
+# 그런 다음 JK로 테스트
 
 # 5. PR 제출
 git add . && git commit -m "feat: add my-skill" && git push -u origin feat/my-contribution
@@ -69,7 +69,7 @@ git add . && git commit -m "feat: add my-skill" && git push -u origin feat/my-co
 
 ## 스킬 기여하기
 
-스킬은 Claude Code가 컨텍스트에 따라 로드하는 지식 모듈입니다.
+스킬은 JK가 컨텍스트에 따라 로드하는 지식 모듈입니다.
 
 ### 디렉토리 구조
 
@@ -85,7 +85,7 @@ skills/
 ---
 name: your-skill-name
 description: 스킬 목록에 표시되는 간단한 설명
-origin: ECC
+origin: JK
 ---
 
 # 스킬 제목
@@ -122,7 +122,7 @@ function example() {
 - [ ] 실용적인 코드 예제 포함
 - [ ] 500줄 미만
 - [ ] 명확한 섹션 헤더 사용
-- [ ] Claude Code에서 테스트 완료
+- [ ] JK에서 테스트 완료
 
 ### 스킬 예시
 
@@ -208,7 +208,7 @@ model: sonnet
 
 ## 훅 기여하기
 
-훅은 Claude Code 이벤트에 의해 트리거되는 자동 동작입니다.
+훅은 JK 이벤트에 의해 트리거되는 자동 동작입니다.
 
 ### 파일 위치
 
@@ -352,14 +352,14 @@ description: /help에 표시되는 간단한 설명
 
 ### 스킬 서브셋 (Codex 및 Cursor)
 
-ECC는 다른 하네스를 위한 스킬 서브셋도 제공합니다:
+JK는 다른 하네스를 위한 스킬 서브셋도 제공합니다:
 
 - **Codex:** `.agents/skills/` — `agents/openai.yaml`에 나열된 스킬이 Codex에서 로드됩니다.
 - **Cursor:** `.cursor/skills/` — Cursor용 스킬 서브셋이 별도로 포함됩니다.
 
 Codex 또는 Cursor에서도 제공해야 하는 **새 스킬**을 추가한다면:
 
-1. 먼저 `skills/your-skill-name/` 아래에 일반적인 ECC 스킬로 추가합니다.
+1. 먼저 `skills/your-skill-name/` 아래에 일반적인 JK 스킬로 추가합니다.
 2. **Codex**에서도 제공해야 하면 `.agents/skills/`에 반영하고, 필요하면 `agents/openai.yaml`에도 참조를 추가합니다.
 3. **Cursor**에서도 제공해야 하면 Cursor 레이아웃에 맞게 `.cursor/skills/` 아래에 추가합니다.
 
@@ -405,7 +405,7 @@ docs: improve contributing guide
 
 ## 체크리스트
 - [ ] 형식 가이드라인 준수
-- [ ] Claude Code에서 테스트 완료
+- [ ] JK에서 테스트 완료
 - [ ] 민감한 정보 없음 (API 키, 경로)
 - [ ] 명확한 설명 포함
 ```
@@ -445,7 +445,7 @@ docs: improve contributing guide
 
 ## 질문이 있으신가요?
 
-- **이슈:** [github.com/affaan-m/everything-claude-code/issues](https://github.com/affaan-m/everything-claude-code/issues)
+- **이슈:** [github.com/affaan-m/everything-jk/issues](https://github.com/affaan-m/everything-jk/issues)
 - **X/Twitter:** [@affaanmustafa](https://x.com/affaanmustafa)
 
 ---

@@ -12,7 +12,7 @@ Use com cautela:
 - Habilite para planos confiáveis e bem definidos
 - Desabilite para trabalho exploratório
 - Nunca use a flag dangerously-skip-permissions
-- Configure `allowedTools` em `~/.claude.json` em vez disso
+- Configure `allowedTools` em `~/.jk.json` em vez disso
 
 ## Melhores Práticas para TodoWrite
 

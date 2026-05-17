@@ -1,6 +1,6 @@
 ---
 description: Save verification state and progress checkpoint
-agent: everything-claude-code:build
+agent: everything-jk:build
 ---
 
 # Checkpoint Command

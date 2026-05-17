@@ -14,7 +14,7 @@ paths:
 
 ## PostToolUse 钩子
 
-在 `~/.claude/settings.json` 中配置：
+在 `~/.jk/settings.json` 中配置：
 
 * **dotnet format**：自动格式化编辑过的 C# 文件并应用分析器修复
 * **dotnet build**：验证编辑后解决方案或项目是否仍能编译

@@ -123,7 +123,7 @@ Bu doküman Türkçe çevirilerin terminoloji karşılıklarını kayıt altına
 | CVE | CVE | - | İngilizce tutulur |
 | AgentShield | AgentShield | - | Ürün adı korunur |
 | NanoClaw | NanoClaw | - | Ürün adı korunur |
-| ECC Tools | ECC Tools | - | Ürün adı korunur |
+| JK Tools | JK Tools | - | Ürün adı korunur |
 
 ---
 
@@ -134,7 +134,7 @@ Bu doküman Türkçe çevirilerin terminoloji karşılıklarını kayıt altına
 3. **Framework Adları**: İngilizce tutulur (React, Next.js, Vue, Django)
 4. **Teknik Kısaltmalar**: İngilizce tutulur (API, CLI, IDE, MCP, TDD, E2E, CI/CD)
 5. **Git Terimleri**: Çoğunlukla İngilizce tutulur (commit, PR, fork, branch, merge)
-6. **ECC Terimleri**: İngilizce tutulur (agent, hook, skill, command, rule, harness)
+6. **JK Terimleri**: İngilizce tutulur (agent, hook, skill, command, rule, harness)
 7. **Kod İçeriği**: Çevrilmez (değişken adları, fonksiyon adları orijinal haliyle, açıklama yorumları çevrilir)
 8. **İlk Kullanım**: Kısaltmalar ilk kullanımda açılır
 9. **Bağlamsal Terimler**: Bazı terimler bağlama göre Türkçe veya İngilizce kullanılır (workflow, codebase, context, vb.)
@@ -151,7 +151,7 @@ Yazılım geliştirme ekosisteminde, özellikle AI agent harness sistemlerinde k
 
 2. **Ekosistem bütünlüğü**: Geliştiriciler bu terimleri İngilizce olarak öğreniyor ve kullanıyor. Türkçeleştirmek kafa karışıklığına yol açabilir.
 
-3. **Dokümantasyon uyumu**: Orijinal Claude Code dokümantasyonu ve topluluk kaynaklarıyla uyum için İngilizce terimler korunur.
+3. **Dokümantasyon uyumu**: Orijinal JK dokümantasyonu ve topluluk kaynaklarıyla uyum için İngilizce terimler korunur.
 
 4. **Kod-doküman tutarlılığı**: Kod içinde bu terimler İngilizce kullanıldığından, dokümantasyonda da aynı terimleri kullanmak tutarlılık sağlar.
 

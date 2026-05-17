@@ -132,7 +132,7 @@ Bu kontrol listesi, tamamlanmayı tüm adımlar yapılana kadar engelleyen bir `
 - **Güvenilirlik için istemler yerine kancalar**: LLM'ler talimatları ~%20 oranında unutur. `PostToolUse` kancaları kontrol listelerini araç seviyesinde zorunlu kılar — LLM fiziksel olarak bunları atlayamaz.
 - **Deterministik mantık için scriptler**: Takvim matematiği, saat dilimi işleme, boş slot hesaplama — `calendar-suggest.js` kullanın, LLM kullanmayın.
 - **Bilgi dosyaları bellektir**: `relationships.md`, `preferences.md`, `todo.md` durumsuz oturumlar boyunca git üzerinden kalıcıdır.
-- **Kurallar sistem enjektelidir**: `.claude/rules/*.md` dosyaları her oturumda otomatik yüklenir. İstem talimatlarının aksine, LLM bunları görmezden gelmeyi seçemez.
+- **Kurallar sistem enjektelidir**: `.jk/rules/*.md` dosyaları her oturumda otomatik yüklenir. İstem talimatlarının aksine, LLM bunları görmezden gelmeyi seçemez.
 
 ## Örnek Çağrılar
 
@@ -145,7 +145,7 @@ claude /schedule-reply "Yönetim kurulu toplantısı hakkında Sarah'ya yanıt v
 
 ## Ön Koşullar
 
-- [Claude Code](https://docs.anthropic.com/en/docs/claude-code)
+- [JK](https://docs.anthropic.com/en/docs/jk)
 - Gmail CLI (örn. @pterm tarafından gog)
 - Node.js 18+ (calendar-suggest.js için)
 - İsteğe bağlı: Slack MCP sunucusu, Matrix köprüsü (LINE), Chrome + Playwright (Messenger)

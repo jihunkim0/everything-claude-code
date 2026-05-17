@@ -320,7 +320,7 @@ REDフェーズをスキップしてはいけません。テストの前にコ�
 ## 関連エージェント
 
 このコマンドは以下の場所にある`tdd-guide`エージェントを呼び出します:
-`~/.claude/agents/tdd-guide.md`
+`~/.jk/agents/tdd-guide.md`
 
 また、以下の場所にある`tdd-workflow`スキルを参照できます:
-`~/.claude/skills/tdd-workflow/`
+`~/.jk/skills/tdd-workflow/`

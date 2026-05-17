@@ -1,19 +1,19 @@
 ---
 name: continuous-learning-v2
 description: 훅을 통해 세션을 관찰하고, 신뢰도 점수가 있는 원자적 본능을 생성하며, 이를 스킬/명령어/에이전트로 진화시키는 본능 기반 학습 시스템. v2.1에서는 프로젝트 간 오염을 방지하기 위한 프로젝트 범위 본능이 추가되었습니다.
-origin: ECC
+origin: JK
 version: 2.1.0
 ---
 
 # 지속적 학습 v2.1 - 본능 기반 아키텍처
 
-Claude Code 세션을 원자적 "본능(instinct)" -- 신뢰도 점수가 있는 작은 학습된 행동 -- 을 통해 재사용 가능한 지식으로 변환하는 고급 학습 시스템입니다.
+JK 세션을 원자적 "본능(instinct)" -- 신뢰도 점수가 있는 작은 학습된 행동 -- 을 통해 재사용 가능한 지식으로 변환하는 고급 학습 시스템입니다.
 
 **v2.1**에서는 **프로젝트 범위 본능**이 추가되었습니다 -- React 패턴은 React 프로젝트에, Python 규칙은 Python 프로젝트에 유지되며, 범용 패턴(예: "항상 입력 유효성 검사")은 전역으로 공유됩니다.
 
 ## 활성화 시점
 
-- Claude Code 세션에서 자동 학습 설정 시
+- JK 세션에서 자동 학습 설정 시
 - 훅을 통한 본능 기반 행동 추출 구성 시
 - 학습된 행동의 신뢰도 임계값 조정 시
 - 본능 라이브러리 검토, 내보내기, 가져오기 시
@@ -25,7 +25,7 @@ Claude Code 세션을 원자적 "본능(instinct)" -- 신뢰도 점수가 있는
 
 | 기능 | v2.0 | v2.1 |
 |---------|------|------|
-| 저장소 | 전역 (~/.claude/homunculus/) | 프로젝트 범위 (projects/<hash>/) |
+| 저장소 | 전역 (~/.jk/homunculus/) | 프로젝트 범위 (projects/<hash>/) |
 | 범위 | 모든 본능이 어디서나 적용 | 프로젝트 범위 + 전역 |
 | 감지 | 없음 | git remote URL / 저장소 경로 |
 | 승격 | 해당 없음 | 2개 이상 프로젝트에서 확인 시 프로젝트 -> 전역 |
@@ -126,26 +126,26 @@ Use functional patterns over classes when appropriate.
 
 시스템이 현재 프로젝트를 자동으로 감지합니다:
 
-1. **`CLAUDE_PROJECT_DIR` 환경 변수** (최우선 순위)
+1. **`JK_PROJECT_DIR` 환경 변수** (최우선 순위)
 2. **`git remote get-url origin`** -- 이식 가능한 프로젝트 ID를 생성하기 위해 해시됨 (서로 다른 머신에서 같은 저장소는 같은 ID를 가짐)
 3. **`git rev-parse --show-toplevel`** -- 저장소 경로를 사용한 폴백 (머신별)
 4. **전역 폴백** -- 프로젝트가 감지되지 않으면 본능은 전역 범위로 이동
 
-각 프로젝트는 12자 해시 ID를 받습니다 (예: `a1b2c3d4e5f6`). `~/.claude/homunculus/projects.json`의 레지스트리 파일이 ID를 사람이 읽을 수 있는 이름에 매핑합니다.
+각 프로젝트는 12자 해시 ID를 받습니다 (예: `a1b2c3d4e5f6`). `~/.jk/homunculus/projects.json`의 레지스트리 파일이 ID를 사람이 읽을 수 있는 이름에 매핑합니다.
 
 ## 빠른 시작
 
 ### 1. 관찰 훅 활성화
 
-`~/.claude/settings.json`에 추가하세요.
+`~/.jk/settings.json`에 추가하세요.
 
 **플러그인으로 설치한 경우** (권장):
 
-`~/.claude/settings.json`에 추가 hook 블록을 넣지 마세요. Claude Code v2.1+가 플러그인의 `hooks/hooks.json`을 자동으로 로드하며, `observe.sh`는 이미 그곳에 등록되어 있습니다.
+`~/.jk/settings.json`에 추가 hook 블록을 넣지 마세요. JK v2.1+가 플러그인의 `hooks/hooks.json`을 자동으로 로드하며, `observe.sh`는 이미 그곳에 등록되어 있습니다.
 
-이전에 `observe.sh`를 `~/.claude/settings.json`에 복사했다면 중복된 `PreToolUse` / `PostToolUse` 블록을 제거하세요. 중복 등록은 이중 실행과 `${CLAUDE_PLUGIN_ROOT}` 해석 오류를 일으킵니다. 이 변수는 플러그인 소유 `hooks/hooks.json` 항목에서만 확장됩니다.
+이전에 `observe.sh`를 `~/.jk/settings.json`에 복사했다면 중복된 `PreToolUse` / `PostToolUse` 블록을 제거하세요. 중복 등록은 이중 실행과 `${JK_PLUGIN_ROOT}` 해석 오류를 일으킵니다. 이 변수는 플러그인 소유 `hooks/hooks.json` 항목에서만 확장됩니다.
 
-**수동으로 `~/.claude/skills`에 설치한 경우**, 아래 내용을 `~/.claude/settings.json`에 추가하세요:
+**수동으로 `~/.jk/skills`에 설치한 경우**, 아래 내용을 `~/.jk/settings.json`에 추가하세요:
 
 ```json
 {
@@ -154,14 +154,14 @@ Use functional patterns over classes when appropriate.
       "matcher": "*",
       "hooks": [{
         "type": "command",
-        "command": "~/.claude/skills/continuous-learning-v2/hooks/observe.sh"
+        "command": "~/.jk/skills/continuous-learning-v2/hooks/observe.sh"
       }]
     }],
     "PostToolUse": [{
       "matcher": "*",
       "hooks": [{
         "type": "command",
-        "command": "~/.claude/skills/continuous-learning-v2/hooks/observe.sh"
+        "command": "~/.jk/skills/continuous-learning-v2/hooks/observe.sh"
       }]
     }]
   }
@@ -174,7 +174,7 @@ Use functional patterns over classes when appropriate.
 
 ```bash
 # Global directories
-mkdir -p ~/.claude/homunculus/{instincts/{personal,inherited},evolved/{agents,skills,commands},projects}
+mkdir -p ~/.jk/homunculus/{instincts/{personal,inherited},evolved/{agents,skills,commands},projects}
 
 # Project directories are auto-created when the hook first runs in a git repo
 ```
@@ -227,7 +227,7 @@ mkdir -p ~/.claude/homunculus/{instincts/{personal,inherited},evolved/{agents,sk
 ## 파일 구조
 
 ```
-~/.claude/homunculus/
+~/.jk/homunculus/
 +-- identity.json           # 프로필, 기술 수준
 +-- projects.json           # 레지스트리: 프로젝트 해시 -> 이름/경로/리모트
 +-- observations.jsonl      # 전역 관찰 결과 (폴백)
@@ -322,8 +322,8 @@ python3 instinct-cli.py promote --dry-run
 ## 하위 호환성
 
 v2.1은 v2.0 및 v1과 완전히 호환됩니다:
-- `~/.claude/homunculus/instincts/`의 기존 전역 본능이 전역 본능으로 계속 작동
-- v1의 기존 `~/.claude/skills/learned/` 스킬이 계속 작동
+- `~/.jk/homunculus/instincts/`의 기존 전역 본능이 전역 본능으로 계속 작동
+- v1의 기존 `~/.jk/skills/learned/` 스킬이 계속 작동
 - Stop 훅이 여전히 실행됨 (하지만 이제 v2에도 데이터를 공급)
 - 점진적 마이그레이션: 둘 다 병렬로 실행 가능
 

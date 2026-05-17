@@ -29,7 +29,7 @@ description: 任意の自動コンパクションではなく、タスクフェ�
 
 ## フック設定
 
-`~/.claude/settings.json`に追加：
+`~/.jk/settings.json`に追加：
 
 ```json
 {
@@ -38,7 +38,7 @@ description: 任意の自動コンパクションではなく、タスクフェ�
       "matcher": "tool == \"Edit\" || tool == \"Write\"",
       "hooks": [{
         "type": "command",
-        "command": "~/.claude/skills/strategic-compact/suggest-compact.sh"
+        "command": "~/.jk/skills/strategic-compact/suggest-compact.sh"
       }]
     }]
   }

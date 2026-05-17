@@ -27,11 +27,11 @@ node scripts/setup-package-manager.js --list
 
 在确定使用哪个包管理器时，会按以下顺序检查：
 
-1. **环境变量**：`CLAUDE_PACKAGE_MANAGER`
-2. **项目配置**：`.claude/package-manager.json`
+1. **环境变量**：`JK_PACKAGE_MANAGER`
+2. **项目配置**：`.jk/package-manager.json`
 3. **package.json**：`packageManager` 字段
 4. **锁文件**：package-lock.json、yarn.lock、pnpm-lock.yaml 或 bun.lockb 的存在
-5. **全局配置**：`~/.claude/package-manager.json`
+5. **全局配置**：`~/.jk/package-manager.json`
 6. **回退方案**：第一个可用的包管理器 (pnpm > bun > yarn > npm)
 
 ## 配置文件
@@ -39,7 +39,7 @@ node scripts/setup-package-manager.js --list
 ### 全局配置
 
 ```json
-// ~/.claude/package-manager.json
+// ~/.jk/package-manager.json
 {
   "packageManager": "pnpm"
 }
@@ -48,7 +48,7 @@ node scripts/setup-package-manager.js --list
 ### 项目配置
 
 ```json
-// .claude/package-manager.json
+// .jk/package-manager.json
 {
   "packageManager": "bun"
 }
@@ -64,14 +64,14 @@ node scripts/setup-package-manager.js --list
 
 ## 环境变量
 
-设置 `CLAUDE_PACKAGE_MANAGER` 以覆盖所有其他检测方法：
+设置 `JK_PACKAGE_MANAGER` 以覆盖所有其他检测方法：
 
 ```bash
 # Windows (PowerShell)
-$env:CLAUDE_PACKAGE_MANAGER = "pnpm"
+$env:JK_PACKAGE_MANAGER = "pnpm"
 
 # macOS/Linux
-export CLAUDE_PACKAGE_MANAGER=pnpm
+export JK_PACKAGE_MANAGER=pnpm
 ```
 
 ## 运行检测

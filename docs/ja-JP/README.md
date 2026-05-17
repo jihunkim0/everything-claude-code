@@ -1,10 +1,10 @@
 **言語:** [English](../../README.md) | [Português (Brasil)](../pt-BR/README.md) | [简体中文](../../README.zh-CN.md) | [繁體中文](../zh-TW/README.md) | [日本語](README.md) | [한국어](../ko-KR/README.md) | [Türkçe](../tr/README.md)
 
-# Everything Claude Code
+# Everything JK
 
-[![Stars](https://img.shields.io/github/stars/affaan-m/everything-claude-code?style=flat)](https://github.com/affaan-m/everything-claude-code/stargazers)
-[![Forks](https://img.shields.io/github/forks/affaan-m/everything-claude-code?style=flat)](https://github.com/affaan-m/everything-claude-code/network/members)
-[![Contributors](https://img.shields.io/github/contributors/affaan-m/everything-claude-code?style=flat)](https://github.com/affaan-m/everything-claude-code/graphs/contributors)
+[![Stars](https://img.shields.io/github/stars/affaan-m/everything-jk?style=flat)](https://github.com/affaan-m/everything-jk/stargazers)
+[![Forks](https://img.shields.io/github/forks/affaan-m/everything-jk?style=flat)](https://github.com/affaan-m/everything-jk/network/members)
+[![Contributors](https://img.shields.io/github/contributors/affaan-m/everything-jk?style=flat)](https://github.com/affaan-m/everything-jk/graphs/contributors)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Shell](https://img.shields.io/badge/-Shell-4EAA25?logo=gnu-bash&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/-TypeScript-3178C6?logo=typescript&logoColor=white)
@@ -27,7 +27,7 @@
 
 ---
 
-**Anthropicハッカソン優勝者による完全なClaude Code設定集。**
+**Anthropicハッカソン優勝者による完全なJK設定集。**
 
 10ヶ月以上の集中的な日常使用により、実際のプロダクト構築の過程で進化した、本番環境対応のエージェント、スキル、フック、コマンド、ルール、MCP設定。
 
@@ -41,12 +41,12 @@
 <tr>
 <td width="50%">
 <a href="https://x.com/affaanmustafa/status/2012378465664745795">
-<img src="https://github.com/user-attachments/assets/1a471488-59cc-425b-8345-5245c7efbcef" alt="The Shorthand Guide to Everything Claude Code" />
+<img src="https://github.com/user-attachments/assets/1a471488-59cc-425b-8345-5245c7efbcef" alt="The Shorthand Guide to Everything JK" />
 </a>
 </td>
 <td width="50%">
 <a href="https://x.com/affaanmustafa/status/2014040193557471352">
-<img src="https://github.com/user-attachments/assets/c9ca43bc-b149-427f-b551-af6840c368f0" alt="The Longform Guide to Everything Claude Code" />
+<img src="https://github.com/user-attachments/assets/c9ca43bc-b149-427f-b551-af6840c368f0" alt="The Longform Guide to Everything JK" />
 </a>
 </td>
 </tr>
@@ -71,7 +71,7 @@
 
 ### v1.4.1 — バグ修正（2026年2月）
 
-- **instinctインポート時のコンテンツ喪失を修正** — `/instinct-import`実行時に`parse_instinct_file()`がfrontmatter後のすべてのコンテンツ（Action、Evidence、Examplesセクション）を暗黙的に削除していた問題を修正。コミュニティ貢献者@ericcai0814により解決されました（[#148](https://github.com/affaan-m/everything-claude-code/issues/148), [#161](https://github.com/affaan-m/everything-claude-code/pull/161)）
+- **instinctインポート時のコンテンツ喪失を修正** — `/instinct-import`実行時に`parse_instinct_file()`がfrontmatter後のすべてのコンテンツ（Action、Evidence、Examplesセクション）を暗黙的に削除していた問題を修正。コミュニティ貢献者@ericcai0814により解決されました（[#148](https://github.com/affaan-m/everything-jk/issues/148), [#161](https://github.com/affaan-m/everything-jk/pull/161)）
 
 ### v1.4.0 — マルチ言語ルール、インストールウィザード & PM2（2026年2月）
 
@@ -95,7 +95,7 @@
 - **セッション管理** — セッション履歴用の`/sessions`コマンド
 - **継続的学習 v2** — 信頼度スコアリング、インポート/エクスポート、進化を伴うinstinctベースの学習
 
-完全なチェンジログは[Releases](https://github.com/affaan-m/everything-claude-code/releases)を参照してください。
+完全なチェンジログは[Releases](https://github.com/affaan-m/everything-jk/releases)を参照してください。
 
 ---
 
@@ -107,27 +107,27 @@
 
 ```bash
 # マーケットプレイスを追加
-/plugin marketplace add https://github.com/affaan-m/everything-claude-code
+/plugin marketplace add https://github.com/affaan-m/everything-jk
 
 # プラグインをインストール
-/plugin install everything-claude-code
+/plugin install everything-jk
 ```
 
 ### ステップ2：ルールをインストール（必須）
 
-> WARNING: **重要:** Claude Codeプラグインは`rules`を自動配布できません。手動でインストールしてください：
+> WARNING: **重要:** JKプラグインは`rules`を自動配布できません。手動でインストールしてください：
 
 ```bash
 # まずリポジトリをクローン
-git clone https://github.com/affaan-m/everything-claude-code.git
+git clone https://github.com/affaan-m/everything-jk.git
 
 # 共通ルールをインストール（必須）
-cp -r everything-claude-code/rules/common/* ~/.claude/rules/
+cp -r everything-jk/rules/common/* ~/.jk/rules/
 
 # 言語固有ルールをインストール（スタックを選択）
-cp -r everything-claude-code/rules/typescript/* ~/.claude/rules/
-cp -r everything-claude-code/rules/python/* ~/.claude/rules/
-cp -r everything-claude-code/rules/golang/* ~/.claude/rules/
+cp -r everything-jk/rules/typescript/* ~/.jk/rules/
+cp -r everything-jk/rules/python/* ~/.jk/rules/
+cp -r everything-jk/rules/golang/* ~/.jk/rules/
 ```
 
 ### ステップ3：使用開始
@@ -140,7 +140,7 @@ cp -r everything-claude-code/rules/golang/* ~/.claude/rules/
 # /plan "ユーザー認証を追加"
 
 # 利用可能なコマンドを確認
-/plugin list everything-claude-code@everything-claude-code
+/plugin list everything-jk@everything-jk
 ```
 
 **完了です！** これで13のエージェント、43のスキル、31のコマンドにアクセスできます。
@@ -155,18 +155,18 @@ cp -r everything-claude-code/rules/golang/* ~/.claude/rules/
 
 プラグインは、以下の優先順位で、お好みのパッケージマネージャー（npm、pnpm、yarn、bun）を自動検出します：
 
-1. **環境変数**: `CLAUDE_PACKAGE_MANAGER`
-2. **プロジェクト設定**: `.claude/package-manager.json`
+1. **環境変数**: `JK_PACKAGE_MANAGER`
+2. **プロジェクト設定**: `.jk/package-manager.json`
 3. **package.json**: `packageManager` フィールド
 4. **ロックファイル**: package-lock.json、yarn.lock、pnpm-lock.yaml、bun.lockb から検出
-5. **グローバル設定**: `~/.claude/package-manager.json`
+5. **グローバル設定**: `~/.jk/package-manager.json`
 6. **フォールバック**: 最初に利用可能なパッケージマネージャー
 
 お好みのパッケージマネージャーを設定するには：
 
 ```bash
 # 環境変数経由
-export CLAUDE_PACKAGE_MANAGER=pnpm
+export JK_PACKAGE_MANAGER=pnpm
 
 # グローバル設定経由
 node scripts/setup-package-manager.js --global pnpm
@@ -178,17 +178,17 @@ node scripts/setup-package-manager.js --project bun
 node scripts/setup-package-manager.js --detect
 ```
 
-または Claude Code で `/setup-pm` コマンドを使用。
+または JK で `/setup-pm` コマンドを使用。
 
 ---
 
 ## 含まれるもの
 
-このリポジトリは**Claude Codeプラグイン**です - 直接インストールするか、コンポーネントを手動でコピーできます。
+このリポジトリは**JKプラグイン**です - 直接インストールするか、コンポーネントを手動でコピーできます。
 
 ```
-everything-claude-code/
-|-- .claude-plugin/   # プラグインとマーケットプレイスマニフェスト
+everything-jk/
+|-- .jk-plugin/   # プラグインとマーケットプレイスマニフェスト
 |   |-- plugin.json         # プラグインメタデータとコンポーネントパス
 |   |-- marketplace.json    # /plugin marketplace add 用のマーケットプレイスカタログ
 |
@@ -261,7 +261,7 @@ everything-claude-code/
 |   |-- multi-frontend.md   # /multi-frontend - フロントエンド マルチサービス オーケストレーション（新規）
 |   |-- multi-workflow.md   # /multi-workflow - 一般的なマルチサービス ワークフロー（新規）
 |
-|-- rules/            # 常に従うべきガイドライン（~/.claude/rules/ にコピー）
+|-- rules/            # 常に従うべきガイドライン（~/.jk/rules/ にコピー）
 |   |-- README.md            # 構造概要とインストールガイド
 |   |-- common/              # 言語非依存の原則
 |   |   |-- coding-style.md    # イミュータビリティ、ファイル組織
@@ -319,7 +319,7 @@ everything-claude-code/
 
 ### スキル作成ツール
 
-リポジトリから Claude Code スキルを生成する 2 つの方法：
+リポジトリから JK スキルを生成する 2 つの方法：
 
 #### オプション A：ローカル分析（ビルトイン）
 
@@ -346,33 +346,33 @@ everything-claude-code/
 ```
 
 両オプションで生成されるもの：
-- **SKILL.mdファイル** - Claude Codeですぐに使えるスキル
+- **SKILL.mdファイル** - JKですぐに使えるスキル
 - **instinctコレクション** - continuous-learning-v2用
 - **パターン抽出** - コミット履歴からの学習
 
 ### AgentShield — セキュリティ監査ツール
 
-Claude Code 設定の脆弱性、誤設定、インジェクションリスクをスキャンします。
+JK 設定の脆弱性、誤設定、インジェクションリスクをスキャンします。
 
 ```bash
 # クイックスキャン（インストール不要）
-npx ecc-agentshield scan
+npx jk-agentshield scan
 
 # 安全な問題を自動修正
-npx ecc-agentshield scan --fix
+npx jk-agentshield scan --fix
 
 # Opus 4.6 による深い分析
-npx ecc-agentshield scan --opus --stream
+npx jk-agentshield scan --opus --stream
 
 # ゼロから安全な設定を生成
-npx ecc-agentshield init
+npx jk-agentshield init
 ```
 
 CLAUDE.md、settings.json、MCP サーバー、フック、エージェント定義をチェックします。セキュリティグレード（A-F）と実行可能な結果を生成します。
 
-Claude Codeで`/security-scan`を実行、または[GitHub Action](https://github.com/affaan-m/agentshield)でCIに追加できます。
+JKで`/security-scan`を実行、または[GitHub Action](https://github.com/affaan-m/agentshield)でCIに追加できます。
 
-[GitHub](https://github.com/affaan-m/agentshield) | [npm](https://www.npmjs.com/package/ecc-agentshield)
+[GitHub](https://github.com/affaan-m/agentshield) | [npm](https://www.npmjs.com/package/jk-agentshield)
 
 ### 継続的学習 v2
 
@@ -391,11 +391,11 @@ instinctベースの学習システムがパターンを自動学習：
 
 ## 要件
 
-### Claude Code CLI バージョン
+### JK CLI バージョン
 
 **最小バージョン: v2.1.0 以上**
 
-このプラグインは Claude Code CLI v2.1.0+ が必要です。プラグインシステムがフックを処理する方法が変更されたためです。
+このプラグインは JK CLI v2.1.0+ が必要です。プラグインシステムがフックを処理する方法が変更されたためです。
 
 バージョンを確認：
 ```bash
@@ -404,15 +404,15 @@ claude --version
 
 ### 重要: フック自動読み込み動作
 
-> WARNING: **貢献者向け:** `.claude-plugin/plugin.json`に`"hooks"`フィールドを追加しないでください。これは回帰テストで強制されます。
+> WARNING: **貢献者向け:** `.jk-plugin/plugin.json`に`"hooks"`フィールドを追加しないでください。これは回帰テストで強制されます。
 
-Claude Code v2.1+は、インストール済みプラグインの`hooks/hooks.json`（規約）を自動読み込みします。`plugin.json`で明示的に宣言するとエラーが発生します：
+JK v2.1+は、インストール済みプラグインの`hooks/hooks.json`（規約）を自動読み込みします。`plugin.json`で明示的に宣言するとエラーが発生します：
 
 ```
 Duplicate hook file detected: ./hooks/hooks.json is already resolved to a loaded file
 ```
 
-**背景:** これは本リポジトリで複数の修正/リバート循環を引き起こしました（[#29](https://github.com/affaan-m/everything-claude-code/issues/29), [#52](https://github.com/affaan-m/everything-claude-code/issues/52), [#103](https://github.com/affaan-m/everything-claude-code/issues/103)）。Claude Codeバージョン間で動作が変わったため混乱がありました。今後を防ぐため回帰テストがあります。
+**背景:** これは本リポジトリで複数の修正/リバート循環を引き起こしました（[#29](https://github.com/affaan-m/everything-jk/issues/29), [#52](https://github.com/affaan-m/everything-jk/issues/52), [#103](https://github.com/affaan-m/everything-jk/issues/103)）。JKバージョン間で動作が変わったため混乱がありました。今後を防ぐため回帰テストがあります。
 
 ---
 
@@ -420,17 +420,17 @@ Duplicate hook file detected: ./hooks/hooks.json is already resolved to a loaded
 
 ### オプション1：プラグインとしてインストール（推奨）
 
-このリポジトリを使用する最も簡単な方法 - Claude Codeプラグインとしてインストール：
+このリポジトリを使用する最も簡単な方法 - JKプラグインとしてインストール：
 
 ```bash
 # このリポジトリをマーケットプレイスとして追加
-/plugin marketplace add https://github.com/affaan-m/everything-claude-code
+/plugin marketplace add https://github.com/affaan-m/everything-jk
 
 # プラグインをインストール
-/plugin install everything-claude-code
+/plugin install everything-jk
 ```
 
-または、`~/.claude/settings.json` に直接追加：
+または、`~/.jk/settings.json` に直接追加：
 
 ```json
 {
@@ -438,35 +438,35 @@ Duplicate hook file detected: ./hooks/hooks.json is already resolved to a loaded
     "ecc": {
       "source": {
         "source": "github",
-        "repo": "affaan-m/everything-claude-code"
+        "repo": "affaan-m/everything-jk"
       }
     }
   },
   "enabledPlugins": {
-    "everything-claude-code@everything-claude-code": true
+    "everything-jk@everything-jk": true
   }
 }
 ```
 
 これで、すべてのコマンド、エージェント、スキル、フックにすぐにアクセスできます。
 
-> **注:** Claude Codeプラグインシステムは`rules`をプラグイン経由で配布できません（[アップストリーム制限](https://code.claude.com/docs/en/plugins-reference)）。ルールは手動でインストールする必要があります：
+> **注:** JKプラグインシステムは`rules`をプラグイン経由で配布できません（[アップストリーム制限](https://code.jk.com/docs/en/plugins-reference)）。ルールは手動でインストールする必要があります：
 >
 > ```bash
 > # まずリポジトリをクローン
-> git clone https://github.com/affaan-m/everything-claude-code.git
+> git clone https://github.com/affaan-m/everything-jk.git
 >
 > # オプション A：ユーザーレベルルール（すべてのプロジェクトに適用）
-> mkdir -p ~/.claude/rules
-> cp -r everything-claude-code/rules/common/* ~/.claude/rules/
-> cp -r everything-claude-code/rules/typescript/* ~/.claude/rules/   # スタックを選択
-> cp -r everything-claude-code/rules/python/* ~/.claude/rules/
-> cp -r everything-claude-code/rules/golang/* ~/.claude/rules/
+> mkdir -p ~/.jk/rules
+> cp -r everything-jk/rules/common/* ~/.jk/rules/
+> cp -r everything-jk/rules/typescript/* ~/.jk/rules/   # スタックを選択
+> cp -r everything-jk/rules/python/* ~/.jk/rules/
+> cp -r everything-jk/rules/golang/* ~/.jk/rules/
 >
 > # オプション B：プロジェクトレベルルール（現在のプロジェクトのみ）
-> mkdir -p .claude/rules
-> cp -r everything-claude-code/rules/common/* .claude/rules/
-> cp -r everything-claude-code/rules/typescript/* .claude/rules/     # スタックを選択
+> mkdir -p .jk/rules
+> cp -r everything-jk/rules/common/* .jk/rules/
+> cp -r everything-jk/rules/typescript/* .jk/rules/     # スタックを選択
 > ```
 
 ---
@@ -477,33 +477,33 @@ Duplicate hook file detected: ./hooks/hooks.json is already resolved to a loaded
 
 ```bash
 # リポジトリをクローン
-git clone https://github.com/affaan-m/everything-claude-code.git
+git clone https://github.com/affaan-m/everything-jk.git
 
 # エージェントを Claude 設定にコピー
-cp everything-claude-code/agents/*.md ~/.claude/agents/
+cp everything-jk/agents/*.md ~/.jk/agents/
 
 # ルール（共通 + 言語固有）をコピー
-cp -r everything-claude-code/rules/common/* ~/.claude/rules/
-cp -r everything-claude-code/rules/typescript/* ~/.claude/rules/   # スタックを選択
-cp -r everything-claude-code/rules/python/* ~/.claude/rules/
-cp -r everything-claude-code/rules/golang/* ~/.claude/rules/
+cp -r everything-jk/rules/common/* ~/.jk/rules/
+cp -r everything-jk/rules/typescript/* ~/.jk/rules/   # スタックを選択
+cp -r everything-jk/rules/python/* ~/.jk/rules/
+cp -r everything-jk/rules/golang/* ~/.jk/rules/
 
 # コマンドをコピー
-cp everything-claude-code/commands/*.md ~/.claude/commands/
+cp everything-jk/commands/*.md ~/.jk/commands/
 
 # スキルをコピー
-cp -r everything-claude-code/skills/* ~/.claude/skills/
+cp -r everything-jk/skills/* ~/.jk/skills/
 ```
 
 #### settings.json にフックを追加
 
-手動インストール時のみ、`hooks/hooks.json` のフックを `~/.claude/settings.json` にコピーします。
+手動インストール時のみ、`hooks/hooks.json` のフックを `~/.jk/settings.json` にコピーします。
 
-`/plugin install` で ECC を導入した場合は、これらのフックを `settings.json` にコピーしないでください。Claude Code v2.1+ はプラグインの `hooks/hooks.json` を自動読み込みするため、二重登録すると重複実行や `${CLAUDE_PLUGIN_ROOT}` の解決失敗が発生します。
+`/plugin install` で JK を導入した場合は、これらのフックを `settings.json` にコピーしないでください。JK v2.1+ はプラグインの `hooks/hooks.json` を自動読み込みするため、二重登録すると重複実行や `${JK_PLUGIN_ROOT}` の解決失敗が発生します。
 
 #### MCP を設定
 
-`mcp-configs/mcp-servers.json` から必要な MCP サーバーを `~/.claude.json` にコピーします。
+`mcp-configs/mcp-servers.json` から必要な MCP サーバーを `~/.jk.json` にコピーします。
 
 **重要:** `YOUR_*_HERE`プレースホルダーを実際のAPIキーに置き換えてください。
 
@@ -611,13 +611,13 @@ node tests/hooks/hooks.test.js
 
 ## Cursor IDE サポート
 
-ecc-universal は [Cursor IDE](https://cursor.com) の事前翻訳設定を含みます。`.cursor/` ディレクトリには、Cursor フォーマット向けに適応されたルール、エージェント、スキル、コマンド、MCP 設定が含まれています。
+jk-universal は [Cursor IDE](https://cursor.com) の事前翻訳設定を含みます。`.cursor/` ディレクトリには、Cursor フォーマット向けに適応されたルール、エージェント、スキル、コマンド、MCP 設定が含まれています。
 
 ### クイックスタート (Cursor)
 
 ```bash
 # パッケージをインストール
-npm install ecc-universal
+npm install jk-universal
 
 # 言語をインストール
 ./install.sh --target cursor typescript
@@ -626,7 +626,7 @@ npm install ecc-universal
 
 ### 翻訳内容
 
-| コンポーネント | Claude Code → Cursor | パリティ |
+| コンポーネント | JK → Cursor | パリティ |
 |-----------|---------------------|--------|
 | Rules | YAML フロントマター追加、パスフラット化 | 完全 |
 | Agents | モデル ID 展開、ツール → 読み取り専用フラグ | 完全 |
@@ -641,7 +641,7 @@ npm install ecc-universal
 
 ## OpenCodeサポート
 
-ECCは**フルOpenCodeサポート**をプラグインとフック含めて提供。
+JKは**フルOpenCodeサポート**をプラグインとフック含めて提供。
 
 ### クイックスタート
 
@@ -657,11 +657,11 @@ opencode
 
 ### 機能パリティ
 
-| 機能 | Claude Code | OpenCode | ステータス |
+| 機能 | JK | OpenCode | ステータス |
 |---------|-------------|----------|--------|
-| Agents | PASS: 14 エージェント | PASS: 12 エージェント | **Claude Code がリード** |
-| Commands | PASS: 30 コマンド | PASS: 24 コマンド | **Claude Code がリード** |
-| Skills | PASS: 28 スキル | PASS: 16 スキル | **Claude Code がリード** |
+| Agents | PASS: 14 エージェント | PASS: 12 エージェント | **JK がリード** |
+| Commands | PASS: 30 コマンド | PASS: 24 コマンド | **JK がリード** |
+| Skills | PASS: 28 スキル | PASS: 16 スキル | **JK がリード** |
 | Hooks | PASS: 3 フェーズ | PASS: 20+ イベント | **OpenCode が多い！** |
 | Rules | PASS: 8 ルール | PASS: 8 ルール | **完全パリティ** |
 | MCP Servers | PASS: 完全 | PASS: 完全 | **完全パリティ** |
@@ -669,9 +669,9 @@ opencode
 
 ### プラグイン経由のフックサポート
 
-OpenCodeのプラグインシステムはClaude Codeより高度で、20+イベントタイプ：
+OpenCodeのプラグインシステムはJKより高度で、20+イベントタイプ：
 
-| Claude Code フック | OpenCode プラグインイベント |
+| JK フック | OpenCode プラグインイベント |
 |-----------------|----------------------|
 | PreToolUse | `tool.execute.before` |
 | PostToolUse | `tool.execute.after` |
@@ -714,19 +714,19 @@ OpenCodeのプラグインシステムはClaude Codeより高度で、20+イベ�
 
 **オプション1：直接使用**
 ```bash
-cd everything-claude-code
+cd everything-jk
 opencode
 ```
 
 **オプション2：npmパッケージとしてインストール**
 ```bash
-npm install ecc-universal
+npm install jk-universal
 ```
 
 その後`opencode.json`に追加：
 ```json
 {
-  "plugin": ["ecc-universal"]
+  "plugin": ["jk-universal"]
 }
 ```
 
@@ -741,7 +741,7 @@ npm install ecc-universal
 
 ## 背景
 
-実験的なリリース以来、Claude Codeを使用してきました。2025年9月、[@DRodriguezFX](https://x.com/DRodriguezFX)と一緒にClaude Codeで[zenith.chat](https://zenith.chat)を構築し、Anthropic x Forum Venturesハッカソンで優勝しました。
+実験的なリリース以来、JKを使用してきました。2025年9月、[@DRodriguezFX](https://x.com/DRodriguezFX)と一緒にJKで[zenith.chat](https://zenith.chat)を構築し、Anthropic x Forum Venturesハッカソンで優勝しました。
 
 これらの設定は複数の本番環境アプリケーションで実戦テストされています。
 
@@ -772,14 +772,14 @@ npm install ecc-universal
 
 ## Star 履歴
 
-[![Star History Chart](https://api.star-history.com/svg?repos=affaan-m/everything-claude-code&type=Date)](https://star-history.com/#affaan-m/everything-claude-code&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=affaan-m/everything-jk&type=Date)](https://star-history.com/#affaan-m/everything-jk&Date)
 
 ---
 
 ## リンク
 
-- **簡潔ガイド（まずはこれ）:** [Everything Claude Code 簡潔ガイド](https://x.com/affaanmustafa/status/2012378465664745795)
-- **詳細ガイド（高度）:** [Everything Claude Code 詳細ガイド](https://x.com/affaanmustafa/status/2014040193557471352)
+- **簡潔ガイド（まずはこれ）:** [Everything JK 簡潔ガイド](https://x.com/affaanmustafa/status/2012378465664745795)
+- **詳細ガイド（高度）:** [Everything JK 詳細ガイド](https://x.com/affaanmustafa/status/2014040193557471352)
 - **フォロー:** [@affaanmustafa](https://x.com/affaanmustafa)
 - **zenith.chat:** [zenith.chat](https://zenith.chat)
 - **スキル ディレクトリ:** awesome-agent-skills（コミュニティ管理のエージェントスキル ディレクトリ）

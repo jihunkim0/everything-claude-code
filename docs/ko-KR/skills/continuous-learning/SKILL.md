@@ -1,18 +1,18 @@
 ---
 name: continuous-learning
-description: Claude Code 세션에서 재사용 가능한 패턴을 자동으로 추출하여 향후 사용을 위한 학습된 스킬로 저장합니다.
-origin: ECC
+description: JK 세션에서 재사용 가능한 패턴을 자동으로 추출하여 향후 사용을 위한 학습된 스킬로 저장합니다.
+origin: JK
 ---
 
 # 지속적 학습 스킬
 
-Claude Code 세션 종료 시 자동으로 평가하여 학습된 스킬로 저장할 수 있는 재사용 가능한 패턴을 추출합니다.
+JK 세션 종료 시 자동으로 평가하여 학습된 스킬로 저장할 수 있는 재사용 가능한 패턴을 추출합니다.
 
 ## 활성화 시점
 
-- Claude Code 세션에서 자동 패턴 추출을 설정할 때
+- JK 세션에서 자동 패턴 추출을 설정할 때
 - 세션 평가를 위한 Stop Hook을 구성할 때
-- `~/.claude/skills/learned/`에서 학습된 스킬을 검토하거나 큐레이션할 때
+- `~/.jk/skills/learned/`에서 학습된 스킬을 검토하거나 큐레이션할 때
 - 추출 임계값이나 패턴 카테고리를 조정할 때
 - v1 (이 방식)과 v2 (본능 기반) 접근법을 비교할 때
 
@@ -22,7 +22,7 @@ Claude Code 세션 종료 시 자동으로 평가하여 학습된 스킬로 저�
 
 1. **세션 평가**: 세션에 충분한 메시지가 있는지 확인 (기본값: 10개 이상)
 2. **패턴 감지**: 세션에서 추출 가능한 패턴을 식별
-3. **스킬 추출**: 유용한 패턴을 `~/.claude/skills/learned/`에 저장
+3. **스킬 추출**: 유용한 패턴을 `~/.jk/skills/learned/`에 저장
 
 ## 구성
 
@@ -33,7 +33,7 @@ Claude Code 세션 종료 시 자동으로 평가하여 학습된 스킬로 저�
   "min_session_length": 10,
   "extraction_threshold": "medium",
   "auto_approve": false,
-  "learned_skills_path": "~/.claude/skills/learned/",
+  "learned_skills_path": "~/.jk/skills/learned/",
   "patterns_to_detect": [
     "error_resolution",
     "user_corrections",
@@ -61,7 +61,7 @@ Claude Code 세션 종료 시 자동으로 평가하여 학습된 스킬로 저�
 
 ## Hook 설정
 
-`~/.claude/settings.json`에 추가합니다:
+`~/.jk/settings.json`에 추가합니다:
 
 ```json
 {
@@ -70,7 +70,7 @@ Claude Code 세션 종료 시 자동으로 평가하여 학습된 스킬로 저�
       "matcher": "*",
       "hooks": [{
         "type": "command",
-        "command": "~/.claude/skills/continuous-learning/evaluate-session.sh"
+        "command": "~/.jk/skills/continuous-learning/evaluate-session.sh"
       }]
     }]
   }
@@ -86,7 +86,7 @@ Claude Code 세션 종료 시 자동으로 평가하여 학습된 스킬로 저�
   "min_session_length": 10,
   "extraction_threshold": "medium",
   "auto_approve": false,
-  "learned_skills_path": "~/.claude/skills/learned/"
+  "learned_skills_path": "~/.jk/skills/learned/"
 }
 ```
 
@@ -99,7 +99,7 @@ Claude Code 세션 종료 시 자동으로 평가하여 학습된 스킬로 저�
       "matcher": "*",
       "hooks": [{
         "type": "command",
-        "command": "~/.claude/skills/continuous-learning/evaluate-session.sh"
+        "command": "~/.jk/skills/continuous-learning/evaluate-session.sh"
       }]
     }]
   }

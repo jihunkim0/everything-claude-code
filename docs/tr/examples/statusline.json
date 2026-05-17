@@ -14,6 +14,6 @@
       "T": "Gri - model adı"
     },
     "output_example": "affoon:~/projects/myapp main* ctx:73% sonnet-4.6 14:30 todos:3",
-    "usage": "statusLine objesini ~/.claude/settings.json dosyanıza kopyalayın"
+    "usage": "statusLine objesini ~/.jk/settings.json dosyanıza kopyalayın"
   }
 }

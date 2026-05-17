@@ -1,4 +1,4 @@
-# ECC v2.0.0-rc.1 Launch Checklist
+# JK v2.0.0-rc.1 Launch Checklist
 
 ## Repo
 
@@ -25,7 +25,7 @@
 
 ## Demo Asset Suggestions
 
-- Hermes plus ECC side by side
+- Hermes plus JK side by side
 - release docs being generated or reviewed from the repo
 - a workflow moving from brief to post to checklist
 - `ecc2/` dashboard or session surface with alpha framing
@@ -37,5 +37,5 @@ Use language like:
 - "release candidate"
 - "sanitized operator stack"
 - "cross-harness operating system for agentic work"
-- "ECC is the reusable substrate; Hermes is the operator shell"
+- "JK is the reusable substrate; Hermes is the operator shell"
 - "private/local integrations land after sanitization"

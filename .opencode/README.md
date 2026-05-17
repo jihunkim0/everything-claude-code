@@ -1,18 +1,18 @@
-# OpenCode ECC Plugin
+# OpenCode JK Plugin
 
 > WARNING: This README is specific to OpenCode usage.
-> If you installed ECC via npm (e.g. `npm install opencode-ecc`), refer to the root README instead.
+> If you installed JK via npm (e.g. `npm install opencode-ecc`), refer to the root README instead.
 
-Everything Claude Code (ECC) plugin for OpenCode - agents, commands, hooks, and skills.
+Everything JK (JK) plugin for OpenCode - agents, commands, hooks, and skills.
 
 ## Installation
 
 ## Installation Overview
 
-There are two ways to use Everything Claude Code (ECC):
+There are two ways to use Everything JK (JK):
 
 1. **npm package (recommended for most users)**
-   Install via npm/bun/yarn and use the `ecc-install` CLI to set up rules and agents.
+   Install via npm/bun/yarn and use the `jk-install` CLI to set up rules and agents.
 
 2. **Direct clone / plugin mode**
    Clone the repository and run OpenCode directly inside it.
@@ -22,29 +22,29 @@ Choose the method that matches your workflow below.
 ### Option 1: npm Package
 
 ```bash
-npm install ecc-universal
+npm install jk-universal
 ```
 
 Add to your `opencode.json`:
 
 ```json
 {
-  "plugin": ["ecc-universal"]
+  "plugin": ["jk-universal"]
 }
 ```
 
-This loads the ECC OpenCode plugin module from npm:
+This loads the JK OpenCode plugin module from npm:
 - hook/event integrations
 - bundled custom tools exported by the plugin
 
-It does **not** auto-register the full ECC command/agent/instruction catalog in your project config. For the full OpenCode setup, either:
+It does **not** auto-register the full JK command/agent/instruction catalog in your project config. For the full OpenCode setup, either:
 - run OpenCode inside this repository, or
 - copy the relevant `.opencode/commands/`, `.opencode/prompts/`, `.opencode/instructions/`, and the `instructions`, `agent`, and `command` config entries into your own project
 
-After installation, the `ecc-install` CLI is also available:
+After installation, the `jk-install` CLI is also available:
 
 ```bash
-npx ecc-install typescript
+npx jk-install typescript
 ```
 
 ### Option 2: Direct Use
@@ -52,8 +52,8 @@ npx ecc-install typescript
 Clone and run OpenCode in the repository:
 
 ```bash
-git clone https://github.com/affaan-m/everything-claude-code
-cd everything-claude-code
+git clone https://github.com/affaan-m/everything-jk
+cd everything-jk
 opencode
 ```
 
@@ -132,9 +132,9 @@ opencode
 
 ## Hook Event Mapping
 
-OpenCode's plugin system maps to Claude Code hooks:
+OpenCode's plugin system maps to JK hooks:
 
-| Claude Code | OpenCode |
+| JK | OpenCode |
 |-------------|----------|
 | PreToolUse | `tool.execute.before` |
 | PostToolUse | `tool.execute.after` |
@@ -142,23 +142,23 @@ OpenCode's plugin system maps to Claude Code hooks:
 | SessionStart | `session.created` |
 | SessionEnd | `session.deleted` |
 
-OpenCode has 20+ additional events not available in Claude Code.
+OpenCode has 20+ additional events not available in JK.
 
 ### Hook Runtime Controls
 
-OpenCode plugin hooks honor the same runtime controls used by Claude Code/Cursor:
+OpenCode plugin hooks honor the same runtime controls used by JK/Cursor:
 
 ```bash
-export ECC_HOOK_PROFILE=standard
-export ECC_DISABLED_HOOKS="pre:bash:tmux-reminder,post:edit:typecheck"
+export JK_HOOK_PROFILE=standard
+export JK_DISABLED_HOOKS="pre:bash:tmux-reminder,post:edit:typecheck"
 ```
 
-- `ECC_HOOK_PROFILE`: `minimal`, `standard` (default), `strict`
-- `ECC_DISABLED_HOOKS`: comma-separated hook IDs to disable
+- `JK_HOOK_PROFILE`: `minimal`, `standard` (default), `strict`
+- `JK_DISABLED_HOOKS`: comma-separated hook IDs to disable
 
 ## Skills
 
-The default OpenCode config loads 11 curated ECC skills via the `instructions` array:
+The default OpenCode config loads 11 curated JK skills via the `instructions` array:
 
 - coding-standards
 - backend-patterns

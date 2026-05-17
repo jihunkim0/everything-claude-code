@@ -59,7 +59,7 @@ function replacePluginRootPlaceholders(value, pluginRoot) {
   }
 
   if (typeof value === 'string') {
-    return value.split('${CLAUDE_PLUGIN_ROOT}').join(pluginRoot);
+    return value.split('${JK_PLUGIN_ROOT}').join(pluginRoot);
   }
 
   if (Array.isArray(value)) {
@@ -117,7 +117,7 @@ function buildResolvedClaudeHooks(plan) {
 
 function applyInstallPlan(plan) {
   const resolvedClaudeHooksPlan = buildResolvedClaudeHooks(plan);
-  const disabledServers = parseDisabledMcpServers(process.env.ECC_DISABLED_MCPS);
+  const disabledServers = parseDisabledMcpServers(process.env.JK_DISABLED_MCPS);
 
   for (const operation of plan.operations) {
     fs.mkdirSync(path.dirname(operation.destinationPath), { recursive: true });

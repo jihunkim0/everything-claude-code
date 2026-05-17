@@ -32,7 +32,7 @@ Frontend odaklı iş akışı (Research → Ideation → Plan → Execute → Op
 ```
 # Yeni session çağrısı
 Bash({
-  command: "~/.claude/bin/codeagent-wrapper {{LITE_MODE_FLAG}}--backend gemini --gemini-model gemini-3-pro-preview - \"$PWD\" <<'EOF'
+  command: "~/.jk/bin/codeagent-wrapper {{LITE_MODE_FLAG}}--backend gemini --gemini-model gemini-3-pro-preview - \"$PWD\" <<'EOF'
 ROLE_FILE: <role prompt path>
 <TASK>
 Requirement: <enhanced requirement (veya enhance edilmediyse $ARGUMENTS)>
@@ -47,7 +47,7 @@ EOF",
 
 # Session devam ettirme çağrısı
 Bash({
-  command: "~/.claude/bin/codeagent-wrapper {{LITE_MODE_FLAG}}--backend gemini --gemini-model gemini-3-pro-preview resume <SESSION_ID> - \"$PWD\" <<'EOF'
+  command: "~/.jk/bin/codeagent-wrapper {{LITE_MODE_FLAG}}--backend gemini --gemini-model gemini-3-pro-preview resume <SESSION_ID> - \"$PWD\" <<'EOF'
 ROLE_FILE: <role prompt path>
 <TASK>
 Requirement: <enhanced requirement (veya enhance edilmediyse $ARGUMENTS)>
@@ -65,9 +65,9 @@ EOF",
 
 | Phase | Gemini |
 |-------|--------|
-| Analysis | `~/.claude/.ccg/prompts/gemini/analyzer.md` |
-| Planning | `~/.claude/.ccg/prompts/gemini/architect.md` |
-| Review | `~/.claude/.ccg/prompts/gemini/reviewer.md` |
+| Analysis | `~/.jk/.ccg/prompts/gemini/analyzer.md` |
+| Planning | `~/.jk/.ccg/prompts/gemini/architect.md` |
+| Review | `~/.jk/.ccg/prompts/gemini/reviewer.md` |
 
 **Session Reuse**: Her çağrı `SESSION_ID: xxx` döndürür, sonraki fazlar için `resume xxx` kullan. Phase 2'de `GEMINI_SESSION` kaydet, Phase 3 ve 5'te `resume` kullan.
 
@@ -99,7 +99,7 @@ EOF",
 `[Mode: Ideation]` - Gemini liderliğinde analiz
 
 **Gemini'yi MUTLAKA çağır** (yukarıdaki çağrı spesifikasyonunu takip et):
-- ROLE_FILE: `~/.claude/.ccg/prompts/gemini/analyzer.md`
+- ROLE_FILE: `~/.jk/.ccg/prompts/gemini/analyzer.md`
 - Requirement: Enhanced requirement (veya enhance edilmediyse $ARGUMENTS)
 - Context: Phase 1'den proje context'i
 - OUTPUT: UI fizibilite analizi, önerilen çözümler (en az 2), UX değerlendirmesi
@@ -113,12 +113,12 @@ EOF",
 `[Mode: Plan]` - Gemini liderliğinde planlama
 
 **Gemini'yi MUTLAKA çağır** (session'ı yeniden kullanmak için `resume <GEMINI_SESSION>` kullan):
-- ROLE_FILE: `~/.claude/.ccg/prompts/gemini/architect.md`
+- ROLE_FILE: `~/.jk/.ccg/prompts/gemini/architect.md`
 - Requirement: Kullanıcının seçtiği çözüm
 - Context: Phase 2'den analiz sonuçları
 - OUTPUT: Component yapısı, UI akışı, stillendirme yaklaşımı
 
-Claude planı sentezler, kullanıcı onayından sonra `.claude/plan/task-name.md`'ye kaydet.
+Claude planı sentezler, kullanıcı onayından sonra `.jk/plan/task-name.md`'ye kaydet.
 
 ### Phase 4: Implementation
 
@@ -133,7 +133,7 @@ Claude planı sentezler, kullanıcı onayından sonra `.claude/plan/task-name.md
 `[Mode: Optimize]` - Gemini liderliğinde review
 
 **Gemini'yi MUTLAKA çağır** (yukarıdaki çağrı spesifikasyonunu takip et):
-- ROLE_FILE: `~/.claude/.ccg/prompts/gemini/reviewer.md`
+- ROLE_FILE: `~/.jk/.ccg/prompts/gemini/reviewer.md`
 - Requirement: Aşağıdaki frontend kod değişikliklerini incele
 - Context: git diff veya kod içeriği
 - OUTPUT: Accessibility, responsiveness, performans, tasarım tutarlılığı sorunlar listesi

@@ -11,13 +11,13 @@ command: true
 使用插件根路径运行 instinct CLI：
 
 ```bash
-python3 "${CLAUDE_PLUGIN_ROOT}/skills/continuous-learning-v2/scripts/instinct-cli.py" evolve [--generate]
+python3 "${JK_PLUGIN_ROOT}/skills/continuous-learning-v2/scripts/instinct-cli.py" evolve [--generate]
 ```
 
-或者如果 `CLAUDE_PLUGIN_ROOT` 未设置（手动安装）：
+或者如果 `JK_PLUGIN_ROOT` 未设置（手动安装）：
 
 ```bash
-python3 ~/.claude/skills/continuous-learning-v2/scripts/instinct-cli.py evolve [--generate]
+python3 ~/.jk/skills/continuous-learning-v2/scripts/instinct-cli.py evolve [--generate]
 ```
 
 分析本能并将相关的本能聚合成更高层次的结构：
@@ -95,8 +95,8 @@ python3 ~/.claude/skills/continuous-learning-v2/scripts/instinct-cli.py evolve [
    * 智能体候选（更大、高置信度的簇）
 5. 在适用时显示升级候选（项目 -> 全局）
 6. 如果传入了 `--generate`，则将文件写入：
-   * 项目范围：`~/.claude/homunculus/projects/<project-id>/evolved/`
-   * 全局回退：`~/.claude/homunculus/evolved/`
+   * 项目范围：`~/.jk/homunculus/projects/<project-id>/evolved/`
+   * 全局回退：`~/.jk/homunculus/evolved/`
 
 ## 输出格式
 

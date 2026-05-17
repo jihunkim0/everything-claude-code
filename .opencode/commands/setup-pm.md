@@ -1,6 +1,6 @@
 ---
 description: Configure package manager preference
-agent: everything-claude-code:build
+agent: everything-jk:build
 ---
 
 # Setup Package Manager Command
@@ -13,24 +13,24 @@ Set up package manager preference for the project or globally.
 
 ## Detection Order
 
-1. **Environment variable**: `CLAUDE_PACKAGE_MANAGER`
-2. **Project config**: `.claude/package-manager.json`
+1. **Environment variable**: `JK_PACKAGE_MANAGER`
+2. **Project config**: `.jk/package-manager.json`
 3. **package.json**: `packageManager` field
 4. **Lock file**: Auto-detect from lock files
-5. **Global config**: `~/.claude/package-manager.json`
+5. **Global config**: `~/.jk/package-manager.json`
 6. **Fallback**: First available
 
 ## Configuration Options
 
 ### Option 1: Environment Variable
 ```bash
-export CLAUDE_PACKAGE_MANAGER=pnpm
+export JK_PACKAGE_MANAGER=pnpm
 ```
 
 ### Option 2: Project Config
 ```bash
-# Create .claude/package-manager.json
-echo '{"packageManager": "pnpm"}' > .claude/package-manager.json
+# Create .jk/package-manager.json
+echo '{"packageManager": "pnpm"}' > .jk/package-manager.json
 ```
 
 ### Option 3: package.json
@@ -42,8 +42,8 @@ echo '{"packageManager": "pnpm"}' > .claude/package-manager.json
 
 ### Option 4: Global Config
 ```bash
-# Create ~/.claude/package-manager.json
-echo '{"packageManager": "yarn"}' > ~/.claude/package-manager.json
+# Create ~/.jk/package-manager.json
+echo '{"packageManager": "yarn"}' > ~/.jk/package-manager.json
 ```
 
 ## Supported Package Managers

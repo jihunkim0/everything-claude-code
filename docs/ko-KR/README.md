@@ -1,13 +1,13 @@
 **언어:** [English](../../README.md) | [Português (Brasil)](../pt-BR/README.md) | [简体中文](../../README.zh-CN.md) | [繁體中文](../zh-TW/README.md) | [日本語](../ja-JP/README.md) | 한국어 | [Türkçe](../tr/README.md)
 
-# Everything Claude Code
+# Everything JK
 
-[![Stars](https://img.shields.io/github/stars/affaan-m/everything-claude-code?style=flat)](https://github.com/affaan-m/everything-claude-code/stargazers)
-[![Forks](https://img.shields.io/github/forks/affaan-m/everything-claude-code?style=flat)](https://github.com/affaan-m/everything-claude-code/network/members)
-[![Contributors](https://img.shields.io/github/contributors/affaan-m/everything-claude-code?style=flat)](https://github.com/affaan-m/everything-claude-code/graphs/contributors)
-[![npm ecc-universal](https://img.shields.io/npm/dw/ecc-universal?label=ecc-universal%20weekly%20downloads&logo=npm)](https://www.npmjs.com/package/ecc-universal)
-[![npm ecc-agentshield](https://img.shields.io/npm/dw/ecc-agentshield?label=ecc-agentshield%20weekly%20downloads&logo=npm)](https://www.npmjs.com/package/ecc-agentshield)
-[![GitHub App Install](https://img.shields.io/badge/GitHub%20App-150%20installs-2ea44f?logo=github)](https://github.com/marketplace/ecc-tools)
+[![Stars](https://img.shields.io/github/stars/affaan-m/everything-jk?style=flat)](https://github.com/affaan-m/everything-jk/stargazers)
+[![Forks](https://img.shields.io/github/forks/affaan-m/everything-jk?style=flat)](https://github.com/affaan-m/everything-jk/network/members)
+[![Contributors](https://img.shields.io/github/contributors/affaan-m/everything-jk?style=flat)](https://github.com/affaan-m/everything-jk/graphs/contributors)
+[![npm jk-universal](https://img.shields.io/npm/dw/jk-universal?label=jk-universal%20weekly%20downloads&logo=npm)](https://www.npmjs.com/package/jk-universal)
+[![npm jk-agentshield](https://img.shields.io/npm/dw/jk-agentshield?label=jk-agentshield%20weekly%20downloads&logo=npm)](https://www.npmjs.com/package/jk-agentshield)
+[![GitHub App Install](https://img.shields.io/badge/GitHub%20App-150%20installs-2ea44f?logo=github)](https://github.com/marketplace/jk-tools)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](../../LICENSE)
 ![Shell](https://img.shields.io/badge/-Shell-4EAA25?logo=gnu-bash&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/-TypeScript-3178C6?logo=typescript&logoColor=white)
@@ -34,7 +34,7 @@
 
 단순한 설정 파일 모음이 아닙니다. 스킬, 직관(Instinct), 메모리 최적화, 지속적 학습, 보안 스캐닝, 리서치 우선 개발을 아우르는 완전한 시스템입니다. 10개월 이상 실제 프로덕트를 만들며 매일 집중적으로 사용해 발전시킨 프로덕션 레벨의 에이전트, 훅, 커맨드, 룰, MCP 설정이 포함되어 있습니다.
 
-**Claude Code**, **Codex**, **Cursor**, **OpenCode**, **Gemini** 등 다양한 AI 에이전트 하네스에서 사용할 수 있습니다.
+**JK**, **Codex**, **Cursor**, **OpenCode**, **Gemini** 등 다양한 AI 에이전트 하네스에서 사용할 수 있습니다.
 
 ---
 
@@ -46,12 +46,12 @@
 <tr>
 <td width="50%">
 <a href="https://x.com/affaanmustafa/status/2012378465664745795">
-<img src="https://github.com/user-attachments/assets/1a471488-59cc-425b-8345-5245c7efbcef" alt="The Shorthand Guide to Everything Claude Code" />
+<img src="https://github.com/user-attachments/assets/1a471488-59cc-425b-8345-5245c7efbcef" alt="The Shorthand Guide to Everything JK" />
 </a>
 </td>
 <td width="50%">
 <a href="https://x.com/affaanmustafa/status/2014040193557471352">
-<img src="https://github.com/user-attachments/assets/c9ca43bc-b149-427f-b551-af6840c368f0" alt="The Longform Guide to Everything Claude Code" />
+<img src="https://github.com/user-attachments/assets/c9ca43bc-b149-427f-b551-af6840c368f0" alt="The Longform Guide to Everything JK" />
 </a>
 </td>
 </tr>
@@ -76,12 +76,12 @@
 
 ### v1.8.0 — 하네스 성능 시스템 (2026년 3월)
 
-- **하네스 중심 릴리스** — ECC는 이제 단순 설정 모음이 아닌, 에이전트 하네스 성능 시스템으로 명시됩니다.
+- **하네스 중심 릴리스** — JK는 이제 단순 설정 모음이 아닌, 에이전트 하네스 성능 시스템으로 명시됩니다.
 - **훅 안정성 개선** — SessionStart 루트 폴백, Stop 단계 세션 요약, 취약한 인라인 원라이너를 스크립트 기반 훅으로 교체.
-- **훅 런타임 제어** — `ECC_HOOK_PROFILE=minimal|standard|strict`와 `ECC_DISABLED_HOOKS=...`로 훅 파일 수정 없이 런타임 제어.
+- **훅 런타임 제어** — `JK_HOOK_PROFILE=minimal|standard|strict`와 `JK_DISABLED_HOOKS=...`로 훅 파일 수정 없이 런타임 제어.
 - **새 하네스 커맨드** — `/harness-audit`, `/loop-start`, `/loop-status`, `/quality-gate`, `/model-route`.
 - **NanoClaw v2** — 모델 라우팅, 스킬 핫로드, 세션 분기/검색/내보내기/압축/메트릭.
-- **크로스 하네스 호환성** — Claude Code, Cursor, OpenCode, Codex 간 동작 일관성 강화.
+- **크로스 하네스 호환성** — JK, Cursor, OpenCode, Codex 간 동작 일관성 강화.
 - **997개 내부 테스트 통과** — 훅/런타임 리팩토링 및 호환성 업데이트 후 전체 테스트 통과.
 
 ### v1.7.0 — 크로스 플랫폼 확장 & 프레젠테이션 빌더 (2026년 2월)
@@ -95,12 +95,12 @@
 
 - **Codex CLI 지원** — OpenAI Codex CLI 호환성을 위한 `/codex-setup` 커맨드
 - **7개 신규 스킬** — `search-first`, `swift-actor-persistence`, `swift-protocol-di-testing` 등
-- **AgentShield 통합** — `/security-scan`으로 Claude Code에서 직접 AgentShield 실행; 1282개 테스트, 102개 규칙
-- **GitHub 마켓플레이스** — [github.com/marketplace/ecc-tools](https://github.com/marketplace/ecc-tools)에서 무료/프로/엔터프라이즈 티어 제공
+- **AgentShield 통합** — `/security-scan`으로 JK에서 직접 AgentShield 실행; 1282개 테스트, 102개 규칙
+- **GitHub 마켓플레이스** — [github.com/marketplace/jk-tools](https://github.com/marketplace/jk-tools)에서 무료/프로/엔터프라이즈 티어 제공
 - **30명 이상의 커뮤니티 기여** — 6개 언어에 걸친 30명의 기여자
 - **978개 내부 테스트** — 에이전트, 스킬, 커맨드, 훅, 룰 전반에 걸친 검증
 
-전체 변경 내역은 [Releases](https://github.com/affaan-m/everything-claude-code/releases)에서 확인하세요.
+전체 변경 내역은 [Releases](https://github.com/affaan-m/everything-jk/releases)에서 확인하세요.
 
 ---
 
@@ -112,20 +112,20 @@
 
 ```bash
 # 마켓플레이스 추가
-/plugin marketplace add https://github.com/affaan-m/everything-claude-code
+/plugin marketplace add https://github.com/affaan-m/everything-jk
 
 # 플러그인 설치
-/plugin install everything-claude-code
+/plugin install everything-jk
 ```
 
 ### 2단계: 룰 설치 (필수)
 
-> WARNING: **중요:** Claude Code 플러그인은 `rules`를 자동으로 배포할 수 없습니다. 수동으로 설치해야 합니다:
+> WARNING: **중요:** JK 플러그인은 `rules`를 자동으로 배포할 수 없습니다. 수동으로 설치해야 합니다:
 
 ```bash
 # 먼저 저장소 클론
-git clone https://github.com/affaan-m/everything-claude-code.git
-cd everything-claude-code
+git clone https://github.com/affaan-m/everything-jk.git
+cd everything-jk
 
 # 권장: 설치 스크립트 사용 (common + 언어별 룰을 안전하게 처리)
 ./install.sh typescript    # 또는 python, golang
@@ -147,7 +147,7 @@ cd everything-claude-code
 # /plan "사용자 인증 추가"
 
 # 사용 가능한 커맨드 확인
-/plugin list everything-claude-code@everything-claude-code
+/plugin list everything-jk@everything-jk
 ```
 
 **끝!** 이제 16개 에이전트, 65개 스킬, 40개 커맨드를 사용할 수 있습니다.
@@ -162,18 +162,18 @@ cd everything-claude-code
 
 플러그인이 선호하는 패키지 매니저(npm, pnpm, yarn, bun)를 자동으로 감지합니다:
 
-1. **환경 변수**: `CLAUDE_PACKAGE_MANAGER`
-2. **프로젝트 설정**: `.claude/package-manager.json`
+1. **환경 변수**: `JK_PACKAGE_MANAGER`
+2. **프로젝트 설정**: `.jk/package-manager.json`
 3. **package.json**: `packageManager` 필드
 4. **락 파일**: package-lock.json, yarn.lock, pnpm-lock.yaml, bun.lockb에서 감지
-5. **글로벌 설정**: `~/.claude/package-manager.json`
+5. **글로벌 설정**: `~/.jk/package-manager.json`
 6. **폴백**: `npm`
 
 패키지 매니저 설정 방법:
 
 ```bash
 # 환경 변수로 설정
-export CLAUDE_PACKAGE_MANAGER=pnpm
+export JK_PACKAGE_MANAGER=pnpm
 
 # 글로벌 설정
 node scripts/setup-package-manager.js --global pnpm
@@ -185,7 +185,7 @@ node scripts/setup-package-manager.js --project bun
 node scripts/setup-package-manager.js --detect
 ```
 
-또는 Claude Code에서 `/setup-pm` 커맨드를 사용하세요.
+또는 JK에서 `/setup-pm` 커맨드를 사용하세요.
 
 ### 훅 런타임 제어
 
@@ -193,21 +193,21 @@ node scripts/setup-package-manager.js --detect
 
 ```bash
 # 훅 엄격도 프로필 (기본값: standard)
-export ECC_HOOK_PROFILE=standard
+export JK_HOOK_PROFILE=standard
 
 # 비활성화할 훅 ID (쉼표로 구분)
-export ECC_DISABLED_HOOKS="pre:bash:tmux-reminder,post:edit:typecheck"
+export JK_DISABLED_HOOKS="pre:bash:tmux-reminder,post:edit:typecheck"
 ```
 
 ---
 
 ## 구성 요소
 
-이 저장소는 **Claude Code 플러그인**입니다 - 직접 설치하거나 컴포넌트를 수동으로 복사할 수 있습니다.
+이 저장소는 **JK 플러그인**입니다 - 직접 설치하거나 컴포넌트를 수동으로 복사할 수 있습니다.
 
 ```
-everything-claude-code/
-|-- .claude-plugin/   # 플러그인 및 마켓플레이스 매니페스트
+everything-jk/
+|-- .jk-plugin/   # 플러그인 및 마켓플레이스 매니페스트
 |   |-- plugin.json         # 플러그인 메타데이터와 컴포넌트 경로
 |   |-- marketplace.json    # /plugin marketplace add용 마켓플레이스 카탈로그
 |
@@ -244,7 +244,7 @@ everything-claude-code/
 |   |-- build-fix.md        # /build-fix - 빌드 에러 수정
 |   |-- 그 외 다수...
 |
-|-- rules/            # 항상 따르는 가이드라인 (~/.claude/rules/에 복사)
+|-- rules/            # 항상 따르는 가이드라인 (~/.jk/rules/에 복사)
 |   |-- common/              # 언어 무관 원칙
 |   |-- typescript/          # TypeScript/JavaScript 전용
 |   |-- python/              # Python 전용
@@ -267,7 +267,7 @@ everything-claude-code/
 
 ### Skill Creator
 
-저장소에서 Claude Code 스킬을 생성하는 두 가지 방법:
+저장소에서 JK 스킬을 생성하는 두 가지 방법:
 
 #### 옵션 A: 로컬 분석 (내장)
 
@@ -288,31 +288,31 @@ git 히스토리를 로컬에서 분석하여 SKILL.md 파일을 생성합니다
 
 ### AgentShield — 보안 감사 도구
 
-> Claude Code 해커톤(Cerebral Valley x Anthropic, 2026년 2월)에서 개발. 1282개 테스트, 98% 커버리지, 102개 정적 분석 규칙.
+> JK 해커톤(Cerebral Valley x Anthropic, 2026년 2월)에서 개발. 1282개 테스트, 98% 커버리지, 102개 정적 분석 규칙.
 
-Claude Code 설정에서 취약점, 잘못된 구성, 인젝션 위험을 스캔합니다.
+JK 설정에서 취약점, 잘못된 구성, 인젝션 위험을 스캔합니다.
 
 ```bash
 # 빠른 스캔 (설치 불필요)
-npx ecc-agentshield scan
+npx jk-agentshield scan
 
 # 안전한 문제 자동 수정
-npx ecc-agentshield scan --fix
+npx jk-agentshield scan --fix
 
 # 3개의 Opus 4.6 에이전트로 정밀 분석
-npx ecc-agentshield scan --opus --stream
+npx jk-agentshield scan --opus --stream
 
 # 안전한 설정을 처음부터 생성
-npx ecc-agentshield init
+npx jk-agentshield init
 ```
 
 **스캔 대상:** CLAUDE.md, settings.json, MCP 설정, 훅, 에이전트 정의, 스킬 — 시크릿 감지(14개 패턴), 권한 감사, 훅 인젝션 분석, MCP 서버 위험 프로파일링, 에이전트 설정 검토의 5가지 카테고리.
 
 **`--opus` 플래그**는 레드팀/블루팀/감사관 파이프라인으로 3개의 Claude Opus 4.6 에이전트를 실행합니다. 공격자가 익스플로잇 체인을 찾고, 방어자가 보호 조치를 평가하며, 감사관이 양쪽의 결과를 종합하여 우선순위가 매겨진 위험 평가를 작성합니다.
 
-Claude Code에서 `/security-scan`을 사용하거나, [GitHub Action](https://github.com/affaan-m/agentshield)으로 CI에 추가하세요.
+JK에서 `/security-scan`을 사용하거나, [GitHub Action](https://github.com/affaan-m/agentshield)으로 CI에 추가하세요.
 
-[GitHub](https://github.com/affaan-m/agentshield) | [npm](https://www.npmjs.com/package/ecc-agentshield)
+[GitHub](https://github.com/affaan-m/agentshield) | [npm](https://www.npmjs.com/package/jk-agentshield)
 
 ### 지속적 학습 v2
 
@@ -331,11 +331,11 @@ Claude Code에서 `/security-scan`을 사용하거나, [GitHub Action](https://g
 
 ## 요구 사항
 
-### Claude Code CLI 버전
+### JK CLI 버전
 
 **최소 버전: v2.1.0 이상**
 
-이 플러그인은 훅 시스템 변경으로 인해 Claude Code CLI v2.1.0 이상이 필요합니다.
+이 플러그인은 훅 시스템 변경으로 인해 JK CLI v2.1.0 이상이 필요합니다.
 
 버전 확인:
 ```bash
@@ -344,9 +344,9 @@ claude --version
 
 ### 중요: 훅 자동 로딩 동작
 
-> WARNING: **기여자 참고:** `.claude-plugin/plugin.json`에 `"hooks"` 필드를 추가하지 **마세요**. 회귀 테스트로 이를 강제합니다.
+> WARNING: **기여자 참고:** `.jk-plugin/plugin.json`에 `"hooks"` 필드를 추가하지 **마세요**. 회귀 테스트로 이를 강제합니다.
 
-Claude Code v2.1+는 설치된 플러그인의 `hooks/hooks.json`을 **자동으로 로드**합니다. 명시적으로 선언하면 중복 감지 오류가 발생합니다.
+JK v2.1+는 설치된 플러그인의 `hooks/hooks.json`을 **자동으로 로드**합니다. 명시적으로 선언하면 중복 감지 오류가 발생합니다.
 
 ---
 
@@ -356,13 +356,13 @@ Claude Code v2.1+는 설치된 플러그인의 `hooks/hooks.json`을 **자동으
 
 ```bash
 # 마켓플레이스 추가
-/plugin marketplace add https://github.com/affaan-m/everything-claude-code
+/plugin marketplace add https://github.com/affaan-m/everything-jk
 
 # 플러그인 설치
-/plugin install everything-claude-code
+/plugin install everything-jk
 ```
 
-또는 `~/.claude/settings.json`에 직접 추가:
+또는 `~/.jk/settings.json`에 직접 추가:
 
 ```json
 {
@@ -370,29 +370,29 @@ Claude Code v2.1+는 설치된 플러그인의 `hooks/hooks.json`을 **자동으
     "ecc": {
       "source": {
         "source": "github",
-        "repo": "affaan-m/everything-claude-code"
+        "repo": "affaan-m/everything-jk"
       }
     }
   },
   "enabledPlugins": {
-    "everything-claude-code@everything-claude-code": true
+    "everything-jk@everything-jk": true
   }
 }
 ```
 
-> **참고:** Claude Code 플러그인 시스템은 `rules`를 플러그인으로 배포하는 것을 지원하지 않습니다. 룰은 수동으로 설치해야 합니다:
+> **참고:** JK 플러그인 시스템은 `rules`를 플러그인으로 배포하는 것을 지원하지 않습니다. 룰은 수동으로 설치해야 합니다:
 >
 > ```bash
-> git clone https://github.com/affaan-m/everything-claude-code.git
+> git clone https://github.com/affaan-m/everything-jk.git
 >
 > # 옵션 A: 사용자 레벨 룰 (모든 프로젝트에 적용)
-> mkdir -p ~/.claude/rules
-> cp -r everything-claude-code/rules/common/* ~/.claude/rules/
-> cp -r everything-claude-code/rules/typescript/* ~/.claude/rules/   # 사용하는 스택 선택
+> mkdir -p ~/.jk/rules
+> cp -r everything-jk/rules/common/* ~/.jk/rules/
+> cp -r everything-jk/rules/typescript/* ~/.jk/rules/   # 사용하는 스택 선택
 >
 > # 옵션 B: 프로젝트 레벨 룰 (현재 프로젝트에만 적용)
-> mkdir -p .claude/rules
-> cp -r everything-claude-code/rules/common/* .claude/rules/
+> mkdir -p .jk/rules
+> cp -r everything-jk/rules/common/* .jk/rules/
 > ```
 
 ---
@@ -403,21 +403,21 @@ Claude Code v2.1+는 설치된 플러그인의 `hooks/hooks.json`을 **자동으
 
 ```bash
 # 저장소 클론
-git clone https://github.com/affaan-m/everything-claude-code.git
+git clone https://github.com/affaan-m/everything-jk.git
 
 # 에이전트 복사
-cp everything-claude-code/agents/*.md ~/.claude/agents/
+cp everything-jk/agents/*.md ~/.jk/agents/
 
 # 룰 복사 (common + 언어별)
-cp -r everything-claude-code/rules/common/* ~/.claude/rules/
-cp -r everything-claude-code/rules/typescript/* ~/.claude/rules/   # 사용하는 스택 선택
+cp -r everything-jk/rules/common/* ~/.jk/rules/
+cp -r everything-jk/rules/typescript/* ~/.jk/rules/   # 사용하는 스택 선택
 
 # 커맨드 복사
-cp everything-claude-code/commands/*.md ~/.claude/commands/
+cp everything-jk/commands/*.md ~/.jk/commands/
 
 # 스킬 복사
-cp -r everything-claude-code/skills/* ~/.claude/skills/
-cp -r everything-claude-code/skills/search-first ~/.claude/skills/
+cp -r everything-jk/skills/* ~/.jk/skills/
+cp -r everything-jk/skills/search-first ~/.jk/skills/
 ```
 
 ---
@@ -535,7 +535,7 @@ rules/
 <summary><b>설치된 에이전트/커맨드 확인은 어떻게 하나요?</b></summary>
 
 ```bash
-/plugin list everything-claude-code@everything-claude-code
+/plugin list everything-jk@everything-jk
 ```
 
 플러그인에서 사용할 수 있는 모든 에이전트, 커맨드, 스킬을 보여줍니다.
@@ -544,7 +544,7 @@ rules/
 <details>
 <summary><b>훅이 작동하지 않거나 "Duplicate hooks file" 오류가 보여요</b></summary>
 
-가장 흔한 문제입니다. `.claude-plugin/plugin.json`에 `"hooks"` 필드를 **추가하지 마세요.** Claude Code v2.1+는 설치된 플러그인의 `hooks/hooks.json`을 자동으로 로드합니다.
+가장 흔한 문제입니다. `.jk-plugin/plugin.json`에 `"hooks"` 필드를 **추가하지 마세요.** JK v2.1+는 설치된 플러그인의 `hooks/hooks.json`을 자동으로 로드합니다.
 </details>
 
 <details>
@@ -554,7 +554,7 @@ MCP 서버가 너무 많으면 컨텍스트를 잡아먹습니다. 각 MCP 도�
 
 **해결:** 프로젝트별로 사용하지 않는 MCP를 비활성화하세요:
 ```json
-// 프로젝트의 .claude/settings.json에서
+// 프로젝트의 .jk/settings.json에서
 {
   "disabledMcpServers": ["supabase", "railway", "vercel"]
 }
@@ -570,10 +570,10 @@ MCP 서버가 너무 많으면 컨텍스트를 잡아먹습니다. 각 MCP 도�
 
 ```bash
 # 에이전트만
-cp everything-claude-code/agents/*.md ~/.claude/agents/
+cp everything-jk/agents/*.md ~/.jk/agents/
 
 # 룰만
-cp -r everything-claude-code/rules/common/* ~/.claude/rules/
+cp -r everything-jk/rules/common/* ~/.jk/rules/
 ```
 
 각 컴포넌트는 완전히 독립적입니다.
@@ -582,12 +582,12 @@ cp -r everything-claude-code/rules/common/* ~/.claude/rules/
 <details>
 <summary><b>Cursor / OpenCode / Codex / Antigravity에서도 작동하나요?</b></summary>
 
-네. ECC는 크로스 플랫폼입니다:
+네. JK는 크로스 플랫폼입니다:
 - **Cursor**: `.cursor/`에 변환된 설정 제공
 - **OpenCode**: `.opencode/`에 전체 플러그인 지원
 - **Codex**: macOS 앱과 CLI 모두 퍼스트클래스 지원
 - **Antigravity**: `.agent/`에 워크플로우, 스킬, 평탄화된 룰 통합
-- **Claude Code**: 네이티브 — 이것이 주 타겟입니다
+- **JK**: 네이티브 — 이것이 주 타겟입니다
 </details>
 
 <details>
@@ -640,18 +640,18 @@ node tests/hooks/hooks.test.js
 
 ## 토큰 최적화
 
-Claude Code 사용 비용이 부담된다면 토큰 소비를 관리해야 합니다. 이 설정으로 품질 저하 없이 비용을 크게 줄일 수 있습니다.
+JK 사용 비용이 부담된다면 토큰 소비를 관리해야 합니다. 이 설정으로 품질 저하 없이 비용을 크게 줄일 수 있습니다.
 
 ### 권장 설정
 
-`~/.claude/settings.json`에 추가:
+`~/.jk/settings.json`에 추가:
 
 ```json
 {
   "model": "sonnet",
   "env": {
     "MAX_THINKING_TOKENS": "10000",
-    "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "50"
+    "JK_AUTOCOMPACT_PCT_OVERRIDE": "50"
   }
 }
 ```
@@ -660,7 +660,7 @@ Claude Code 사용 비용이 부담된다면 토큰 소비를 관리해야 합�
 |------|--------|--------|------|
 | `model` | opus | **sonnet** | ~60% 비용 절감; 80% 이상의 코딩 작업 처리 가능 |
 | `MAX_THINKING_TOKENS` | 31,999 | **10,000** | 요청당 숨겨진 사고 비용 ~70% 절감 |
-| `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` | 95 | **50** | 더 일찍 압축 — 긴 세션에서 더 나은 품질 |
+| `JK_AUTOCOMPACT_PCT_OVERRIDE` | 95 | **50** | 더 일찍 압축 — 긴 세션에서 더 나은 품질 |
 
 깊은 아키텍처 추론이 필요할 때만 Opus로 전환:
 ```
@@ -709,14 +709,14 @@ Claude Code 사용 비용이 부담된다면 토큰 소비를 관리해야 합�
 
 ## Star 히스토리
 
-[![Star History Chart](https://api.star-history.com/svg?repos=affaan-m/everything-claude-code&type=Date)](https://star-history.com/#affaan-m/everything-claude-code&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=affaan-m/everything-jk&type=Date)](https://star-history.com/#affaan-m/everything-jk&Date)
 
 ---
 
 ## 링크
 
-- **요약 가이드 (여기서 시작):** [The Shorthand Guide to Everything Claude Code](https://x.com/affaanmustafa/status/2012378465664745795)
-- **상세 가이드 (고급):** [The Longform Guide to Everything Claude Code](https://x.com/affaanmustafa/status/2014040193557471352)
+- **요약 가이드 (여기서 시작):** [The Shorthand Guide to Everything JK](https://x.com/affaanmustafa/status/2012378465664745795)
+- **상세 가이드 (고급):** [The Longform Guide to Everything JK](https://x.com/affaanmustafa/status/2014040193557471352)
 - **팔로우:** [@affaanmustafa](https://x.com/affaanmustafa)
 - **zenith.chat:** [zenith.chat](https://zenith.chat)
 

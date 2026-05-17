@@ -49,14 +49,14 @@ rules/
 
 ```bash
 # Install common rules (required for all projects)
-cp -r rules/common ~/.claude/rules/common
+cp -r rules/common ~/.jk/rules/common
 
 # Install language-specific rules based on your project's tech stack
-cp -r rules/typescript ~/.claude/rules/typescript
-cp -r rules/python ~/.claude/rules/python
-cp -r rules/golang ~/.claude/rules/golang
-cp -r rules/swift ~/.claude/rules/swift
-cp -r rules/php ~/.claude/rules/php
+cp -r rules/typescript ~/.jk/rules/typescript
+cp -r rules/python ~/.jk/rules/python
+cp -r rules/golang ~/.jk/rules/golang
+cp -r rules/swift ~/.jk/rules/swift
+cp -r rules/php ~/.jk/rules/php
 
 # Attention ! ! ! Configure according to your actual project requirements; the configuration here is for reference only.
 ```

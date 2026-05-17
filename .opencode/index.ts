@@ -1,33 +1,33 @@
 /**
- * Everything Claude Code (ECC) Plugin for OpenCode
+ * Everything JK (JK) Plugin for OpenCode
  *
- * This package provides the published ECC OpenCode plugin module:
+ * This package provides the published JK OpenCode plugin module:
  * - Plugin hooks (auto-format, TypeScript check, console.log warning, env injection, etc.)
  * - Custom tools (run-tests, check-coverage, security-audit, format-code, lint-check, git-summary)
- * - Bundled reference config/assets for the wider ECC OpenCode setup
+ * - Bundled reference config/assets for the wider JK OpenCode setup
  *
  * Usage:
  *
  * Option 1: Install via npm
  * ```bash
- * npm install ecc-universal
+ * npm install jk-universal
  * ```
  *
  * Then add to your opencode.json:
  * ```json
  * {
- *   "plugin": ["ecc-universal"]
+ *   "plugin": ["jk-universal"]
  * }
  * ```
  *
- * That enables the published plugin module only. For ECC commands, agents,
+ * That enables the published plugin module only. For JK commands, agents,
  * prompts, and instructions, use this repository's `.opencode/opencode.json`
  * as a base or copy the bundled `.opencode/` assets into your project.
  *
  * Option 2: Clone and use directly
  * ```bash
- * git clone https://github.com/affaan-m/everything-claude-code
- * cd everything-claude-code
+ * git clone https://github.com/affaan-m/everything-jk
+ * cd everything-jk
  * opencode
  * ```
  *
@@ -35,7 +35,7 @@
  */
 
 // Export the main plugin
-export { ECCHooksPlugin, default } from "./plugins/index.js"
+export { JKHooksPlugin, default } from "./plugins/index.js"
 
 // Export individual components for selective use
 export * from "./plugins/index.js"
@@ -45,9 +45,9 @@ export const VERSION = "1.6.0"
 
 // Plugin metadata
 export const metadata = {
-  name: "ecc-universal",
+  name: "jk-universal",
   version: VERSION,
-  description: "Everything Claude Code plugin for OpenCode",
+  description: "Everything JK plugin for OpenCode",
   author: "affaan-m",
   features: {
     agents: 13,

@@ -3,8 +3,8 @@
 ## Summary
 
 `docs/fixes/install_hook_wrapper.ps1` is the PowerShell helper that copies
-`observe-wrapper.sh` into `~/.claude/skills/continuous-learning/hooks/` and
-rewrites `~/.claude/settings.local.json` so the observer hook points at it.
+`observe-wrapper.sh` into `~/.jk/skills/continuous-learning/hooks/` and
+rewrites `~/.jk/settings.local.json` so the observer hook points at it.
 
 The previous version produced a hook command of the form:
 
@@ -12,7 +12,7 @@ The previous version produced a hook command of the form:
 "C:\Program Files\Git\bin\bash.exe" "C:\Users\...\observe-wrapper.sh"
 ```
 
-Under Claude Code v2.1.116 the first argv token is duplicated. When that token
+Under JK v2.1.116 the first argv token is duplicated. When that token
 is a quoted Windows executable path, `bash.exe` is re-invoked with itself as
 its `$0`, which fails with `cannot execute binary file` (exit 126). PR #1524
 documents the root cause; this script is a companion that keeps the installer
@@ -32,8 +32,8 @@ in sync with the fixed `settings.local.json` layout.
 ## Resulting command shape
 
 ```
-bash "C:/Users/<you>/.claude/skills/continuous-learning/hooks/observe-wrapper.sh" pre
-bash "C:/Users/<you>/.claude/skills/continuous-learning/hooks/observe-wrapper.sh" post
+bash "C:/Users/<you>/.jk/skills/continuous-learning/hooks/observe-wrapper.sh" pre
+bash "C:/Users/<you>/.jk/skills/continuous-learning/hooks/observe-wrapper.sh" post
 ```
 
 ## Usage

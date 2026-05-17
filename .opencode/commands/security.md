@@ -1,6 +1,6 @@
 ---
 description: Run comprehensive security review
-agent: everything-claude-code:security-reviewer
+agent: everything-jk:security-reviewer
 subtask: true
 ---
 

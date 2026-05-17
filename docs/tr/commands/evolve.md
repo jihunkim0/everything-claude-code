@@ -11,13 +11,13 @@ command: true
 Plugin root path kullanarak instinct CLI'ı çalıştır:
 
 ```bash
-python3 "${CLAUDE_PLUGIN_ROOT}/skills/continuous-learning-v2/scripts/instinct-cli.py" evolve [--generate]
+python3 "${JK_PLUGIN_ROOT}/skills/continuous-learning-v2/scripts/instinct-cli.py" evolve [--generate]
 ```
 
-Veya `CLAUDE_PLUGIN_ROOT` ayarlanmamışsa (manuel kurulum):
+Veya `JK_PLUGIN_ROOT` ayarlanmamışsa (manuel kurulum):
 
 ```bash
-python3 ~/.claude/skills/continuous-learning-v2/scripts/instinct-cli.py evolve [--generate]
+python3 ~/.jk/skills/continuous-learning-v2/scripts/instinct-cli.py evolve [--generate]
 ```
 
 İçgüdüleri analiz eder ve ilgili olanları daha üst seviye yapılara kümelendirir:
@@ -85,8 +85,8 @@ python3 ~/.claude/skills/continuous-learning-v2/scripts/instinct-cli.py evolve [
    - Agent adayları (daha büyük, yüksek güvenli kümeler)
 5. Uygulanabilir durumlarda terfi adaylarını göster (proje -> global)
 6. `--generate` geçilirse, dosyaları şuraya yaz:
-   - Proje kapsamı: `~/.claude/homunculus/projects/<project-id>/evolved/`
-   - Global fallback: `~/.claude/homunculus/evolved/`
+   - Proje kapsamı: `~/.jk/homunculus/projects/<project-id>/evolved/`
+   - Global fallback: `~/.jk/homunculus/evolved/`
 
 ## Çıktı Formatı
 

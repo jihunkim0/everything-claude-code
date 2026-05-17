@@ -1,7 +1,7 @@
 ---
 name: strategic-compact
 description: 建议在逻辑间隔处手动压缩上下文，以在任务阶段中保留上下文，而非任意的自动压缩。
-origin: ECC
+origin: JK
 ---
 
 # 战略精简技能
@@ -40,7 +40,7 @@ origin: ECC
 
 ## 钩子设置
 
-添加到你的 `~/.claude/settings.json`：
+添加到你的 `~/.jk/settings.json`：
 
 ```json
 {
@@ -48,11 +48,11 @@ origin: ECC
     "PreToolUse": [
       {
         "matcher": "Edit",
-        "hooks": [{ "type": "command", "command": "node ~/.claude/skills/strategic-compact/suggest-compact.js" }]
+        "hooks": [{ "type": "command", "command": "node ~/.jk/skills/strategic-compact/suggest-compact.js" }]
       },
       {
         "matcher": "Write",
-        "hooks": [{ "type": "command", "command": "node ~/.claude/skills/strategic-compact/suggest-compact.js" }]
+        "hooks": [{ "type": "command", "command": "node ~/.jk/skills/strategic-compact/suggest-compact.js" }]
       }
     ]
   }
@@ -86,7 +86,7 @@ origin: ECC
 | ---------------------------------------- | ---------------------------------------- |
 | CLAUDE.md 指令                           | 中间的推理和分析                         |
 | TodoWrite 任务列表                       | 您之前读取过的文件内容                   |
-| 记忆文件 (`~/.claude/memory/`)           | 多轮对话的上下文                         |
+| 记忆文件 (`~/.jk/memory/`)           | 多轮对话的上下文                         |
 | Git 状态（提交、分支）                   | 工具调用历史和计数                       |
 | 磁盘上的文件                             | 口头陈述的细微用户偏好                   |
 
@@ -124,7 +124,7 @@ origin: ECC
 
 常见的重复上下文来源：
 
-* 相同的规则同时出现在 `~/.claude/rules/` 和项目 `.claude/rules/` 中
+* 相同的规则同时出现在 `~/.jk/rules/` 和项目 `.jk/rules/` 中
 * 技能重复了 CLAUDE.md 的指令
 * 多个技能覆盖了重叠的领域
 

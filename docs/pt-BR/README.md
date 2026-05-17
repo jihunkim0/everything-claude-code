@@ -1,13 +1,13 @@
 **Idioma:** [English](../../README.md) | [简体中文](../../README.zh-CN.md) | [繁體中文](../zh-TW/README.md) | [日本語](../ja-JP/README.md) | [한국어](../ko-KR/README.md) | Português (Brasil) | [Türkçe](../tr/README.md)
 
-# Everything Claude Code
+# Everything JK
 
-[![Stars](https://img.shields.io/github/stars/affaan-m/everything-claude-code?style=flat)](https://github.com/affaan-m/everything-claude-code/stargazers)
-[![Forks](https://img.shields.io/github/forks/affaan-m/everything-claude-code?style=flat)](https://github.com/affaan-m/everything-claude-code/network/members)
-[![Contributors](https://img.shields.io/github/contributors/affaan-m/everything-claude-code?style=flat)](https://github.com/affaan-m/everything-claude-code/graphs/contributors)
-[![npm ecc-universal](https://img.shields.io/npm/dw/ecc-universal?label=ecc-universal%20weekly%20downloads&logo=npm)](https://www.npmjs.com/package/ecc-universal)
-[![npm ecc-agentshield](https://img.shields.io/npm/dw/ecc-agentshield?label=ecc-agentshield%20weekly%20downloads&logo=npm)](https://www.npmjs.com/package/ecc-agentshield)
-[![GitHub App Install](https://img.shields.io/badge/GitHub%20App-150%20installs-2ea44f?logo=github)](https://github.com/marketplace/ecc-tools)
+[![Stars](https://img.shields.io/github/stars/affaan-m/everything-jk?style=flat)](https://github.com/affaan-m/everything-jk/stargazers)
+[![Forks](https://img.shields.io/github/forks/affaan-m/everything-jk?style=flat)](https://github.com/affaan-m/everything-jk/network/members)
+[![Contributors](https://img.shields.io/github/contributors/affaan-m/everything-jk?style=flat)](https://github.com/affaan-m/everything-jk/graphs/contributors)
+[![npm jk-universal](https://img.shields.io/npm/dw/jk-universal?label=jk-universal%20weekly%20downloads&logo=npm)](https://www.npmjs.com/package/jk-universal)
+[![npm jk-agentshield](https://img.shields.io/npm/dw/jk-agentshield?label=jk-agentshield%20weekly%20downloads&logo=npm)](https://www.npmjs.com/package/jk-agentshield)
+[![GitHub App Install](https://img.shields.io/badge/GitHub%20App-150%20installs-2ea44f?logo=github)](https://github.com/marketplace/jk-tools)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](../../LICENSE)
 ![Shell](https://img.shields.io/badge/-Shell-4EAA25?logo=gnu-bash&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/-TypeScript-3178C6?logo=typescript&logoColor=white)
@@ -34,7 +34,7 @@
 
 Não são apenas configurações. Um sistema completo: skills, instincts, otimização de memória, aprendizado contínuo, varredura de segurança e desenvolvimento com pesquisa em primeiro lugar. Agentes, hooks, comandos, regras e configurações MCP prontos para produção, desenvolvidos ao longo de 10+ meses de uso intensivo diário construindo produtos reais.
 
-Funciona com **Claude Code**, **Codex**, **Cursor**, **OpenCode**, **Gemini** e outros harnesses de agentes de IA.
+Funciona com **JK**, **Codex**, **Cursor**, **OpenCode**, **Gemini** e outros harnesses de agentes de IA.
 
 ---
 
@@ -46,12 +46,12 @@ Este repositório contém apenas o código. Os guias explicam tudo.
 <tr>
 <td width="33%">
 <a href="https://x.com/affaanmustafa/status/2012378465664745795">
-<img src="../../assets/images/guides/shorthand-guide.png" alt="The Shorthand Guide to Everything Claude Code" />
+<img src="../../assets/images/guides/shorthand-guide.png" alt="The Shorthand Guide to Everything JK" />
 </a>
 </td>
 <td width="33%">
 <a href="https://x.com/affaanmustafa/status/2014040193557471352">
-<img src="../../assets/images/guides/longform-guide.png" alt="The Longform Guide to Everything Claude Code" />
+<img src="../../assets/images/guides/longform-guide.png" alt="The Longform Guide to Everything JK" />
 </a>
 </td>
 <td width="33%">
@@ -80,14 +80,14 @@ Este repositório contém apenas o código. Os guias explicam tudo.
 
 ## O Que Há de Novo
 
-### v2.0.0-rc.1 — Sincronização de Superfície, Fluxos Operacionais e ECC 2.0 Alpha (Abr 2026)
+### v2.0.0-rc.1 — Sincronização de Superfície, Fluxos Operacionais e JK 2.0 Alpha (Abr 2026)
 
 - **Superfície pública sincronizada com o repositório real** — metadados, contagens de catálogo, manifests de plugin e documentação de instalação agora refletem a superfície OSS que realmente é entregue.
 - **Expansão dos fluxos operacionais e externos** — `brand-voice`, `social-graph-ranker`, `customer-billing-ops`, `google-workspace-ops` e skills relacionadas fortalecem a trilha operacional dentro do mesmo sistema.
 - **Ferramentas de mídia e lançamento** — `manim-video`, `remotion-video-creation` e os fluxos de publicação social colocam explicadores técnicos e lançamento no mesmo repositório.
-- **Crescimento de framework e superfície de produto** — `nestjs-patterns`, superfícies de instalação mais ricas para Codex/OpenCode e melhorias de empacotamento cross-harness ampliam o uso além do Claude Code.
-- **ECC 2.0 alpha já está no repositório** — o plano de controle em Rust dentro de `ecc2/` já compila localmente e expõe `dashboard`, `start`, `sessions`, `status`, `stop`, `resume` e `daemon`.
-- **Fortalecimento do ecossistema** — AgentShield, controles de custo do ECC Tools, trabalho no portal de billing e a renovação do site continuam sendo entregues ao redor do plugin principal.
+- **Crescimento de framework e superfície de produto** — `nestjs-patterns`, superfícies de instalação mais ricas para Codex/OpenCode e melhorias de empacotamento cross-harness ampliam o uso além do JK.
+- **JK 2.0 alpha já está no repositório** — o plano de controle em Rust dentro de `ecc2/` já compila localmente e expõe `dashboard`, `start`, `sessions`, `status`, `stop`, `resume` e `daemon`.
+- **Fortalecimento do ecossistema** — AgentShield, controles de custo do JK Tools, trabalho no portal de billing e a renovação do site continuam sendo entregues ao redor do plugin principal.
 
 ### v1.9.0 — Instalação Seletiva e Expansão de Idiomas (Mar 2026)
 
@@ -103,12 +103,12 @@ Este repositório contém apenas o código. Os guias explicam tudo.
 
 ### v1.8.0 — Sistema de Desempenho de Harness (Mar 2026)
 
-- **Lançamento focado em harness** — O ECC agora é explicitamente enquadrado como um sistema de desempenho de harness de agentes, não apenas um pacote de configurações.
+- **Lançamento focado em harness** — O JK agora é explicitamente enquadrado como um sistema de desempenho de harness de agentes, não apenas um pacote de configurações.
 - **Revisão de confiabilidade de hooks** — Fallback de raiz SessionStart, resumos de sessão na fase Stop e hooks baseados em scripts substituindo frágeis one-liners inline.
-- **Controles de runtime de hooks** — `ECC_HOOK_PROFILE=minimal|standard|strict` e `ECC_DISABLED_HOOKS=...` para controle em tempo de execução sem editar arquivos de hook.
+- **Controles de runtime de hooks** — `JK_HOOK_PROFILE=minimal|standard|strict` e `JK_DISABLED_HOOKS=...` para controle em tempo de execução sem editar arquivos de hook.
 - **Novos comandos de harness** — `/harness-audit`, `/loop-start`, `/loop-status`, `/quality-gate`, `/model-route`.
 - **NanoClaw v2** — roteamento de modelo, carregamento a quente de skill, ramificação/busca/exportação/compactação/métricas de sessão.
-- **Paridade entre harnesses** — comportamento unificado em Claude Code, Cursor, OpenCode e Codex app/CLI.
+- **Paridade entre harnesses** — comportamento unificado em JK, Cursor, OpenCode e Codex app/CLI.
 - **997 testes internos passando** — suíte completa no verde após refatoração de hook/runtime e atualizações de compatibilidade.
 
 ---
@@ -121,20 +121,20 @@ Comece em menos de 2 minutos:
 
 ```bash
 # Adicionar marketplace
-/plugin marketplace add https://github.com/affaan-m/everything-claude-code
+/plugin marketplace add https://github.com/affaan-m/everything-jk
 
 # Instalar plugin
-/plugin install everything-claude-code@everything-claude-code
+/plugin install everything-jk@everything-jk
 ```
 
 ### Passo 2: Instalar as Regras (Obrigatório)
 
-> WARNING: **Importante:** Plugins do Claude Code não podem distribuir `rules` automaticamente. Instale-as manualmente:
+> WARNING: **Importante:** Plugins do JK não podem distribuir `rules` automaticamente. Instale-as manualmente:
 
 ```bash
 # Clone o repositório primeiro
-git clone https://github.com/affaan-m/everything-claude-code.git
-cd everything-claude-code
+git clone https://github.com/affaan-m/everything-jk.git
+cd everything-jk
 
 # Instalar dependências (escolha seu gerenciador de pacotes)
 npm install        # ou: pnpm install | yarn install | bun install
@@ -154,7 +154,7 @@ npm install        # ou: pnpm install | yarn install | bun install
 # .\install.ps1 --target antigravity typescript
 
 # O ponto de entrada de compatibilidade npm também funciona multiplataforma
-npx ecc-install typescript
+npx jk-install typescript
 ```
 
 ### Passo 3: Começar a Usar
@@ -167,7 +167,7 @@ npx ecc-install typescript
 # /plan "Adicionar autenticação de usuário"
 
 # Verificar comandos disponíveis
-/plugin list everything-claude-code@everything-claude-code
+/plugin list everything-jk@everything-jk
 ```
 
 **Pronto!** Você agora tem acesso a 28 agentes, 116 skills e 59 comandos.
@@ -182,18 +182,18 @@ Este plugin agora suporta totalmente **Windows, macOS e Linux**, com integraçã
 
 O plugin detecta automaticamente seu gerenciador de pacotes preferido (npm, pnpm, yarn ou bun) com a seguinte prioridade:
 
-1. **Variável de ambiente**: `CLAUDE_PACKAGE_MANAGER`
-2. **Config do projeto**: `.claude/package-manager.json`
+1. **Variável de ambiente**: `JK_PACKAGE_MANAGER`
+2. **Config do projeto**: `.jk/package-manager.json`
 3. **package.json**: campo `packageManager`
 4. **Arquivo de lock**: Detecção por package-lock.json, yarn.lock, pnpm-lock.yaml ou bun.lockb
-5. **Config global**: `~/.claude/package-manager.json`
+5. **Config global**: `~/.jk/package-manager.json`
 6. **Fallback**: Primeiro gerenciador disponível (pnpm > bun > yarn > npm)
 
 Para definir seu gerenciador de pacotes preferido:
 
 ```bash
 # Via variável de ambiente
-export CLAUDE_PACKAGE_MANAGER=pnpm
+export JK_PACKAGE_MANAGER=pnpm
 
 # Via config global
 node scripts/setup-package-manager.js --global pnpm
@@ -205,7 +205,7 @@ node scripts/setup-package-manager.js --project bun
 node scripts/setup-package-manager.js --detect
 ```
 
-Ou use o comando `/setup-pm` no Claude Code.
+Ou use o comando `/setup-pm` no JK.
 
 ### Controles de Runtime de Hooks
 
@@ -213,10 +213,10 @@ Use flags de runtime para ajustar rigor ou desabilitar hooks específicos tempor
 
 ```bash
 # Perfil de rigor de hooks (padrão: standard)
-export ECC_HOOK_PROFILE=standard
+export JK_HOOK_PROFILE=standard
 
 # IDs de hooks separados por vírgula para desabilitar
-export ECC_DISABLED_HOOKS="pre:bash:tmux-reminder,post:edit:typecheck"
+export JK_DISABLED_HOOKS="pre:bash:tmux-reminder,post:edit:typecheck"
 ```
 
 ---
@@ -224,11 +224,11 @@ export ECC_DISABLED_HOOKS="pre:bash:tmux-reminder,post:edit:typecheck"
 ## O Que Está Incluído
 
 ```
-everything-claude-code/
+everything-jk/
 |-- agents/           # 28 subagentes especializados para delegação
 |-- skills/           # Definições de fluxo de trabalho e conhecimento de domínio
 |-- commands/         # Comandos slash para execução rápida
-|-- rules/            # Diretrizes sempre seguidas (copiar para ~/.claude/rules/)
+|-- rules/            # Diretrizes sempre seguidas (copiar para ~/.jk/rules/)
 |-- hooks/            # Automações baseadas em gatilhos
 |-- scripts/          # Scripts Node.js multiplataforma
 |-- tests/            # Suíte de testes
@@ -243,7 +243,7 @@ everything-claude-code/
 
 ### Criador de Skills
 
-Dois modos de gerar skills do Claude Code a partir do seu repositório:
+Dois modos de gerar skills do JK a partir do seu repositório:
 
 #### Opção A: Análise Local (Integrada)
 
@@ -262,20 +262,20 @@ Para recursos avançados (10k+ commits, PRs automáticos, compartilhamento em eq
 
 ### AgentShield — Auditor de Segurança
 
-> Construído no Claude Code Hackathon (Cerebral Valley x Anthropic, Fev 2026). 1282 testes, 98% de cobertura, 102 regras de análise estática.
+> Construído no JK Hackathon (Cerebral Valley x Anthropic, Fev 2026). 1282 testes, 98% de cobertura, 102 regras de análise estática.
 
 ```bash
 # Verificação rápida (sem instalação necessária)
-npx ecc-agentshield scan
+npx jk-agentshield scan
 
 # Corrigir automaticamente problemas seguros
-npx ecc-agentshield scan --fix
+npx jk-agentshield scan --fix
 
 # Análise profunda com três agentes Opus 4.6
-npx ecc-agentshield scan --opus --stream
+npx jk-agentshield scan --opus --stream
 
 # Gerar configuração segura do zero
-npx ecc-agentshield init
+npx jk-agentshield init
 ```
 
 ### Aprendizado Contínuo v2
@@ -293,7 +293,7 @@ O sistema de aprendizado baseado em instincts aprende automaticamente seus padr�
 
 ## Requisitos
 
-### Versão do Claude Code CLI
+### Versão do JK CLI
 
 **Versão mínima: v2.1.0 ou posterior**
 
@@ -310,13 +310,13 @@ claude --version
 
 ```bash
 # Adicionar este repositório como marketplace
-/plugin marketplace add https://github.com/affaan-m/everything-claude-code
+/plugin marketplace add https://github.com/affaan-m/everything-jk
 
 # Instalar o plugin
-/plugin install everything-claude-code@everything-claude-code
+/plugin install everything-jk@everything-jk
 ```
 
-Ou adicione diretamente ao seu `~/.claude/settings.json`:
+Ou adicione diretamente ao seu `~/.jk/settings.json`:
 
 ```json
 {
@@ -324,30 +324,30 @@ Ou adicione diretamente ao seu `~/.claude/settings.json`:
     "ecc": {
       "source": {
         "source": "github",
-        "repo": "affaan-m/everything-claude-code"
+        "repo": "affaan-m/everything-jk"
       }
     }
   },
   "enabledPlugins": {
-    "everything-claude-code@everything-claude-code": true
+    "everything-jk@everything-jk": true
   }
 }
 ```
 
-> **Nota:** O sistema de plugins do Claude Code não suporta distribuição de `rules` via plugins. Você precisa instalar as regras manualmente:
+> **Nota:** O sistema de plugins do JK não suporta distribuição de `rules` via plugins. Você precisa instalar as regras manualmente:
 >
 > ```bash
 > # Clone o repositório primeiro
-> git clone https://github.com/affaan-m/everything-claude-code.git
+> git clone https://github.com/affaan-m/everything-jk.git
 >
 > # Opção A: Regras no nível do usuário (aplica a todos os projetos)
-> mkdir -p ~/.claude/rules
-> cp -r everything-claude-code/rules/common/* ~/.claude/rules/
-> cp -r everything-claude-code/rules/typescript/* ~/.claude/rules/   # escolha sua stack
+> mkdir -p ~/.jk/rules
+> cp -r everything-jk/rules/common/* ~/.jk/rules/
+> cp -r everything-jk/rules/typescript/* ~/.jk/rules/   # escolha sua stack
 >
 > # Opção B: Regras no nível do projeto (aplica apenas ao projeto atual)
-> mkdir -p .claude/rules
-> cp -r everything-claude-code/rules/common/* .claude/rules/
+> mkdir -p .jk/rules
+> cp -r everything-jk/rules/common/* .jk/rules/
 > ```
 
 ---
@@ -356,20 +356,20 @@ Ou adicione diretamente ao seu `~/.claude/settings.json`:
 
 ```bash
 # Clonar o repositório
-git clone https://github.com/affaan-m/everything-claude-code.git
+git clone https://github.com/affaan-m/everything-jk.git
 
 # Copiar agentes para sua config Claude
-cp everything-claude-code/agents/*.md ~/.claude/agents/
+cp everything-jk/agents/*.md ~/.jk/agents/
 
 # Copiar regras (comuns + específicas da linguagem)
-cp -r everything-claude-code/rules/common/* ~/.claude/rules/
-cp -r everything-claude-code/rules/typescript/* ~/.claude/rules/
+cp -r everything-jk/rules/common/* ~/.jk/rules/
+cp -r everything-jk/rules/typescript/* ~/.jk/rules/
 
 # Copiar comandos
-cp everything-claude-code/commands/*.md ~/.claude/commands/
+cp everything-jk/commands/*.md ~/.jk/commands/
 
 # Copiar skills (core vs nicho)
-cp -r everything-claude-code/.agents/skills/* ~/.claude/skills/
+cp -r everything-jk/.agents/skills/* ~/.jk/skills/
 ```
 
 ---
@@ -452,25 +452,25 @@ Regras são diretrizes sempre seguidas, organizadas em `common/` (agnóstico à 
 <summary><b>Como verificar quais agentes/comandos estão instalados?</b></summary>
 
 ```bash
-/plugin list everything-claude-code@everything-claude-code
+/plugin list everything-jk@everything-jk
 ```
 </details>
 
 <details>
 <summary><b>Meus hooks não estão funcionando / Vejo erros "Duplicate hooks file"</b></summary>
 
-Este é o problema mais comum. **NÃO adicione um campo `"hooks"` ao `.claude-plugin/plugin.json`.** O Claude Code v2.1+ carrega automaticamente `hooks/hooks.json` de plugins instalados. Declarar explicitamente causa erros de detecção de duplicatas.
+Este é o problema mais comum. **NÃO adicione um campo `"hooks"` ao `.jk-plugin/plugin.json`.** O JK v2.1+ carrega automaticamente `hooks/hooks.json` de plugins instalados. Declarar explicitamente causa erros de detecção de duplicatas.
 </details>
 
 <details>
-<summary><b>Posso usar o ECC com Cursor / OpenCode / Codex / Antigravity?</b></summary>
+<summary><b>Posso usar o JK com Cursor / OpenCode / Codex / Antigravity?</b></summary>
 
-Sim. O ECC é multiplataforma:
+Sim. O JK é multiplataforma:
 - **Cursor**: Configs pré-traduzidas em `.cursor/`
 - **OpenCode**: Suporte completo a plugins em `.opencode/`
 - **Codex**: Suporte de primeira classe para app macOS e CLI
 - **Antigravity**: Configuração integrada em `.agent/`
-- **Claude Code**: Nativo — este é o alvo principal
+- **JK**: Nativo — este é o alvo principal
 </details>
 
 <details>

@@ -1,10 +1,10 @@
 # CLAUDE.md
 
-本文件为 Claude Code (claude.ai/code) 处理此仓库代码时提供指导。
+本文件为 JK (claude.ai/code) 处理此仓库代码时提供指导。
 
 ## 项目概述
 
-这是一个 **Claude Code 插件** - 一个包含生产就绪的代理、技能、钩子、命令、规则和 MCP 配置的集合。该项目提供了使用 Claude Code 进行软件开发的经验证的工作流。
+这是一个 **JK 插件** - 一个包含生产就绪的代理、技能、钩子、命令、规则和 MCP 配置的集合。该项目提供了使用 JK 进行软件开发的经验证的工作流。
 
 ## 运行测试
 
@@ -43,7 +43,7 @@ node tests/hooks/hooks.test.js
 
 ## 开发说明
 
-* 包管理器检测：npm、pnpm、yarn、bun（可通过 `CLAUDE_PACKAGE_MANAGER` 环境变量或项目配置设置）
+* 包管理器检测：npm、pnpm、yarn、bun（可通过 `JK_PACKAGE_MANAGER` 环境变量或项目配置设置）
 * 跨平台：通过 Node.js 脚本支持 Windows、macOS、Linux
 * 代理格式：带有 YAML 前言的 Markdown（名称、描述、工具、模型）
 * 技能格式：带有清晰章节的 Markdown（何时使用、如何工作、示例）

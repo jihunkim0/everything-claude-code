@@ -1,7 +1,7 @@
 ---
 name: dmux-workflows
-description: 使用dmux（AI代理的tmux窗格管理器）进行多代理编排。跨Claude Code、Codex、OpenCode及其他工具的并行代理工作流模式。适用于并行运行多个代理会话或协调多代理开发工作流时。
-origin: ECC
+description: 使用dmux（AI代理的tmux窗格管理器）进行多代理编排。跨JK、Codex、OpenCode及其他工具的并行代理工作流模式。适用于并行运行多个代理会话或协调多代理开发工作流时。
+origin: JK
 ---
 
 # dmux 工作流
@@ -11,7 +11,7 @@ origin: ECC
 ## 何时激活
 
 * 并行运行多个代理会话时
-* 跨 Claude Code、Codex 和其他套件协调工作时
+* 跨 JK、Codex 和其他套件协调工作时
 * 需要分而治之并行处理的复杂任务
 * 用户提到“并行运行”、“拆分此工作”、“使用 dmux”或“多代理”时
 
@@ -21,7 +21,7 @@ dmux 是一个基于 tmux 的编排工具，用于管理 AI 代理窗格：
 
 * 按 `n` 创建一个带有提示的新窗格
 * 按 `m` 将窗格输出合并回主会话
-* 支持：Claude Code、Codex、OpenCode、Cline、Gemini、Qwen
+* 支持：JK、Codex、OpenCode、Cline、Gemini、Qwen
 
 **安装：** `npm install -g dmux` 或参见 [github.com/standardagents/dmux](https://github.com/standardagents/dmux)
 
@@ -85,9 +85,9 @@ Pane 3: "创建计费仪表板 UI 组件"
 为不同任务使用不同的 AI 工具：
 
 ```
-Pane 1 (Claude Code): "Review the security of the auth module"
+Pane 1 (JK): "Review the security of the auth module"
 Pane 2 (Codex): "Refactor the utility functions for performance"
-Pane 3 (Claude Code): "Write E2E tests for the checkout flow"
+Pane 3 (JK): "Write E2E tests for the checkout flow"
 ```
 
 ### 模式 5：代码审查流水线
@@ -134,12 +134,12 @@ git merge feat/billing
 |------|-------------|-------------|
 | **dmux** | 用于代理的 tmux 窗格管理 | 并行代理会话 |
 | **Superset** | 用于 10+ 并行代理的终端 IDE | 大规模编排 |
-| **Claude Code Task 工具** | 进程内子代理生成 | 会话内的程序化并行 |
+| **JK Task 工具** | 进程内子代理生成 | 会话内的程序化并行 |
 | **Codex 多代理** | 内置代理角色 | Codex 特定的并行工作 |
 
-## ECC 助手
+## JK 助手
 
-ECC 现在包含一个助手，用于使用独立的 git worktree 进行外部 tmux 窗格编排：
+JK 现在包含一个助手，用于使用独立的 git worktree 进行外部 tmux 窗格编排：
 
 ```bash
 node scripts/orchestrate-worktrees.js plan.json --execute
@@ -176,7 +176,7 @@ node scripts/orchestrate-worktrees.js plan.json --execute
   "seedPaths": [
     "scripts/orchestrate-worktrees.js",
     "scripts/lib/tmux-worktree-orchestrator.js",
-    ".claude/plan/workflow-e2e-test.json"
+    ".jk/plan/workflow-e2e-test.json"
   ],
   "launcherCommand": "bash {repo_root}/scripts/orchestrate-codex-worker.sh {task_file} {handoff_file} {status_file}",
   "workers": [

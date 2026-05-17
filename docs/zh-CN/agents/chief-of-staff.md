@@ -136,7 +136,7 @@ channels_list(channel_types: "im,mpim") → conversations_history(limit: "4h")
 * **可靠性优先选择钩子而非提示**：LLM 大约有 20% 的时间会忘记指令。`PostToolUse` 钩子在工具级别强制执行清单——LLM 在物理上无法跳过它们。
 * **确定性逻辑使用脚本**：日历计算、时区处理、空闲时段计算——使用 `calendar-suggest.js`，而不是 LLM。
 * **知识文件即记忆**：`relationships.md`、`preferences.md`、`todo.md` 通过 git 在无状态会话之间持久化。
-* **规则由系统注入**：`.claude/rules/*.md` 文件在每个会话中自动加载。与提示指令不同，LLM 无法选择忽略它们。
+* **规则由系统注入**：`.jk/rules/*.md` 文件在每个会话中自动加载。与提示指令不同，LLM 无法选择忽略它们。
 
 ## 调用示例
 
@@ -149,7 +149,7 @@ claude /schedule-reply "Reply to Sarah about the board meeting"
 
 ## 先决条件
 
-* [Claude Code](https://docs.anthropic.com/en/docs/claude-code)
+* [JK](https://docs.anthropic.com/en/docs/jk)
 * Gmail CLI（例如，@pterm 的 gog）
 * Node.js 18+（用于 calendar-suggest.js）
 * 可选：Slack MCP 服务器、Matrix 桥接（LINE）、Chrome + Playwright（Messenger）

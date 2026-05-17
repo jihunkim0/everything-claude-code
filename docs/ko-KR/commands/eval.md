@@ -12,7 +12,7 @@
 
 새로운 평가 정의를 생성합니다:
 
-1. `.claude/evals/feature-name.md`에 템플릿을 생성합니다:
+1. `.jk/evals/feature-name.md`에 템플릿을 생성합니다:
 
 ```markdown
 ## EVAL: feature-name
@@ -39,11 +39,11 @@ Created: $(date)
 
 기능에 대한 평가를 실행합니다:
 
-1. `.claude/evals/feature-name.md`에서 평가 정의를 읽습니다
+1. `.jk/evals/feature-name.md`에서 평가 정의를 읽습니다
 2. 각 capability eval에 대해:
    - 기준 검증을 시도합니다
    - PASS/FAIL을 기록합니다
-   - `.claude/evals/feature-name.log`에 시도를 기록합니다
+   - `.jk/evals/feature-name.log`에 시도를 기록합니다
 3. 각 regression eval에 대해:
    - 관련 테스트를 실행합니다
    - 기준선과 비교합니다

@@ -1,14 +1,14 @@
-# Migration Guide: Claude Code to OpenCode
+# Migration Guide: JK to OpenCode
 
-This guide helps you migrate from Claude Code to OpenCode while using the Everything Claude Code (ECC) configuration.
+This guide helps you migrate from JK to OpenCode while using the Everything JK (JK) configuration.
 
 ## Overview
 
-OpenCode is an alternative CLI for AI-assisted development that supports **all** the same features as Claude Code, with some differences in configuration format.
+OpenCode is an alternative CLI for AI-assisted development that supports **all** the same features as JK, with some differences in configuration format.
 
 ## Key Differences
 
-| Feature | Claude Code | OpenCode | Notes |
+| Feature | JK | OpenCode | Notes |
 |---------|-------------|----------|-------|
 | Configuration | `CLAUDE.md`, `plugin.json` | `opencode.json` | Different file formats |
 | Agents | Markdown frontmatter | JSON object | Full parity |
@@ -20,11 +20,11 @@ OpenCode is an alternative CLI for AI-assisted development that supports **all**
 
 ## Hook Migration
 
-**OpenCode fully supports hooks** via its plugin system, which is actually MORE sophisticated than Claude Code with 20+ event types.
+**OpenCode fully supports hooks** via its plugin system, which is actually MORE sophisticated than JK with 20+ event types.
 
 ### Hook Event Mapping
 
-| Claude Code Hook | OpenCode Plugin Event | Notes |
+| JK Hook | OpenCode Plugin Event | Notes |
 |-----------------|----------------------|-------|
 | `PreToolUse` | `tool.execute.before` | Can modify tool input |
 | `PostToolUse` | `tool.execute.after` | Can modify tool output |
@@ -39,7 +39,7 @@ OpenCode is an alternative CLI for AI-assisted development that supports **all**
 
 ### Converting Hooks to Plugins
 
-**Claude Code hook (hooks.json):**
+**JK hook (hooks.json):**
 ```json
 {
   "PostToolUse": [{
@@ -65,9 +65,9 @@ export const PrettierPlugin = async ({ $ }) => {
 }
 ```
 
-### ECC Plugin Hooks Included
+### JK Plugin Hooks Included
 
-The ECC OpenCode configuration includes translated hooks:
+The JK OpenCode configuration includes translated hooks:
 
 | Hook | OpenCode Event | Purpose |
 |------|----------------|---------|
@@ -88,7 +88,7 @@ npm install -g opencode
 curl -fsSL https://opencode.ai/install | bash
 ```
 
-### 2. Use the ECC OpenCode Configuration
+### 2. Use the JK OpenCode Configuration
 
 The `.opencode/` directory in this repository contains the translated configuration:
 
@@ -96,7 +96,7 @@ The `.opencode/` directory in this repository contains the translated configurat
 .opencode/
 ├── opencode.json              # Main configuration
 ├── plugins/                   # Hook plugins (translated from hooks.json)
-│   ├── ecc-hooks.ts           # All ECC hooks as plugins
+│   ├── jk-hooks.ts           # All JK hooks as plugins
 │   └── index.ts               # Plugin exports
 ├── tools/                     # Custom tools
 │   ├── run-tests.ts           # Run test suite
@@ -128,7 +128,7 @@ opencode
 
 ### Agents
 
-**Claude Code:**
+**JK:**
 ```markdown
 ---
 name: planner
@@ -157,7 +157,7 @@ You are an expert planning specialist...
 
 ### Commands
 
-**Claude Code:**
+**JK:**
 ```markdown
 ---
 name: plan
@@ -184,7 +184,7 @@ Create a detailed implementation plan for: {input}
 ```markdown
 ---
 description: Create implementation plan
-agent: everything-claude-code:planner
+agent: everything-jk:planner
 ---
 
 Create a detailed implementation plan for: $ARGUMENTS
@@ -192,7 +192,7 @@ Create a detailed implementation plan for: $ARGUMENTS
 
 ### Skills
 
-**Claude Code:** Skills are loaded from `skills/*/SKILL.md` files.
+**JK:** Skills are loaded from `skills/*/SKILL.md` files.
 
 **OpenCode:** Skills are added to the `instructions` array:
 ```json
@@ -207,7 +207,7 @@ Create a detailed implementation plan for: $ARGUMENTS
 
 ### Rules
 
-**Claude Code:** Rules are in separate `rules/*.md` files.
+**JK:** Rules are in separate `rules/*.md` files.
 
 **OpenCode:** Rules can be consolidated into `instructions` or kept separate:
 ```json
@@ -222,7 +222,7 @@ Create a detailed implementation plan for: $ARGUMENTS
 
 ## Model Mapping
 
-| Claude Code | OpenCode |
+| JK | OpenCode |
 |-------------|----------|
 | `opus` | `anthropic/claude-opus-4-5` |
 | `sonnet` | `anthropic/claude-sonnet-4-5` |
@@ -280,27 +280,27 @@ After migration, ALL 23 commands are available:
 
 ## Plugin Installation
 
-### Option 1: Use ECC Configuration Directly
+### Option 1: Use JK Configuration Directly
 
 The `.opencode/` directory contains everything pre-configured.
 
 ### Option 2: Install as npm Package
 
 ```bash
-npm install ecc-universal
+npm install jk-universal
 ```
 
 Then in your `opencode.json`:
 ```json
 {
-  "plugin": ["ecc-universal"]
+  "plugin": ["jk-universal"]
 }
 ```
 
-This only loads the published ECC OpenCode plugin module (hooks/events and exported plugin tools).
-It does **not** automatically inject ECC's full `agent`, `command`, or `instructions` config into your project.
+This only loads the published JK OpenCode plugin module (hooks/events and exported plugin tools).
+It does **not** automatically inject JK's full `agent`, `command`, or `instructions` config into your project.
 
-If you want the full ECC OpenCode workflow surface, use the repository's bundled `.opencode/opencode.json` as your base config or copy these pieces into your project:
+If you want the full JK OpenCode workflow surface, use the repository's bundled `.opencode/opencode.json` as your base config or copy these pieces into your project:
 - `.opencode/commands/`
 - `.opencode/prompts/`
 - `.opencode/instructions/INSTRUCTIONS.md`
@@ -331,27 +331,27 @@ If you want the full ECC OpenCode workflow surface, use the repository's bundled
 1. Verify the command is defined in `opencode.json` or as `.md` file in `.opencode/commands/`
 2. Check the referenced agent exists
 3. Ensure the template uses `$ARGUMENTS` for user input
-4. If you installed only `plugin: ["ecc-universal"]`, note that npm plugin install does not auto-add ECC commands or agents to your project config
+4. If you installed only `plugin: ["jk-universal"]`, note that npm plugin install does not auto-add JK commands or agents to your project config
 
 ## Best Practices
 
-1. **Start Fresh**: Don't try to run both Claude Code and OpenCode simultaneously
+1. **Start Fresh**: Don't try to run both JK and OpenCode simultaneously
 2. **Check Configuration**: Verify `opencode.json` loads without errors
 3. **Test Commands**: Run each command once to verify it works
 4. **Use Plugins**: Leverage the plugin hooks for automation
 5. **Use Agents**: Leverage the specialized agents for their intended purposes
 
-## Reverting to Claude Code
+## Reverting to JK
 
 If you need to switch back:
 
 1. Simply run `claude` instead of `opencode`
-2. Claude Code will use its own configuration (`CLAUDE.md`, `plugin.json`, etc.)
-3. The `.opencode/` directory won't interfere with Claude Code
+2. JK will use its own configuration (`CLAUDE.md`, `plugin.json`, etc.)
+3. The `.opencode/` directory won't interfere with JK
 
 ## Feature Parity Summary
 
-| Feature | Claude Code | OpenCode | Status |
+| Feature | JK | OpenCode | Status |
 |---------|-------------|----------|--------|
 | Agents | PASS: 12 agents | PASS: 12 agents | **Full parity** |
 | Commands | PASS: 23 commands | PASS: 23 commands | **Full parity** |
@@ -365,4 +365,4 @@ If you need to switch back:
 
 For issues specific to:
 - **OpenCode CLI**: Report to OpenCode's issue tracker
-- **ECC Configuration**: Report to [github.com/affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code)
+- **JK Configuration**: Report to [github.com/affaan-m/everything-jk](https://github.com/affaan-m/everything-jk)

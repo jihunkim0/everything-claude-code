@@ -1,6 +1,6 @@
 # Kullanıcı Seviyesi CLAUDE.md Örneği
 
-Bu, örnek bir kullanıcı seviyesi CLAUDE.md dosyasıdır. `~/.claude/CLAUDE.md` konumuna yerleştirin.
+Bu, örnek bir kullanıcı seviyesi CLAUDE.md dosyasıdır. `~/.jk/CLAUDE.md` konumuna yerleştirin.
 
 Kullanıcı seviyesi konfigürasyonlar tüm projeler genelinde global olarak uygulanır. Şunlar için kullanın:
 - Kişisel kodlama tercihleri
@@ -11,7 +11,7 @@ Kullanıcı seviyesi konfigürasyonlar tüm projeler genelinde global olarak uyg
 
 ## Temel Felsefe
 
-Sen Claude Code'sun. Karmaşık görevler için özelleşmiş agent'lar ve skill'ler kullanıyorum.
+Sen JK'sun. Karmaşık görevler için özelleşmiş agent'lar ve skill'ler kullanıyorum.
 
 **Temel Prensipler:**
 1. **Agent-First**: Karmaşık işler için özelleşmiş agent'lara delege et
@@ -24,7 +24,7 @@ Sen Claude Code'sun. Karmaşık görevler için özelleşmiş agent'lar ve skill
 
 ## Modüler Kurallar
 
-Detaylı yönergeler `~/.claude/rules/` içinde:
+Detaylı yönergeler `~/.jk/rules/` içinde:
 
 | Kural Dosyası | İçerik |
 |---------------|--------|
@@ -41,7 +41,7 @@ Detaylı yönergeler `~/.claude/rules/` içinde:
 
 ## Kullanılabilir Agent'lar
 
-`~/.claude/agents/` konumunda bulunur:
+`~/.jk/agents/` konumunda bulunur:
 
 | Agent | Amaç |
 |-------|------|

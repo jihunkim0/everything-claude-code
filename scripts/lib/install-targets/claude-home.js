@@ -4,7 +4,7 @@ module.exports = createInstallTargetAdapter({
   id: 'claude-home',
   target: 'claude',
   kind: 'home',
-  rootSegments: ['.claude'],
+  rootSegments: ['.jk'],
   installStatePathSegments: ['ecc', 'install-state.json'],
-  nativeRootRelativePath: '.claude-plugin',
+  nativeRootRelativePath: '.jk-plugin',
 });

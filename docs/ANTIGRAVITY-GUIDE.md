@@ -1,36 +1,36 @@
 # Antigravity Setup and Usage Guide
 
-Google's [Antigravity](https://antigravity.dev) is an AI coding IDE that uses a `.agent/` directory convention for configuration. ECC provides first-class support for Antigravity through its selective install system.
+Google's [Antigravity](https://antigravity.dev) is an AI coding IDE that uses a `.agent/` directory convention for configuration. JK provides first-class support for Antigravity through its selective install system.
 
 ## Quick Start
 
 ```bash
-# Install ECC with Antigravity target
+# Install JK with Antigravity target
 ./install.sh --target antigravity typescript
 
 # Or with multiple language modules
 ./install.sh --target antigravity typescript python go
 ```
 
-This installs ECC components into your project's `.agent/` directory, ready for Antigravity to pick up.
+This installs JK components into your project's `.agent/` directory, ready for Antigravity to pick up.
 
 ## How the Install Mapping Works
 
-ECC remaps its component structure to match Antigravity's expected layout:
+JK remaps its component structure to match Antigravity's expected layout:
 
-| ECC Source | Antigravity Destination | What It Contains |
+| JK Source | Antigravity Destination | What It Contains |
 |------------|------------------------|------------------|
 | `rules/` | `.agent/rules/` | Language rules and coding standards (flattened) |
 | `commands/` | `.agent/workflows/` | Slash commands become Antigravity workflows |
 | `agents/` | `.agent/skills/` | Agent definitions become Antigravity skills |
 
-> **Note on `.agents/` vs `.agent/` vs `agents/`**: The installer only handles three source paths explicitly: `rules` → `.agent/rules/`, `commands` → `.agent/workflows/`, and `agents` (no dot prefix) → `.agent/skills/`. The dot-prefixed `.agents/` directory in the ECC repo is a **static layout** for Codex/Antigravity skill definitions and `openai.yaml` configs — it is not directly mapped by the installer. Any `.agents/` path falls through to the default scaffold operation. If you want `.agents/skills/` content available in the Antigravity runtime, you must manually copy it to `.agent/skills/`.
+> **Note on `.agents/` vs `.agent/` vs `agents/`**: The installer only handles three source paths explicitly: `rules` → `.agent/rules/`, `commands` → `.agent/workflows/`, and `agents` (no dot prefix) → `.agent/skills/`. The dot-prefixed `.agents/` directory in the JK repo is a **static layout** for Codex/Antigravity skill definitions and `openai.yaml` configs — it is not directly mapped by the installer. Any `.agents/` path falls through to the default scaffold operation. If you want `.agents/skills/` content available in the Antigravity runtime, you must manually copy it to `.agent/skills/`.
 
-### Key Differences from Claude Code
+### Key Differences from JK
 
-- **Rules are flattened**: Claude Code nests rules under subdirectories (`rules/common/`, `rules/typescript/`). Antigravity expects a flat `rules/` directory — the installer handles this automatically.
-- **Commands become workflows**: ECC's `/command` files land in `.agent/workflows/`, which is Antigravity's equivalent of slash commands.
-- **Agents become skills**: ECC agent definitions map to `.agent/skills/`, where Antigravity looks for skill configurations.
+- **Rules are flattened**: JK nests rules under subdirectories (`rules/common/`, `rules/typescript/`). Antigravity expects a flat `rules/` directory — the installer handles this automatically.
+- **Commands become workflows**: JK's `/command` files land in `.agent/workflows/`, which is Antigravity's equivalent of slash commands.
+- **Agents become skills**: JK agent definitions map to `.agent/skills/`, where Antigravity looks for skill configurations.
 
 ## Directory Structure After Install
 
@@ -52,7 +52,7 @@ your-project/
 │   │   ├── code-reviewer.md
 │   │   ├── tdd-guide.md
 │   │   └── ...
-│   └── ecc-install-state.json     # tracks what ECC installed
+│   └── jk-install-state.json     # tracks what JK installed
 ```
 
 ## The `openai.yaml` Agent Config
@@ -103,7 +103,7 @@ node scripts/uninstall.js --target antigravity
 
 ### Install State
 
-The installer writes `.agent/ecc-install-state.json` to track which files ECC owns. This enables safe uninstall and repair — ECC will never touch files it didn't create.
+The installer writes `.agent/jk-install-state.json` to track which files JK owns. This enables safe uninstall and repair — JK will never touch files it didn't create.
 
 ## Adding Custom Skills for Antigravity
 
@@ -121,22 +121,22 @@ See [CONTRIBUTING.md](../CONTRIBUTING.md) for the full contribution guide.
 
 ## Comparison with Other Targets
 
-| Feature | Claude Code | Cursor | Codex | Antigravity |
+| Feature | JK | Cursor | Codex | Antigravity |
 |---------|-------------|--------|-------|-------------|
 | Install target | `claude-home` | `cursor-project` | `codex-home` | `antigravity` |
-| Config root | `~/.claude/` | `.cursor/` | `~/.codex/` | `.agent/` |
+| Config root | `~/.jk/` | `.cursor/` | `~/.codex/` | `.agent/` |
 | Scope | User-level | Project-level | User-level | Project-level |
 | Rules format | Nested dirs | Flat | Flat | Flat |
 | Commands | `commands/` | N/A | N/A | `workflows/` |
 | Agents/Skills | `agents/` | N/A | N/A | `skills/` |
-| Install state | `ecc-install-state.json` | `ecc-install-state.json` | `ecc-install-state.json` | `ecc-install-state.json` |
+| Install state | `jk-install-state.json` | `jk-install-state.json` | `jk-install-state.json` | `jk-install-state.json` |
 
 ## Troubleshooting
 
 ### Skills not loading in Antigravity
 
 - Verify the `.agent/` directory exists in your project root (not home directory)
-- Check that `ecc-install-state.json` was created — if missing, re-run the installer
+- Check that `jk-install-state.json` was created — if missing, re-run the installer
 - Ensure files have `.md` extension and valid frontmatter
 
 ### Rules not applying
@@ -147,7 +147,7 @@ See [CONTRIBUTING.md](../CONTRIBUTING.md) for the full contribution guide.
 ### Workflows not available
 
 - Antigravity looks for workflows in `.agent/workflows/`, not `commands/`
-- If you manually copied ECC commands, rename the directory
+- If you manually copied JK commands, rename the directory
 
 ## Related Resources
 

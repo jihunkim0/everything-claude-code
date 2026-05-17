@@ -260,7 +260,7 @@ cargo clippy -- -D warnings
 cargo fmt -- --check
 ```
 
-## Workflow ECC
+## Workflow JK
 
 ```bash
 # Planning

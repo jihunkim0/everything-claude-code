@@ -1,6 +1,6 @@
 ---
 description: Show learned instincts (project + global) with confidence
-agent: everything-claude-code:build
+agent: everything-jk:build
 ---
 
 # Instinct Status Command
@@ -12,13 +12,13 @@ Show instinct status from continuous-learning-v2: $ARGUMENTS
 Run:
 
 ```bash
-python3 "${CLAUDE_PLUGIN_ROOT}/skills/continuous-learning-v2/scripts/instinct-cli.py" status
+python3 "${JK_PLUGIN_ROOT}/skills/continuous-learning-v2/scripts/instinct-cli.py" status
 ```
 
-If `CLAUDE_PLUGIN_ROOT` is unavailable, use:
+If `JK_PLUGIN_ROOT` is unavailable, use:
 
 ```bash
-python3 ~/.claude/skills/continuous-learning-v2/scripts/instinct-cli.py status
+python3 ~/.jk/skills/continuous-learning-v2/scripts/instinct-cli.py status
 ```
 
 ## Behavior Notes

@@ -1,8 +1,8 @@
 # Hook Bug Workarounds
 
-Community-tested workarounds for current Claude Code bugs that can affect ECC hook-heavy setups.
+Community-tested workarounds for current JK bugs that can affect JK hook-heavy setups.
 
-This page is intentionally narrow: it collects the highest-signal operational fixes from the longer troubleshooting surface without repeating speculative or unsupported configuration advice. These are upstream Claude Code behaviors, not ECC bugs.
+This page is intentionally narrow: it collects the highest-signal operational fixes from the longer troubleshooting surface without repeating speculative or unsupported configuration advice. These are upstream JK behaviors, not JK bugs.
 
 ## When To Use This Page
 
@@ -14,7 +14,7 @@ Use this page when you are specifically debugging:
 - hook edits that do not hot-reload
 - repeated `529 Overloaded` responses under heavy hook/tool pressure
 
-For the fuller ECC troubleshooting surface, use [TROUBLESHOOTING.md](./TROUBLESHOOTING.md).
+For the fuller JK troubleshooting surface, use [TROUBLESHOOTING.md](./TROUBLESHOOTING.md).
 
 ## High-Signal Workarounds
 
@@ -37,24 +37,24 @@ exit 2
 
 What helps:
 
-- Remove `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` if lowering it causes earlier compaction in your build.
+- Remove `JK_AUTOCOMPACT_PCT_OVERRIDE` if lowering it causes earlier compaction in your build.
 - Prefer manual `/compact` at natural task boundaries.
-- Use ECC's `strategic-compact` guidance instead of forcing a lower threshold.
+- Use JK's `strategic-compact` guidance instead of forcing a lower threshold.
 
 ### MCP auth looks live but fails after compaction
 
 What helps:
 
 - Toggle the affected connector off and back on after compaction.
-- If your Claude Code build supports it, add a lightweight `PostCompact` reminder hook that tells you to re-check connector auth.
+- If your JK build supports it, add a lightweight `PostCompact` reminder hook that tells you to re-check connector auth.
 - Treat this as a recovery reminder, not a permanent fix.
 
 ### Hook edits do not hot-reload
 
 What helps:
 
-- Restart the Claude Code session after changing hooks.
-- Advanced users sometimes use shell-local reload helpers, but ECC does not ship one because those approaches are shell- and platform-dependent.
+- Restart the JK session after changing hooks.
+- Advanced users sometimes use shell-local reload helpers, but JK does not ship one because those approaches are shell- and platform-dependent.
 
 ### Repeated `529 Overloaded`
 
@@ -62,13 +62,13 @@ What helps:
 
 - Reduce tool-definition pressure with `ENABLE_TOOL_SEARCH=auto:5` if your setup supports it.
 - Lower `MAX_THINKING_TOKENS` for routine work.
-- Route subagent work to a cheaper model such as `CLAUDE_CODE_SUBAGENT_MODEL=haiku` if your setup exposes that knob.
+- Route subagent work to a cheaper model such as `JK_CODE_SUBAGENT_MODEL=haiku` if your setup exposes that knob.
 - Disable unused MCP servers per project.
 - Compact manually at natural breakpoints instead of waiting for auto-compaction.
 
-## Related ECC Docs
+## Related JK Docs
 
 - [TROUBLESHOOTING.md](./TROUBLESHOOTING.md)
 - [token-optimization.md](./token-optimization.md)
 - [hooks/README.md](../hooks/README.md)
-- [issue #644](https://github.com/affaan-m/everything-claude-code/issues/644)
+- [issue #644](https://github.com/affaan-m/everything-jk/issues/644)

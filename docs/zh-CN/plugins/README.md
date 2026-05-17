@@ -1,6 +1,6 @@
 # 插件与市场
 
-插件扩展了 Claude Code 的功能，为其添加新工具和能力。本指南仅涵盖安装部分 - 关于何时以及为何使用插件，请参阅[完整文章](https://x.com/affaanmustafa/status/2012378465664745795)。
+插件扩展了 JK 的功能，为其添加新工具和能力。本指南仅涵盖安装部分 - 关于何时以及为何使用插件，请参阅[完整文章](https://x.com/affaanmustafa/status/2012378465664745795)。
 
 ***
 
@@ -23,7 +23,7 @@ claude plugin marketplace add https://github.com/mixedbread-ai/mgrep
 | 市场 | 来源 |
 |-------------|--------|
 | claude-plugins-official | `anthropics/claude-plugins-official` |
-| claude-code-plugins | `anthropics/claude-code` |
+| jk-plugins | `anthropics/jk` |
 | Mixedbread-Grep (@mixedbread-ai) | `mixedbread-ai/mgrep` |
 
 ***
@@ -81,7 +81,7 @@ claude plugin marketplace add https://github.com/mixedbread-ai/mgrep
 ## 插件文件位置
 
 ```
-~/.claude/plugins/
+~/.jk/plugins/
 |-- cache/                    # 已下载的插件
 |-- installed_plugins.json    # 已安装列表
 |-- known_marketplaces.json   # 已添加的市场

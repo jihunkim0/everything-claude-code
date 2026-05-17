@@ -1,18 +1,18 @@
 ---
 name: eval-harness
-description: 평가 주도 개발(EDD) 원칙을 구현하는 Claude Code 세션용 공식 평가 프레임워크
-origin: ECC
+description: 평가 주도 개발(EDD) 원칙을 구현하는 JK 세션용 공식 평가 프레임워크
+origin: JK
 tools: Read, Write, Edit, Bash, Grep, Glob
 ---
 
 # 평가 하네스 스킬
 
-Claude Code 세션을 위한 공식 평가 프레임워크로, 평가 주도 개발(EDD) 원칙을 구현합니다.
+JK 세션을 위한 공식 평가 프레임워크로, 평가 주도 개발(EDD) 원칙을 구현합니다.
 
 ## 활성화 시점
 
 - AI 지원 워크플로우에 평가 주도 개발(EDD) 설정 시
-- Claude Code 작업 완료에 대한 합격/불합격 기준 정의 시
+- JK 작업 완료에 대한 합격/불합격 기준 정의 시
 - pass@k 메트릭으로 에이전트 신뢰성 측정 시
 - 프롬프트 또는 에이전트 변경에 대한 회귀 테스트 스위트 생성 시
 - 모델 버전 간 에이전트 성능 벤치마킹 시
@@ -168,7 +168,7 @@ Status: READY FOR REVIEW
 ```
 /eval define feature-name
 ```
-`.claude/evals/feature-name.md`에 평가 정의 파일 생성
+`.jk/evals/feature-name.md`에 평가 정의 파일 생성
 
 ### 구현 중
 ```
@@ -186,7 +186,7 @@ Status: READY FOR REVIEW
 
 프로젝트에 평가 저장:
 ```
-.claude/
+.jk/
   evals/
     feature-xyz.md      # 평가 정의
     feature-xyz.log     # 평가 실행 이력
@@ -265,6 +265,6 @@ Status: SHIP IT
 
 ### 최소 평가 산출물 레이아웃
 
-- `.claude/evals/<feature>.md` 정의
-- `.claude/evals/<feature>.log` 실행 이력
+- `.jk/evals/<feature>.md` 정의
+- `.jk/evals/<feature>.log` 실행 이력
 - `docs/releases/<version>/eval-summary.md` 릴리스 스냅샷
